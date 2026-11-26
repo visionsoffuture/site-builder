@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Atlas — app</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/atlas/phone.js"></script>
+</head>
+<body class="atlas is-phone">
+
+<header class="p-top" data-scene="app bar" data-sticky="top">
+  <a class="p-top__brand logo"><svg viewBox="0 0 32 32" fill="none" data-b="draw"><circle cx="16" cy="16" r="13" stroke="#14201f" stroke-width="1.8"/><path d="M16 5l3.5 11L16 27l-3.5-11z" stroke="#1f5f5b" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-b="type">Atlas</span></a>
+  <div class="p-top__side p-top__side--r"><a class="p-iconbtn" data-b="pop"><i data-i="heart"></i></a><span class="p-avatar" data-b="pop">GK</span></div>
+</header>
+
+<nav class="p-tabs" data-scene="tab bar" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="compass"></i>Explore</a>
+  <a class="p-tab" data-b="pop"><i data-i="map"></i>Map</a>
+  <a class="p-tab" data-b="pop"><i data-i="plane"></i>Trips</a>
+  <a class="p-tab" data-b="pop"><i data-i="heart"></i>Saved</a>
+  <a class="p-tab" data-b="pop"><i data-i="user"></i>Profile</a>
+</nav>
+
+<section class="p-sec" data-scene="hero">
+  <h1 class="p-h1 at-h1" data-b="title">Where to <em>next,</em> Giorgi?</h1>
+  <div class="p-search at-search" data-b="box" data-from="left"><i data-i="search"></i><span>Mountains, coast, slow trains…</span><i data-i="filter"></i></div>
+  <div class="p-chips at-chips" data-b="stagger"><span class="p-chip is-on">Mountains</span><span class="p-chip">Coast</span><span class="p-chip">Rail journeys</span><span class="p-chip">Food</span></div>
+</section>
+
+<section class="p-sec p-sec--tight" data-scene="featured">
+  <div class="scape at-scape" data-b="media">
+    <div class="scape__sky"></div><div class="scape__sun"></div>
+    <div class="mt mt--1"></div><div class="mt mt--2"></div><div class="mt mt--3"></div>
+    <svg class="road" viewBox="0 0 600 300" preserveAspectRatio="none" fill="none" data-b="draw"><path d="M300 300 C 260 250, 380 220, 330 180 S 250 140, 300 110" stroke="#f2ede4" stroke-width="6" stroke-dasharray="14 12" stroke-linecap="round"/></svg>
+    <div class="at-scape__copy"><span class="tag" data-b="type">Georgia · 9 nights</span><h2 data-b="title">Svaneti towers</h2><span class="at-price" data-b="count">€2,190</span></div>
+    <a class="p-iconbtn at-fav" data-b="pop"><i data-i="heart"></i></a>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="destinations">
+  <div class="p-head"><h2 class="p-h2" data-b="title">Popular <em>now</em></h2><a data-b="fade">See all</a></div>
+  <div class="p-scroll">
+    <article class="place at-place" data-b="box"><div class="place__art art-kumano"><i></i><i></i><b></b></div><span class="tag">Japan</span><h3 data-b="type">Kumano Kodō</h3><p>11 nights · €3,840</p></article>
+    <article class="place at-place" data-b="box"><div class="place__art art-azores"><i></i><i></i><b></b></div><span class="tag">Portugal</span><h3 data-b="type">Azores by foot</h3><p>8 nights · €1,960</p></article>
+    <article class="place at-place" data-b="box"><div class="place__art art-lofoten"><i></i><i></i><b></b></div><span class="tag">Norway</span><h3 data-b="type">Lofoten light</h3><p>7 nights · €2,750</p></article>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="upcoming trip">
+  <div class="at-trip" data-b="box">
+    <div class="at-trip__top"><span class="tag" data-b="type">Your next trip</span><span class="at-days" data-b="count">214</span></div>
+    <h3 data-b="title">Svaneti in nine days</h3>
+    <ol class="at-tl" data-b="stagger">
+      <li class="is-done"><b>Jun 21</b><span>Kutaisi · supra welcome</span></li>
+      <li><b>Jun 23</b><span>Mestia · Chalaadi glacier</span></li>
+      <li><b>Jun 26</b><span>Ushguli · Shkhara views</span></li>
+    </ol>
+    <a class="p-btn p-btn--block" data-b="pop">View itinerary</a>
+  </div>
+</section>
+
+</body>
+</html>

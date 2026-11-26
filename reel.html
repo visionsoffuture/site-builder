@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reel mode — 9:16</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    #stage { position: absolute; left: 50%; top: 50%; transform-origin: 0 0; overflow: hidden; background: #000; }
+    #stage iframe { display: block; border: 0; width: 100%; height: 100%; }
+    .hint { position: fixed; left: 16px; top: 14px; font: 12px/1.5 ui-monospace, monospace; color: #555; transition: opacity 1s; z-index: 2; }
+    .hint b { color: #999; font-weight: 500; }
+  </style>
+  <link rel="stylesheet" href="/src/engine/builder.css" />
+  <link rel="stylesheet" href="/src/stage/stage.css" />
+</head>
+<body>
+  <div id="stage"><iframe id="f" title="site"></iframe></div>
+  <p class="hint"><b>Reel 9:16</b> · ?site=noir · ?site=all · ?v=web · ?record · F11 for the sharpest recording</p>
+  <script type="module">
+    // Fixed 9:16 viewport, scaled to fill the window. Plays the PHONE versions by default (?v=web for web).
+    import '/src/stage/fonts.js';
+    import { play, idsFrom, createCard } from '/src/stage/runner.js';
+
+    const q = new URLSearchParams(location.search);
+    const ids = idsFrom(q.get('site') || 'noir');
+    const v = q.get('v') === 'web' ? 'web' : 'phone';
+    const w = +q.get('w') || 432, h = +q.get('h') || 768;
+    const record = q.has('record');
+    ['site', 'w', 'h', 'record', 'v'].forEach((k) => q.delete(k));
+    if (ids.length > 1 && !q.has('speed')) q.set('speed', '2');
+
+    const stage = document.getElementById('stage');
+    stage.style.width = w + 'px';
+    stage.style.height = h + 'px';
+    const fit = () => { const s = Math.min(innerHeight / h, innerWidth / w); stage.style.transform = `scale(${s}) translate(-50%, -50%)`; };
+    fit();
+    addEventListener('resize', fit);
+    setTimeout(() => (document.querySelector('.hint').style.opacity = 0), 2500);
+
+    play({
+      frame: document.getElementById('f'),
+      ids,
+      card: createCard(stage),
+      label: v,
+      record,
+      cropEl: stage,
+      fileName: ids.length > 1 ? `site-builder-${v}-montage-${ids.length}` : `${ids[0]}-${v}-reel`,
+      urlFor: (id, i, hold) => {
+        const p = new URLSearchParams(q);
+        if (hold) p.set('hold', '1');
+        if (ids.length > 1 && i > 0) p.set('intro', '0');
+        const s = p.toString();
+        return `/${v}/${id}.html${s ? '?' + s : ''}`;
+      },
+    });
+  </script>
+</body>
+</html>

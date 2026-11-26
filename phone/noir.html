@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Maison Noir — app</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/noir/phone.js"></script>
+</head>
+<body class="noir is-phone">
+
+<header class="p-top" data-scene="app bar" data-sticky="top">
+  <div class="p-top__side"><a class="p-iconbtn" data-b="pop"><i data-i="menu"></i></a></div>
+  <a class="p-top__brand n-brand" data-b="type">MAISON NOIR</a>
+  <div class="p-top__side p-top__side--r"><a class="p-iconbtn" data-b="pop"><i data-i="bag"></i><span class="p-badge">2</span></a></div>
+</header>
+
+<nav class="p-tabs" data-scene="tab bar" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="home"></i>Home</a>
+  <a class="p-tab" data-b="pop"><i data-i="compass"></i>Explore</a>
+  <a class="p-tab" data-b="pop"><i data-i="sparkle"></i>Atelier</a>
+  <a class="p-tab" data-b="pop"><i data-i="heart"></i>Saved</a>
+  <a class="p-tab" data-b="pop"><i data-i="user"></i>Profile</a>
+</nav>
+
+<section class="p-sec" data-scene="hero">
+  <div class="p-hero n-hero" data-b="media">
+    <div class="halo"></div>
+    <svg class="orbit" viewBox="0 0 400 400" fill="none" data-b="draw">
+      <circle cx="200" cy="200" r="190" stroke="rgba(201,169,107,.35)" />
+      <circle cx="200" cy="200" r="150" stroke="rgba(201,169,107,.18)" />
+      <path d="M200 10 L200 40 M200 360 L200 390 M10 200 L40 200 M360 200 L390 200" stroke="rgba(201,169,107,.6)" />
+      <circle class="fill" cx="334" cy="66" r="3.5" fill="#c9a96b" />
+    </svg>
+    <div class="bottle bottle--lg" style="--liquid:#b37f3a">
+      <div class="bottle__cap"></div><div class="bottle__neck"></div>
+      <div class="bottle__glass"><div class="bottle__liquid"></div><div class="bottle__label"><span>N°07</span><small>NOIR</small></div><div class="bottle__shine"></div></div>
+    </div>
+    <div class="n-hero__copy">
+      <p class="eyebrow" data-b="type">Eau de Parfum — N°07</p>
+      <h1 class="p-h1" data-b="title">The scent of <em>midnight</em></h1>
+    </div>
+  </div>
+  <div class="n-buy">
+    <div><small data-b="type">50 ml · Extrait · Limited 100</small><strong data-b="count">€240</strong></div>
+    <a class="btn btn--gold" data-b="pop">Add to bag</a>
+  </div>
+</section>
+
+<section class="p-sec p-sec--tight" data-scene="filters">
+  <div class="p-chips" data-b="stagger"><span class="p-chip is-on">All</span><span class="p-chip">Ambre</span><span class="p-chip">Rose</span><span class="p-chip">Fumée</span><span class="p-chip">Gift sets</span><span class="p-chip">Discovery</span></div>
+</section>
+
+<section class="p-sec" data-scene="collection">
+  <div class="p-head"><h2 class="p-h2" data-b="title">The <em>collection</em></h2><a data-b="fade">See all</a></div>
+  <div class="p-scroll">
+    <article class="card n-card" data-b="box" style="--liquid:#c48a3c">
+      <div class="card__stage"><div class="bottle bottle--sm"><div class="bottle__cap"></div><div class="bottle__neck"></div><div class="bottle__glass"><div class="bottle__liquid"></div><div class="bottle__label"><span>N°03</span><small>AMBRE</small></div><div class="bottle__shine"></div></div></div></div>
+      <div class="card__body"><h3 data-b="type">Ambre Nuit</h3><span class="price" data-b="count">€210</span><p>Amber, labdanum, vanilla</p></div>
+    </article>
+    <article class="card n-card" data-b="box" style="--liquid:#a3404f">
+      <div class="card__stage"><div class="bottle bottle--sm"><div class="bottle__cap"></div><div class="bottle__neck"></div><div class="bottle__glass"><div class="bottle__liquid"></div><div class="bottle__label"><span>N°05</span><small>ROSE</small></div><div class="bottle__shine"></div></div></div></div>
+      <div class="card__body"><h3 data-b="type">Rose Fumée</h3><span class="price" data-b="count">€230</span><p>Turkish rose, birch tar</p></div>
+    </article>
+    <article class="card n-card" data-b="box" style="--liquid:#5d6670">
+      <div class="card__stage"><div class="bottle bottle--sm"><div class="bottle__cap"></div><div class="bottle__neck"></div><div class="bottle__glass"><div class="bottle__liquid"></div><div class="bottle__label"><span>N°09</span><small>FUMÉE</small></div><div class="bottle__shine"></div></div></div></div>
+      <div class="card__body"><h3 data-b="type">Cendre</h3><span class="price" data-b="count">€260</span><p>Incense, cold iris</p></div>
+    </article>
+  </div>
+  <div class="p-dots"><i class="is-on"></i><i></i><i></i></div>
+</section>
+
+<section class="p-sec" data-scene="pyramid">
+  <div class="p-head"><h2 class="p-h2" data-b="title">The <em>pyramid</em></h2><span class="p-small" data-b="type">N°07</span></div>
+  <div class="p-list" data-b="stagger">
+    <div class="p-row"><span class="p-ico n-ico">I</span><span><b>Top notes</b><small>Bergamot · pink pepper · saffron</small></span><i data-i="chevron"></i></div>
+    <div class="p-row"><span class="p-ico n-ico">II</span><span><b>Heart notes</b><small>Night jasmine · orris butter</small></span><i data-i="chevron"></i></div>
+    <div class="p-row"><span class="p-ico n-ico">III</span><span><b>Base notes</b><small>Black amber · smoked oud · vetiver</small></span><i data-i="chevron"></i></div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="atelier">
+  <div class="p-card n-quote" data-b="box">
+    <p class="eyebrow" data-b="type">The Atelier · Since 1924</p>
+    <blockquote data-b="title">“A perfume is a memory you have <em>not lived yet.</em>”</blockquote>
+    <div class="n-stats" data-b="stagger"><div><b>1924</b><small>Founded</small></div><div><b>38</b><small>Ingredients</small></div><div><b>120h</b><small>In oak</small></div></div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="fitting">
+  <div class="p-card n-book" data-b="box" data-from="left">
+    <span class="p-ico"><i data-i="calendar"></i></span>
+    <div><b>Book a private fitting</b><small>Paris · Grasse · Tbilisi</small></div>
+    <a class="p-iconbtn" data-b="pop"><i data-i="arrow"></i></a>
+  </div>
+</section>
+
+</body>
+</html>

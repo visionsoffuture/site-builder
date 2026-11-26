@@ -1,0 +1,10 @@
+/* title card shared by reel.html and device.html */
+.st-card { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; text-align: center;
+  background: var(--bg); color: var(--ink); clip-path: inset(100% 0 0 0); pointer-events: none; }
+.st-card__in { display: grid; justify-items: center; gap: 18px; padding: 0 28px; }
+.st-card__n { font: 500 13px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .08em; opacity: .7; }
+.st-card__name { font: 400 60px/1 var(--font); letter-spacing: -.02em; }
+.st-card__kind { font: 500 13px/1.4 "JetBrains Mono", ui-monospace, monospace; color: var(--accent); }
+.st-card__bar { width: 160px; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 15%, transparent); overflow: hidden; }
+.st-card__bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; }
+.is-recording, .is-recording * { cursor: none !important; }

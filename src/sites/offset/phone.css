@@ -1,0 +1,38 @@
+.is-phone.offset {
+  --p-display: var(--display); --p-acc: var(--ink); --p-on-acc: var(--acid);
+  --p-surface: #fff; --p-line: var(--ink); --p-glass: rgba(244,244,240,.92);
+}
+.o-top { border-bottom: 2px solid var(--ink); }
+.o-logo { font: 800 18px var(--display); letter-spacing: -.03em; }
+.o-time { font-size: 11.5px; color: var(--mute); }
+.o-menu { font: 500 13px var(--mono); }
+.o-tabs { border-radius: 0; left: 12px; right: 12px; bottom: 14px; background: var(--bg); box-shadow: 0 0 0 2px var(--ink), 5px 5px 0 var(--ink); backdrop-filter: none; }
+.o-tabs .p-tab { font: 500 12px var(--mono); color: var(--ink); height: 100%; display: grid; place-items: center; }
+.o-tabs .p-tab.is-on { background: var(--acid); }
+.o-tabs .p-tab + .p-tab { border-left: 2px solid var(--ink); }
+.o-tabs__cta { background: var(--ink); color: var(--acid) !important; }
+
+.o-hero { position: relative; padding-top: 30px; padding-bottom: 30px; border-bottom: 2px solid var(--ink); }
+.o-h1 { font: 800 52px/.9 var(--display); letter-spacing: -.06em; text-transform: uppercase; }
+.o-h1 mark { background: var(--acid); color: var(--ink); padding: 0 .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.o-stick { position: relative; height: 140px; margin-top: 12px; }
+.o-stick .sticker { top: 30px; left: 0; right: auto; rotate: -6deg; }
+.o-stick .badge { width: 124px; right: 0; left: auto; bottom: auto; top: 0; }
+.o-lead { font-size: 14px; max-width: 320px; }
+.offset .band__track { font-size: 30px; }
+.o-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+.o-h2 { font: 800 46px/.9 var(--display); letter-spacing: -.05em; text-transform: uppercase; margin-bottom: 18px; }
+.o-head .o-h2 { margin: 0; }
+.o-tiles { display: grid; gap: 22px; }
+.o-tile { display: grid; gap: 10px; }
+.o-tile .art { aspect-ratio: 16 / 11; }
+.o-tile .tile__meta { grid-template-columns: 1fr auto; }
+.o-acc { display: grid; border-top: 2px solid var(--ink); }
+.o-acc div { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; padding: 18px 0; border-bottom: 2px solid var(--ink); }
+.o-acc span { font-size: 12px; color: var(--mute); }
+.o-acc b { font: 800 24px var(--display); text-transform: uppercase; letter-spacing: -.03em; }
+.o-acc p { grid-column: 2 / -1; font-size: 13.5px; }
+.o-acc .is-open { background: var(--acid); margin: 0 -20px; padding-inline: 20px; }
+.o-cta { background: var(--ink); color: var(--bg); padding-block: 40px 60px; }
+.o-big { font: 800 76px/.86 var(--display); letter-spacing: -.07em; text-transform: uppercase; margin: 12px 0 20px; }
+.o-cta .mail { font-size: 18px; }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Lumen — app</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/lumen/phone.js"></script>
+</head>
+<body class="lumen is-phone">
+
+<header class="p-top" data-scene="app bar" data-sticky="top">
+  <a class="p-top__brand logo">
+    <svg viewBox="0 0 32 32" fill="none" data-b="draw"><circle cx="16" cy="16" r="13" stroke="url(#lg)" stroke-width="2.4"/><path d="M10 17.5l4 4 8-10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg" x1="3" y1="3" x2="29" y2="29"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+    <span data-b="type">Lumen</span>
+  </a>
+  <div class="p-top__side p-top__side--r"><a class="p-iconbtn" data-b="pop"><i data-i="bell"></i><span class="p-badge">3</span></a><span class="p-avatar" data-b="pop">MK</span></div>
+</header>
+
+<nav class="p-tabs" data-scene="tab bar" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="grid"></i>Overview</a>
+  <a class="p-tab" data-b="pop"><i data-i="chart"></i>Reports</a>
+  <a class="p-tab--fab" data-b="pop"><i data-i="sparkle"></i></a>
+  <a class="p-tab" data-b="pop"><i data-i="bell"></i>Alerts</a>
+  <a class="p-tab" data-b="pop"><i data-i="settings"></i>Settings</a>
+</nav>
+
+<section class="p-sec l-greet" data-scene="greeting">
+  <div class="aurora"><i></i><i></i></div>
+  <p class="p-small" data-b="type">Tuesday · Q4 week 47</p>
+  <h1 class="p-h1" data-b="title">Morning, <span class="grad" data-nosplit>Mia.</span></h1>
+  <p class="p-lead" data-b="text">Revenue is pacing 12% above forecast. Two things need a look today.</p>
+  <div class="p-seg" style="--n:4" data-b="box"><span>1D</span><span class="is-on">MTD</span><span>QTD</span><span>YTD</span></div>
+</section>
+
+<section class="p-sec p-sec--tight" data-scene="kpis">
+  <div class="p-scroll">
+    <div class="kpi l-kpi" data-b="box"><small>Revenue</small><strong data-b="count">$2.48M</strong><em class="up">▲ 12.4%</em></div>
+    <div class="kpi l-kpi" data-b="box"><small>Accounts</small><strong data-b="count">38,214</strong><em class="up">▲ 4.1%</em></div>
+    <div class="kpi l-kpi" data-b="box"><small>Net retention</small><strong data-b="count">118.6%</strong><em class="dn">▼ 0.8%</em></div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="chart">
+  <div class="chart l-chart" data-b="box">
+    <div class="chart__head"><span>Revenue vs forecast</span><span class="legend"><i class="a"></i>Actual <i class="b"></i>AI</span></div>
+    <div class="bars" data-b="grow">
+      <i style="--h:38%"></i><i style="--h:46%"></i><i style="--h:44%"></i><i style="--h:55%"></i><i style="--h:60%"></i><i style="--h:71%"></i><i style="--h:68%"></i><i style="--h:79%"></i><i class="f" style="--h:86%"></i><i class="f" style="--h:93%"></i>
+    </div>
+    <svg class="chart__line" viewBox="0 0 600 200" preserveAspectRatio="none" fill="none" data-b="draw">
+      <path d="M20 140 C 90 128, 130 116, 190 108 S 300 86, 360 74 S 470 48, 580 22" stroke="url(#cl)" stroke-width="3"/>
+      <defs><linearGradient id="cl" x1="0" x2="600" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+    </svg>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="insight">
+  <div class="insight l-insight" data-b="box">
+    <div class="insight__h"><span class="spark">✦</span> Lumen insight</div>
+    <p data-b="type">EMEA is pacing 12% above forecast, driven by annual plans from mid-market accounts. Expect Q4 to close at $7.9M.</p>
+    <a class="insight__btn" data-b="pop">Explain the drivers →</a>
+  </div>
+  <div class="p-search l-ask" data-b="box" data-from="left"><i data-i="sparkle"></i><span>Ask anything about your data…</span><i data-i="send"></i></div>
+</section>
+
+<section class="p-sec" data-scene="alerts">
+  <div class="p-head"><h2 class="p-h2" data-b="title">Alerts</h2><a data-b="fade">View all</a></div>
+  <div class="p-list" data-b="stagger">
+    <div class="p-row"><span class="p-ico"><i class="dot r"></i></span><span><b>Checkout conversion −18%</b><small>EU · web · 2 min ago</small></span><i data-i="chevron"></i></div>
+    <div class="p-row"><span class="p-ico"><i class="dot y"></i></span><span><b>Spike in EU sign-ups</b><small>Campaign “Autumn” · 14 min</small></span><i data-i="chevron"></i></div>
+    <div class="p-row"><span class="p-ico"><i class="dot g"></i></span><span><b>Churn back to baseline</b><small>All regions · 1 h</small></span><i data-i="chevron"></i></div>
+  </div>
+</section>
+
+</body>
+</html>

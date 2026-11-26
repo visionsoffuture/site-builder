@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pulse — Move every day</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/pulse/web.js"></script>
+</head>
+<body class="pulse">
+
+<header class="nav pad" data-scene="navigation">
+  <a class="logo"><svg viewBox="0 0 40 24" fill="none" data-b="draw"><path d="M2 12h9l3-8 5 16 4-12 3 4h12" stroke="#c6ff3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-b="type">pulse</span></a>
+  <nav class="nav__links" data-b="stagger"><a>Features</a><a>Coaching</a><a>Pricing</a><a>Blog</a></nav>
+  <a class="btn btn--lime btn--sm" data-b="pop">Download</a>
+</header>
+
+<section class="hero pad" data-scene="hero">
+  <div class="hero__copy">
+    <span class="pill" data-b="pop"><i></i>Now with AI coach</span>
+    <h1 class="hero__title" data-b="title">Move <em>every day.</em></h1>
+    <p class="hero__lead" data-b="text">Pulse turns your watch data into a plan you’ll actually keep — tiny daily goals, honest recovery scores and a coach that adapts every morning.</p>
+    <div class="hero__cta"><a class="btn btn--lime" data-b="pop">Start free — 30 days</a><a class="btn btn--ghost" data-b="pop">▶ How it works</a></div>
+    <p class="note" data-b="type">Works with Apple Watch, Garmin, Fitbit and Wear OS</p>
+  </div>
+  <div class="rings" data-b="media" data-from="center">
+    <svg viewBox="0 0 300 300" fill="none" data-b="draw">
+      <circle cx="150" cy="150" r="128" stroke="rgba(198,255,61,.14)" stroke-width="26"/>
+      <circle cx="150" cy="150" r="96" stroke="rgba(255,122,61,.14)" stroke-width="26"/>
+      <circle cx="150" cy="150" r="64" stroke="rgba(70,217,255,.14)" stroke-width="26"/>
+      <circle cx="150" cy="150" r="128" stroke="#c6ff3d" stroke-width="26" stroke-linecap="round" transform="rotate(-90 150 150)" data-p=".82" pathLength="1" style="stroke-dasharray:.82 1"/>
+      <circle cx="150" cy="150" r="96" stroke="#ff7a3d" stroke-width="26" stroke-linecap="round" transform="rotate(-90 150 150)" data-p=".64" pathLength="1" style="stroke-dasharray:.64 1"/>
+      <circle cx="150" cy="150" r="64" stroke="#46d9ff" stroke-width="26" stroke-linecap="round" transform="rotate(-90 150 150)" data-p=".92" pathLength="1" style="stroke-dasharray:.92 1"/>
+    </svg>
+    <div class="ring-stats">
+      <div style="--c:#c6ff3d"><strong data-b="count">640</strong><span>/ 780 kcal · Move</span></div>
+      <div style="--c:#ff7a3d"><strong data-b="count">42</strong><span>/ 60 min · Exercise</span></div>
+      <div style="--c:#46d9ff"><strong data-b="count">11</strong><span>/ 12 h · Stand</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="feats pad" data-scene="features">
+  <article class="tile tile--wide" data-b="box">
+    <div class="tile__head"><h3 data-b="type">Heart rate · today</h3><span class="bpm"><strong data-b="count">62</strong> bpm resting</span></div>
+    <svg class="hr" viewBox="0 0 600 160" preserveAspectRatio="none" fill="none" data-b="draw">
+      <path d="M0 110 L40 108 L60 70 L72 130 L84 100 L140 104 L180 96 L200 40 L214 140 L226 90 L300 94 L360 86 L380 30 L394 150 L406 80 L480 84 L520 78 L540 50 L552 120 L564 84 L600 82" stroke="#ff7a3d" stroke-width="2.6" stroke-linejoin="round"/>
+    </svg>
+  </article>
+  <article class="tile" data-b="box">
+    <h3 data-b="type">This week</h3>
+    <div class="week" data-b="grow"><i style="--h:60%"></i><i style="--h:82%"></i><i style="--h:44%"></i><i style="--h:96%"></i><i style="--h:70%"></i><i style="--h:30%" class="dim"></i><i style="--h:12%" class="dim"></i></div>
+    <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+  </article>
+  <article class="tile" data-b="box">
+    <h3 data-b="type">Recovery</h3>
+    <div class="recov"><strong data-b="count">87</strong><span>%</span></div>
+    <p data-b="text">Green light. Your coach suggests intervals today.</p>
+  </article>
+  <article class="tile tile--wide" data-b="box">
+    <div class="tile__head"><h3 data-b="type">Streak</h3><span class="bpm"><strong data-b="count">46</strong> days</span></div>
+    <div class="streak" data-b="grow"><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </article>
+</section>
+
+<section class="plans pad" data-scene="workouts">
+  <h2 class="h2" data-b="title">Workouts that <em>fit the day.</em></h2>
+  <div class="wos">
+    <article class="wo" data-b="box" style="--c:#c6ff3d"><span class="wo__min" data-b="count">20</span><small>min</small><h3 data-b="type">HIIT Ignite</h3><p>Bodyweight · high intensity</p></article>
+    <article class="wo" data-b="box" style="--c:#46d9ff"><span class="wo__min" data-b="count">15</span><small>min</small><h3 data-b="type">Morning mobility</h3><p>Stretch · low intensity</p></article>
+    <article class="wo" data-b="box" style="--c:#ff7a3d"><span class="wo__min" data-b="count">32</span><small>min</small><h3 data-b="type">Easy 5K</h3><p>Run · zone 2</p></article>
+  </div>
+</section>
+
+<section class="price pad" data-scene="pricing">
+  <div class="pr" data-b="box"><h3 data-b="type">Free</h3><strong data-b="count">€0</strong><ul data-b="stagger"><li>Rings &amp; streaks</li><li>Basic workouts</li><li>Sync any watch</li></ul></div>
+  <div class="pr pr--pro" data-b="box"><span class="badge" data-b="pop">Best value</span><h3 data-b="type">Pro</h3><strong data-b="count">€6.99</strong><ul data-b="stagger"><li>AI coach &amp; daily plan</li><li>Recovery score</li><li>300+ guided workouts</li></ul><a class="btn btn--dark" data-b="pop">Try 30 days free</a></div>
+</section>
+
+<footer class="footer pad" data-scene="footer">
+  <h2 class="footer__title" data-b="title">Your heart <em>will thank you.</em></h2>
+  <div class="footer__base" data-b="stagger"><span>© 2026 Pulse Health</span><span>Not a medical device</span><span>Privacy · Terms</span></div>
+</footer>
+
+</body>
+</html>

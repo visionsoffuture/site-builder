@@ -1,0 +1,22 @@
+// Display faces needed by title cards and the launcher previews.
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/inter-tight/600.css';
+import '@fontsource/shippori-mincho/500.css';
+import '@fontsource/anton/400.css';
+import '@fontsource/unbounded/800.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/bricolage-grotesque/800.css';
+import '@fontsource/fraunces/300.css';
+import '@fontsource/fraunces/300-italic.css';
+import '@fontsource/noto-serif-georgian/500.css';
+import '@fontsource/dm-serif-display/400.css';
+import '@fontsource/silkscreen/400.css';
+import '@fontsource/young-serif/400.css';
+import '@fontsource/manrope/600.css';
+import '@fontsource/sora/600.css';

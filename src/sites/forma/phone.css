@@ -1,0 +1,27 @@
+.is-phone.forma {
+  --p-display: var(--sans); --p-acc: var(--ink); --p-on-acc: var(--bg); --p-r: 8px;
+  --p-surface: var(--bg2); --p-line: rgba(29,28,26,.1); --p-glass: rgba(239,234,226,.88);
+}
+.fo-logo { font: 800 19px var(--sans); letter-spacing: .32em; }
+.fo-tabs { border-radius: 14px; }
+.fo-h1 { font-weight: 800; font-size: 50px; line-height: .95; letter-spacing: -.065em; margin-bottom: 20px; }
+.fo-room { aspect-ratio: 1 / 1.05; border-radius: 10px; }
+.fo-room .chair { left: 30%; width: 44%; }
+.fo-room .lamp { right: 8%; width: 16%; }
+.fo-room .plant { width: 22%; }
+.fo-room .hot.h1 { left: auto; right: 6%; top: auto; bottom: 6%; font-size: 12px; }
+.fo-cats .cat { width: 132px; padding: 18px; }
+.fo-cats .cat svg { width: 48px; height: 48px; margin-bottom: 12px; }
+.fo-cats .cat b { font-size: 16px; }
+.fo-art { aspect-ratio: 1 / .95; border-radius: 10px; }
+.fo-ar { position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; padding: 8px 12px; border-radius: 999px; background: #fff; }
+.fo-ar .p-i { width: 17px; height: 17px; }
+.fo-info { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: 18px; }
+.fo-h2 { font: 800 30px/1 var(--sans); letter-spacing: -.05em; margin-top: 6px; }
+.fo-info strong { font: 800 24px var(--sans); letter-spacing: -.04em; }
+.fo-sw { margin: 16px 0; }
+.fo-buy { display: grid; grid-template-columns: 1fr 54px; gap: 10px; }
+.fo-like { width: 54px; height: 54px; border-radius: 17px; }
+.fo-craft { padding: 26px; border-radius: 10px; background: #8f9b84; display: grid; gap: 8px; }
+.fo-craft strong { font: 800 56px/1 var(--sans); letter-spacing: -.06em; }
+.fo-craft span { color: #2f3529; font-size: 15px; }

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bloom &amp; Co. — app</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/bloom/phone.js"></script>
+</head>
+<body class="bloom is-phone">
+
+<header class="p-top" data-scene="app bar" data-sticky="top">
+  <a class="p-iconbtn" data-b="pop"><i data-i="menu"></i></a>
+  <a class="p-top__brand bl-logo" data-b="title">Bloom &amp; Co.</a>
+  <a class="p-iconbtn" data-b="pop"><i data-i="bag"></i><span class="p-badge">1</span></a>
+</header>
+
+<nav class="p-tabs" data-scene="tab bar" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="flower"></i>Shop</a>
+  <a class="p-tab" data-b="pop"><i data-i="calendar"></i>Club</a>
+  <a class="p-tab--fab" data-b="pop"><i data-i="gift"></i></a>
+  <a class="p-tab" data-b="pop"><i data-i="heart"></i>Saved</a>
+  <a class="p-tab" data-b="pop"><i data-i="user"></i>Me</a>
+</nav>
+
+<section class="p-sec" data-scene="hero">
+  <span class="pill" data-b="pop">🌷 Order by 2pm, delivered today</span>
+  <h1 class="p-h1 bl-h1" data-b="title">Flowers that <em>say it better.</em></h1>
+  <div class="bouquet bl-bouquet" data-b="media">
+    <div class="halo"></div>
+    <svg class="stems" viewBox="0 0 400 460" fill="none" data-b="draw">
+      <path d="M200 440 C 196 360 150 300 120 200" stroke="#5e7d4e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M200 440 C 204 340 210 260 206 150" stroke="#5e7d4e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M200 440 C 210 360 260 300 292 210" stroke="#5e7d4e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M200 440 C 180 380 110 360 70 300" stroke="#5e7d4e" stroke-width="4" stroke-linecap="round"/>
+      <path d="M200 440 C 230 390 300 370 336 312" stroke="#5e7d4e" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <div class="fl fl--a" style="--c:#e0577a;--c2:#f6a5b9"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="fl fl--b" style="--c:#f4d98b;--c2:#fff1c4"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="fl fl--c" style="--c:#c86fd0;--c2:#ecc0f0"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="fl fl--d" style="--c:#ff8a6a;--c2:#ffc9b8"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="fl fl--e" style="--c:#f1f0ea;--c2:#ffffff"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="wrap"></div>
+  </div>
+</section>
+
+<section class="p-sec p-sec--tight" data-scene="occasions">
+  <div class="p-chips" data-b="stagger"><span class="p-chip is-on">All</span><span class="p-chip">Birthday</span><span class="p-chip">Love</span><span class="p-chip">Thank you</span><span class="p-chip">Sympathy</span></div>
+</section>
+
+<section class="p-sec" data-scene="bouquets">
+  <div class="p-head"><h2 class="p-h2" data-b="title">This <em>week</em></h2><a data-b="fade">See all</a></div>
+  <div class="p-grid2">
+    <article class="bq bl-bq" data-b="box"><div class="bq__art" style="--bg:#f9d6dc"><div class="fl" style="--c:#e0577a;--c2:#f6a5b9;--s:80px"><i></i><i></i><i></i><i></i><i></i><b></b></div></div><h3 data-b="type">The Romantic</h3><span class="price" data-b="count">₾95</span></article>
+    <article class="bq bl-bq" data-b="box"><div class="bq__art" style="--bg:#fbe9b8"><div class="fl" style="--c:#f4b740;--c2:#ffe08a;--s:80px"><i></i><i></i><i></i><i></i><i></i><b></b></div></div><h3 data-b="type">Sunday Sun</h3><span class="price" data-b="count">₾75</span></article>
+    <article class="bq bl-bq" data-b="box"><div class="bq__art" style="--bg:#eadcf7"><div class="fl" style="--c:#9a6fd0;--c2:#d8c4f3;--s:80px"><i></i><i></i><i></i><i></i><i></i><b></b></div></div><h3 data-b="type">Lavender Hour</h3><span class="price" data-b="count">₾85</span></article>
+    <article class="bq bl-bq" data-b="box"><div class="bq__art" style="--bg:#dfe9d6"><div class="fl" style="--c:#f1f0ea;--c2:#ffffff;--s:80px"><i></i><i></i><i></i><i></i><i></i><b></b></div></div><h3 data-b="type">Quiet White</h3><span class="price" data-b="count">₾110</span></article>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="delivery">
+  <div class="bl-track" data-b="box">
+    <div class="p-head"><b data-b="type">Your order is on its way</b><span class="p-small" data-b="type">ETA 14:20</span></div>
+    <div class="bl-steps" data-b="stagger"><span class="is-on">Arranged</span><span class="is-on">Wrapped</span><span class="is-on is-now">On the bike</span><span>Delivered</span></div>
+    <div class="p-bar"><i data-b="line" style="--w:72%"></i></div>
+    <p class="bl-msg" data-b="text">Card: “Just because.” — A.</p>
+  </div>
+</section>
+
+</body>
+</html>

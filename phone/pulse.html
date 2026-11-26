@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pulse — app</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/pulse/phone.js"></script>
+</head>
+<body class="pulse is-phone">
+
+<header class="p-top" data-scene="app bar" data-sticky="top">
+  <div class="p-top__brand pu-hi"><span class="p-avatar" data-b="pop">TK</span><span><small data-b="type">Tuesday, 24 Nov</small><b data-b="type">Summary</b></span></div>
+  <div class="p-top__side p-top__side--r"><a class="p-iconbtn" data-b="pop"><i data-i="calendar"></i></a></div>
+</header>
+
+<nav class="p-tabs" data-scene="tab bar" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="home"></i>Today</a>
+  <a class="p-tab" data-b="pop"><i data-i="chart"></i>Trends</a>
+  <a class="p-tab--fab" data-b="pop"><i data-i="play"></i></a>
+  <a class="p-tab" data-b="pop"><i data-i="dumbbell"></i>Workouts</a>
+  <a class="p-tab" data-b="pop"><i data-i="user"></i>Me</a>
+</nav>
+
+<section class="p-sec" data-scene="rings">
+  <div class="pu-rings" data-b="box">
+    <svg viewBox="0 0 300 300" fill="none" data-b="draw">
+      <circle cx="150" cy="150" r="128" stroke="rgba(198,255,61,.14)" stroke-width="28"/>
+      <circle cx="150" cy="150" r="94" stroke="rgba(255,122,61,.14)" stroke-width="28"/>
+      <circle cx="150" cy="150" r="60" stroke="rgba(70,217,255,.14)" stroke-width="28"/>
+      <circle cx="150" cy="150" r="128" stroke="#c6ff3d" stroke-width="28" stroke-linecap="round" transform="rotate(-90 150 150)" data-p=".82" pathLength="1" style="stroke-dasharray:.82 1"/>
+      <circle cx="150" cy="150" r="94" stroke="#ff7a3d" stroke-width="28" stroke-linecap="round" transform="rotate(-90 150 150)" data-p=".64" pathLength="1" style="stroke-dasharray:.64 1"/>
+      <circle cx="150" cy="150" r="60" stroke="#46d9ff" stroke-width="28" stroke-linecap="round" transform="rotate(-90 150 150)" data-p=".92" pathLength="1" style="stroke-dasharray:.92 1"/>
+    </svg>
+    <div class="ring-stats pu-stats">
+      <div style="--c:#c6ff3d"><strong data-b="count">640</strong><span>/780 kcal</span></div>
+      <div style="--c:#ff7a3d"><strong data-b="count">42</strong><span>/60 min</span></div>
+      <div style="--c:#46d9ff"><strong data-b="count">11</strong><span>/12 h</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec p-sec--tight" data-scene="coach">
+  <div class="pu-coach" data-b="box" data-from="left">
+    <span class="p-ico"><i data-i="sparkle"></i></span>
+    <p data-b="type">Recovery 87%. Perfect day for intervals — 20 min HIIT gets you to your Move goal.</p>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="metrics">
+  <div class="p-grid2">
+    <div class="tile pu-tile" data-b="box"><h3 data-b="type">Heart rate</h3><div class="bpm"><strong data-b="count">62</strong> bpm</div>
+      <svg class="hr" viewBox="0 0 300 100" preserveAspectRatio="none" fill="none" data-b="draw"><path d="M0 70 L30 68 L44 40 L54 86 L64 60 L110 62 L130 20 L142 94 L152 56 L210 58 L230 30 L240 80 L250 54 L300 52" stroke="#ff7a3d" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="tile pu-tile" data-b="box"><h3 data-b="type">Steps</h3><div class="bpm"><strong data-b="count">8,412</strong></div>
+      <div class="week pu-week" data-b="grow"><i style="--h:60%"></i><i style="--h:82%"></i><i style="--h:44%"></i><i style="--h:96%"></i><i style="--h:70%"></i><i style="--h:30%" class="dim"></i><i style="--h:12%" class="dim"></i></div></div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="workouts">
+  <div class="p-head"><h2 class="p-h2" data-b="title">For <em>you</em></h2><a data-b="fade">Browse</a></div>
+  <div class="p-scroll">
+    <article class="wo pu-wo" data-b="box" style="--c:#c6ff3d"><span class="wo__min">20</span><small>min</small><h3 data-b="type">HIIT Ignite</h3><p>High intensity</p></article>
+    <article class="wo pu-wo" data-b="box" style="--c:#46d9ff"><span class="wo__min">15</span><small>min</small><h3 data-b="type">Mobility</h3><p>Low intensity</p></article>
+    <article class="wo pu-wo" data-b="box" style="--c:#ff7a3d"><span class="wo__min">32</span><small>min</small><h3 data-b="type">Easy 5K</h3><p>Zone 2 run</p></article>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="streak">
+  <div class="tile pu-streak" data-b="box">
+    <div class="tile__head"><h3 data-b="type">Streak</h3><span class="bpm"><strong data-b="count">46</strong> days 🔥</span></div>
+    <div class="streak" data-b="grow"><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i></div>
+  </div>
+</section>
+
+</body>
+</html>

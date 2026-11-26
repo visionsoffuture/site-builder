@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>FORMA — app</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/forma/phone.js"></script>
+</head>
+<body class="forma is-phone">
+
+<header class="p-top" data-scene="app bar" data-sticky="top">
+  <a class="p-top__brand fo-logo" data-b="type">FORMA</a>
+  <div class="p-top__side p-top__side--r"><a class="p-iconbtn" data-b="pop"><i data-i="camera"></i></a><a class="p-iconbtn" data-b="pop"><i data-i="bag"></i><span class="p-badge">2</span></a></div>
+</header>
+
+<nav class="p-tabs fo-tabs" data-scene="tab bar" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="home"></i>Home</a>
+  <a class="p-tab" data-b="pop"><i data-i="sofa"></i>Shop</a>
+  <a class="p-tab" data-b="pop"><i data-i="camera"></i>AR view</a>
+  <a class="p-tab" data-b="pop"><i data-i="heart"></i>Saved</a>
+  <a class="p-tab" data-b="pop"><i data-i="user"></i>Account</a>
+</nav>
+
+<section class="p-sec" data-scene="hero">
+  <h1 class="p-h1 fo-h1" data-b="title">Made to <em>outlast</em> trends.</h1>
+  <div class="room fo-room" data-b="media">
+    <div class="room__wall"></div><div class="room__floor"></div><div class="room__window"></div>
+    <div class="lamp"><i class="lamp__shade"></i><i class="lamp__pole"></i><i class="lamp__base"></i></div>
+    <div class="chair"><i class="chair__back"></i><i class="chair__seat"></i><i class="chair__arm"></i><i class="chair__leg l1"></i><i class="chair__leg l2"></i></div>
+    <div class="plant"><i class="plant__pot"></i><i class="plant__leaf a"></i><i class="plant__leaf b"></i><i class="plant__leaf c"></i></div>
+    <span class="hot h1" data-b="pop"><i></i>Oslo chair · €1,290</span>
+  </div>
+</section>
+
+<section class="p-sec p-sec--tight" data-scene="categories">
+  <div class="p-scroll fo-cats">
+    <a class="cat" data-b="box"><svg viewBox="0 0 80 80" fill="none" data-b="draw"><path d="M22 34h36v14H22zM26 34V16h28v18M26 48v18M54 48v18" stroke="#1d1c1a" stroke-width="2.6" stroke-linejoin="round"/></svg><b>Seating</b></a>
+    <a class="cat" data-b="box"><svg viewBox="0 0 80 80" fill="none" data-b="draw"><path d="M10 30h60M18 30v36M62 30v36M18 44h44" stroke="#1d1c1a" stroke-width="2.6" stroke-linecap="round"/></svg><b>Tables</b></a>
+    <a class="cat" data-b="box"><svg viewBox="0 0 80 80" fill="none" data-b="draw"><path d="M16 12h48v56H16zM16 31h48M16 50h48M40 12v19" stroke="#1d1c1a" stroke-width="2.6" stroke-linejoin="round"/></svg><b>Storage</b></a>
+    <a class="cat" data-b="box"><svg viewBox="0 0 80 80" fill="none" data-b="draw"><path d="M26 28h28L46 12H34zM40 28v36M28 66h24" stroke="#1d1c1a" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg><b>Lighting</b></a>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="product">
+  <div class="feature__art fo-art" data-b="media">
+    <div class="chair chair--big"><i class="chair__back"></i><i class="chair__seat"></i><i class="chair__arm"></i><i class="chair__leg l1"></i><i class="chair__leg l2"></i></div>
+    <span class="fo-ar" data-b="pop"><i data-i="camera"></i>View in your room</span>
+  </div>
+  <div class="fo-info">
+    <div><p class="kicker" data-b="type">Bestseller · 4.9 ★</p><h2 class="fo-h2" data-b="title">Oslo lounge chair</h2></div>
+    <strong data-b="count">€1,290</strong>
+  </div>
+  <div class="swatch-row fo-sw" data-b="stagger"><span class="is-on" style="--c:#c9a074">Oak</span><span style="--c:#6b4a33">Walnut</span><span style="--c:#e1d3bd">Ash</span></div>
+  <div class="fo-buy" data-b="stagger"><a class="p-btn fo-add">Add to cart</a><a class="p-iconbtn fo-like"><i data-i="heart"></i></a></div>
+  <ul class="perks" data-b="stagger"><li>Free delivery &amp; assembly</li><li>100-night home trial</li><li>10-year warranty</li></ul>
+</section>
+
+<section class="p-sec" data-scene="craft">
+  <div class="fo-craft" data-b="box"><strong data-b="count">84,000</strong><span data-b="text">trees planted with our customers — one for every piece.</span></div>
+</section>
+
+</body>
+</html>

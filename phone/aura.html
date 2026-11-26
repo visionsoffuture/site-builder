@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>aura — app</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/aura/phone.js"></script>
+</head>
+<body class="aura is-phone">
+
+<header class="p-top" data-scene="app bar" data-sticky="top">
+  <a class="p-iconbtn" data-b="pop"><i data-i="search"></i></a>
+  <a class="p-top__brand a-logo" data-b="title">aura</a>
+  <a class="p-iconbtn" data-b="pop"><i data-i="bag"></i><span class="p-badge">2</span></a>
+</header>
+
+<nav class="p-tabs" data-scene="tab bar" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="home"></i>Home</a>
+  <a class="p-tab" data-b="pop"><i data-i="grid"></i>Shop</a>
+  <a class="p-tab" data-b="pop"><i data-i="sparkle"></i>Ritual</a>
+  <a class="p-tab" data-b="pop"><i data-i="heart"></i>Saved</a>
+  <a class="p-tab" data-b="pop"><i data-i="user"></i>Me</a>
+</nav>
+
+<section class="p-sec" data-scene="hero">
+  <div class="scene a-scene" data-b="media">
+    <div class="arch arch--1"></div><div class="arch arch--2"></div>
+    <div class="plinth plinth--1"></div><div class="plinth plinth--2"></div>
+    <div class="dropper"><i class="dropper__bulb"></i><i class="dropper__collar"></i><i class="dropper__glass"><b>aura</b><small>serum 01</small></i></div>
+    <div class="jar"><i class="jar__lid"></i><i class="jar__body"><b>aura</b></i></div>
+    <div class="leaf"></div>
+  </div>
+  <p class="eyebrow a-eyebrow" data-b="type">The barrier ritual — new</p>
+  <h1 class="p-h1 a-h1" data-b="title">Skin, <em>but softer.</em></h1>
+  <a class="btn p-btn--block a-btn" data-b="pop">Shop the ritual — €86</a>
+</section>
+
+<section class="p-sec p-sec--tight" data-scene="concerns">
+  <div class="p-chips" data-b="stagger"><span class="p-chip is-on">Barrier</span><span class="p-chip">Redness</span><span class="p-chip">Glow</span><span class="p-chip">Dryness</span><span class="p-chip">Sensitive</span></div>
+</section>
+
+<section class="p-sec" data-scene="ritual">
+  <div class="a-rit" data-b="box">
+    <div class="p-head"><h2 class="p-h2" data-b="title">Today’s <em>ritual</em></h2><span class="p-small" data-b="type">2 of 3</span></div>
+    <div class="p-seg" style="--n:2" data-b="fade"><span class="is-on">Morning</span><span>Night</span></div>
+    <div class="a-steps" data-b="stagger">
+      <div class="is-done"><i data-i="check"></i><span><b>Cloud Cleanser</b><small>30 seconds, lukewarm</small></span></div>
+      <div class="is-done"><i data-i="check"></i><span><b>Serum 01</b><small>Three drops, pressed in</small></span></div>
+      <div><i></i><span><b>Barrier Cream</b><small>A pea, warmed between palms</small></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="bestsellers">
+  <div class="p-head"><h2 class="p-h2" data-b="title">Bestsellers</h2><a data-b="fade">Shop all</a></div>
+  <div class="p-grid2">
+    <article class="prod a-prod" data-b="box"><div class="prod__img p1"><i></i></div><h3 data-b="type">Cloud Cleanser</h3><span data-b="count">€24</span></article>
+    <article class="prod a-prod" data-b="box"><div class="prod__img p2"><i></i></div><h3 data-b="type">Serum 01</h3><span data-b="count">€38</span></article>
+    <article class="prod a-prod" data-b="box"><div class="prod__img p3"><i></i></div><h3 data-b="type">Barrier Cream</h3><span data-b="count">€32</span></article>
+    <article class="prod a-prod" data-b="box"><div class="prod__img p4"><i></i></div><h3 data-b="type">Lip Balm</h3><span data-b="count">€14</span></article>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="quiz">
+  <div class="a-quiz" data-b="box" data-from="left">
+    <div><b data-b="type">Not sure where to start?</b><small>Two-minute skin quiz</small></div>
+    <a class="p-iconbtn" data-b="pop"><i data-i="arrow"></i></a>
+  </div>
+</section>
+
+</body>
+</html>

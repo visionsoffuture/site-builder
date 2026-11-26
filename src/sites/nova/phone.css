@@ -1,0 +1,36 @@
+.is-phone.nova {
+  --p-display: var(--sans); --p-acc: var(--blue); --p-on-acc: #fff;
+  --p-surface: #fff; --p-line: rgba(13,19,36,.07); --p-glass: rgba(246,247,251,.86);
+}
+.nova .p-h2 { font-weight: 700; letter-spacing: -.04em; }
+.nova .p-card { box-shadow: 0 0 0 1px var(--p-line), 0 12px 30px -22px rgba(13,19,36,.3); }
+.nova .p-ico { background: #fff; box-shadow: 0 0 0 1px var(--p-line), 0 6px 16px -10px rgba(13,19,36,.3); color: var(--blue); }
+.nova .p-tab--fab { border-radius: 50%; }
+.nv-hi { gap: 10px; font-family: var(--sans); }
+.nv-hi small { display: block; font-size: 11.5px; color: var(--mute); font-weight: 500; }
+.nv-hi b { font-size: 15.5px; }
+.nova .p-avatar { background: linear-gradient(135deg, #ffd9c4, #d7d0ff); color: var(--ink); }
+
+.nv-bal { position: relative; overflow: hidden; padding-top: 18px; }
+.nv-bal .mesh { inset: -20% -20% 30%; }
+.nv-bal .mesh i:nth-child(1) { width: 280px; height: 280px; right: -10%; top: 0; }
+.nv-bal .mesh i:nth-child(2) { width: 240px; height: 240px; left: -20%; right: auto; top: 30%; }
+.nv-bal > *:not(.mesh) { position: relative; }
+.nv-bal__in { display: grid; justify-items: center; text-align: center; gap: 4px; }
+.nv-cur { display: inline-flex; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; box-shadow: 0 0 0 1px var(--p-line); }
+.nv-cur .p-i { width: 15px; height: 15px; rotate: 90deg; }
+.nv-amount { font: 700 46px/1.1 var(--sans); letter-spacing: -.05em; font-variant-numeric: tabular-nums; margin-top: 10px; }
+.nv-delta { font-size: 13px; color: #1a7f5a; font-weight: 600; }
+.nv-chart { width: 100%; height: 80px; margin: 10px 0 6px; }
+.nv-acts { margin-top: 10px; }
+.nv-card { width: 82%; aspect-ratio: 1.586; rotate: 0deg; }
+.nv-cards .card--big { width: 82%; rotate: 0deg; }
+.nv-vaults { display: grid; gap: 12px; }
+.nv-vault { display: grid; grid-template-columns: 44px 1fr; gap: 2px 12px; align-items: center; }
+.nv-emoji { grid-row: span 2; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--bg); font-size: 21px; }
+.nv-vault b { font-weight: 700; }
+.nv-vault small { color: var(--mute); font-size: 12.5px; }
+.nv-vault .p-bar { grid-column: 1 / -1; margin-top: 12px; }
+.nv-tx { border-top: 0; padding-top: 0; margin: 0; gap: 16px; }
+.nv-tx li { font-size: 14px; grid-template-columns: 42px 1fr auto; }
+.nv-tx i { width: 42px; height: 42px; border-radius: 14px; font-size: 16px; }

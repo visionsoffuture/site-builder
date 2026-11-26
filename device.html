@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Phone — device view</title>
+  <link rel="stylesheet" href="/src/engine/builder.css" />
+  <link rel="stylesheet" href="/src/stage/stage.css" />
+  <link rel="stylesheet" href="/src/stage/device.css" />
+</head>
+<body class="dv">
+  <div class="dv-bg"></div>
+
+  <aside class="dv-info">
+    <span class="dv-n"></span>
+    <h1 class="dv-name"></h1>
+    <p class="dv-kind"></p>
+    <div class="dv-chip">Phone version · 402 × 874</div>
+    <div class="dv-chip dv-style"></div>
+    <div class="dv-swatches"><i data-k="bg"></i><i data-k="accent"></i><i data-k="ink"></i></div>
+    <div class="dv-nav">
+      <a class="dv-prev" title="Previous site (←)">←</a>
+      <a class="dv-web" target="_blank">Web version ↗</a>
+      <a class="dv-next" title="Next site (→)">→</a>
+    </div>
+    <p class="dv-keys">Space pause · R replay · S skip · ← → switch site</p>
+  </aside>
+
+  <div class="dv-device">
+    <div class="dv-phone">
+      <div class="dv-screen">
+        <div class="dv-status"><span class="dv-time">9:41</span><i class="dv-island"></i>
+          <svg class="dv-icons" viewBox="0 0 66 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0.5" width="3" height="11.5" rx="1"/><path d="M30 3.2a9 9 0 0 1 11.6 0l-1.4 1.5a7 7 0 0 0-8.8 0zM32.3 5.6a5.6 5.6 0 0 1 7 0l-1.4 1.5a3.6 3.6 0 0 0-4.2 0zM34.7 8.1a2 2 0 0 1 2.2 0l-1.1 1.4z"/><rect x="46" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="47.8" y="2.8" width="13.4" height="6.4" rx="1.6"/><rect x="64" y="4" width="1.6" height="4" rx=".8" opacity=".45"/></g></svg>
+        </div>
+        <iframe id="f" title="phone site"></iframe>
+        <i class="dv-home"></i>
+      </div>
+      <i class="dv-btn dv-btn--a"></i><i class="dv-btn dv-btn--b"></i><i class="dv-btn dv-btn--c"></i><i class="dv-btn dv-btn--d"></i>
+    </div>
+  </div>
+
+  <aside class="dv-dock"></aside>
+
+  <script type="module">
+    // Presents a PHONE version inside an iPhone frame, with the build HUD docked beside it.
+    //   ?site=noir   ?site=all (montage)   ?record   ?speed=1.5   (other params pass through)
+    import '/src/stage/fonts.js';
+    import gsap from 'gsap';
+    import { createHud } from '/src/engine/hud.js';
+    import { play, idsFrom, createCard, siteOf } from '/src/stage/runner.js';
+    import { SITES } from '/src/sites/registry.js';
+
+    const q = new URLSearchParams(location.search);
+    const siteArg = q.get('site') || 'noir';
+    const ids = idsFrom(siteArg);
+    const record = q.has('record');
+    ['site', 'record'].forEach((k) => q.delete(k));
+    if (ids.length > 1 && !q.has('speed')) q.set('speed', '2');
+    q.set('hud', 'parent');
+
+    const $ = (s) => document.querySelector(s);
+    const frame = $('#f');
+    const dock = $('.dv-dock');
+    const screen = $('.dv-screen');
+
+    // fit the phone to the window height
+    const PH = 902, PW = 430;
+    const fit = () => {
+      const s = Math.min((innerHeight * 0.92) / PH, (innerWidth - 40) / PW, 1.15);
+      document.body.style.setProperty('--s', s);
+    };
+    fit();
+    addEventListener('resize', fit);
+
+    // site info + theming
+    function setSite(s, i) {
+      const idx = SITES.findIndex((x) => x.id === s.id);
+      $('.dv-n').textContent = `${String(idx + 1).padStart(2, '0')} / ${String(SITES.length).padStart(2, '0')}`;
+      $('.dv-name').textContent = s.name;
+      $('.dv-name').style.fontFamily = s.font;
+      $('.dv-kind').textContent = s.kind;
+      $('.dv-style').textContent = 'Build style · ' + (s.style || 'blueprint');
+      document.querySelectorAll('.dv-swatches i').forEach((el) => { el.style.background = s[el.dataset.k]; el.title = s[el.dataset.k]; });
+      document.body.style.setProperty('--site-bg', s.bg);
+      document.body.style.setProperty('--site-ink', s.ink);
+      document.body.style.setProperty('--site-accent', s.accent);
+      $('.dv-web').href = `/web/${s.id}.html`;
+      const k = SITES.findIndex((x) => x.id === s.id);
+      const go = (d) => { const n = SITES[(k + d + SITES.length) % SITES.length]; const p = new URLSearchParams(location.search); p.set('site', n.id); return `?${p}`; };
+      $('.dv-prev').href = go(-1);
+      $('.dv-next').href = go(1);
+      document.title = `${s.name} — phone`;
+    }
+
+    // docked HUD driven by messages from the iframe
+    let hud = null;
+    const local = () => gsap.timeline();
+    addEventListener('message', (e) => {
+      const d = e.data;
+      if (!d || d.sb !== 'hud' || e.source !== frame.contentWindow) return;
+      if (d.op === 'begin') { document.querySelectorAll('.sb-term').forEach((t) => t.remove()); dock.innerHTML = ''; hud = createHud({ file: d.file, parent: dock, skin: d.skin }); return; }
+      if (!hud) return;
+      switch (d.op) {
+        case 'load': hud.loadSnippets(d.list); break;
+        case 'shown': hud.setShown(d.n); break;
+        case 'intro': { const t = local(); hud.intro(t, 0); t.timeScale(d.rate || 1); break; }
+        case 'show': hud.show(local(), 0); break;
+        case 'hideCode': hud.hideCode(local(), 0); break;
+        case 'hideStatus': hud.hideStatus(local(), 0); break;
+        case 'status': hud.status(d.name, d.i, d.n); break;
+        case 'progress': hud.progress(d.p); break;
+        case 'done': hud.done(d.n, d.secs); break;
+      }
+    });
+
+    addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') location.href = $('.dv-prev').href;
+      if (e.key === 'ArrowRight') location.href = $('.dv-next').href;
+    });
+
+    setSite(siteOf(ids[0]), 0);
+    play({
+      frame,
+      ids,
+      card: createCard(screen),
+      label: 'phone',
+      record,
+      onSite: setSite,
+      fileName: ids.length > 1 ? `site-builder-device-montage-${ids.length}` : `${ids[0]}-device`,
+      urlFor: (id, i, hold) => {
+        const p = new URLSearchParams(q);
+        if (hold) p.set('hold', '1');
+        if (ids.length > 1 && i > 0) p.set('intro', '0');
+        return `/phone/${id}.html?${p}`;
+      },
+    });
+  </script>
+</body>
+</html>

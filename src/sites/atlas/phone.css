@@ -1,0 +1,36 @@
+.is-phone.atlas {
+  --p-display: var(--serif); --p-acc: var(--teal); --p-on-acc: #fff;
+  --p-surface: #fffaf2; --p-line: rgba(20,32,31,.1); --p-glass: rgba(242,237,228,.86);
+}
+.atlas .p-top__brand { font: 400 24px var(--serif); }
+.atlas .p-top__brand svg { width: 26px; height: 26px; }
+.atlas .p-h2 { font-weight: 400; font-size: 30px; }
+.atlas .p-avatar { background: var(--clay); color: #fff; }
+.at-h1 { font-weight: 400; font-size: 48px; line-height: .98; letter-spacing: -.03em; margin-bottom: 18px; }
+.at-search { margin-bottom: 14px; }
+.at-search span { flex: 1; }
+.at-chips .p-chip.is-on { background: var(--teal); color: #fff; }
+.at-scape { height: 440px; border-radius: 28px; }
+.at-scape .mt--3 { height: 34%; }
+.at-scape .road { left: 46%; width: 50%; right: auto; height: 36%; }
+.at-scape__copy { position: absolute; left: 20px; right: 20px; bottom: 20px; color: #f2ede4; }
+.at-scape__copy .tag { color: #f1caa2; }
+.at-scape__copy h2 { font: 400 40px/1 var(--serif); margin: 6px 0 4px; }
+.at-price { font: 400 13px var(--mono); }
+.at-fav { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,.7); backdrop-filter: blur(8px); }
+.at-place { width: 56%; }
+.at-place .place__art { border-radius: 18px; margin-bottom: 8px; }
+.at-place h3 { font-size: 21px; }
+.at-place p { font-size: 12.5px; }
+.at-trip { display: grid; gap: 14px; padding: 22px; border-radius: 26px; background: var(--ink); color: var(--bg); }
+.at-trip .tag { color: #f1caa2; }
+.at-trip__top { display: flex; justify-content: space-between; align-items: center; }
+.at-days { font: 400 13px var(--mono); padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.12); }
+.at-days::after { content: " days to go"; }
+.at-trip h3 { font: 400 32px/1.05 var(--serif); }
+.at-tl { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 1px dashed rgba(242,237,228,.35); display: grid; gap: 12px; }
+.at-tl li { position: relative; display: grid; grid-template-columns: 58px 1fr; gap: 8px; font-size: 14px; }
+.at-tl li::before { content: ""; position: absolute; left: -19px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); }
+.at-tl li.is-done::before { background: var(--clay); }
+.at-tl b { font: 400 12px var(--mono); color: #a9c7c8; padding-top: 2px; }
+.at-trip .p-btn { background: var(--bg); color: var(--ink); }

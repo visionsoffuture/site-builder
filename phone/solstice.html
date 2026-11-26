@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Solstice ’27 — app</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/solstice/phone.js"></script>
+</head>
+<body class="sol is-phone">
+
+<header class="p-top" data-scene="app bar" data-sticky="top">
+  <a class="p-top__brand s-logo" data-b="type">SOLSTICE ’27</a>
+  <a class="btn btn--sun btn--sm" data-b="pop">My ticket</a>
+</header>
+
+<nav class="p-tabs" data-scene="tab bar" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="home"></i>Home</a>
+  <a class="p-tab" data-b="pop"><i data-i="music"></i>Lineup</a>
+  <a class="p-tab" data-b="pop"><i data-i="calendar"></i>Plan</a>
+  <a class="p-tab" data-b="pop"><i data-i="map"></i>Map</a>
+  <a class="p-tab" data-b="pop"><i data-i="ticket"></i>Wallet</a>
+</nav>
+
+<section class="s-hero" data-scene="hero">
+  <div class="sun" data-b="media" data-from="bottom"><i></i></div>
+  <div class="sea"></div>
+  <div class="s-hero__in">
+    <p class="hero__date" data-b="type">21—23 June · Batumi Beach</p>
+    <h1 class="s-h1" data-b="title">Solstice <br>festival</h1>
+    <div class="countdown s-count" data-b="stagger"><div><strong>214</strong><span>days</span></div><div><strong>08</strong><span>hrs</span></div><div><strong>41</strong><span>min</span></div></div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="my plan">
+  <div class="p-head"><h2 class="s-h2" data-b="title">My plan</h2><span class="tag" data-b="pop">6 sets saved</span></div>
+  <div class="p-seg s-seg" data-b="box"><span class="is-on">Fri 21</span><span>Sat 22</span><span>Sun 23</span></div>
+  <div class="s-plan" data-b="stagger">
+    <div class="s-set" style="--c:#ff6b35"><time>18:30</time><span><b>The Saltmarsh</b><small>Main Beach</small></span><i data-i="heart"></i></div>
+    <div class="s-set" style="--c:#ff3e9d"><time>20:15</time><span><b>KALI</b><small>The Pines</small></span><i data-i="heart"></i></div>
+    <div class="s-set is-now" style="--c:#ffd166"><time>21:40</time><span><b>Nova Waves</b><small>Main Beach · sunset set</small></span><em>LIVE</em></div>
+    <div class="s-set" style="--c:#ff3e9d"><time>23:59</time><span><b>Dusk Theory</b><small>The Pines</small></span><i data-i="heart"></i></div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="stages">
+  <h2 class="s-h2" data-b="title">Stages</h2>
+  <div class="p-scroll s-stages">
+    <article class="stage s-a" data-b="box"><span>01</span><h3>Main Beach</h3><svg viewBox="0 0 120 60" fill="none" data-b="draw"><path d="M4 56 C 30 6, 90 6, 116 56" stroke="currentColor" stroke-width="3"/><path d="M60 56V20" stroke="currentColor" stroke-width="3"/></svg></article>
+    <article class="stage s-b" data-b="box"><span>02</span><h3>The Pines</h3><svg viewBox="0 0 120 60" fill="none" data-b="draw"><path d="M20 56 L36 14 L52 56 M50 56 L66 6 L82 56 M80 56 L94 24 L108 56" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></article>
+    <article class="stage s-c" data-b="box"><span>03</span><h3>Lighthouse</h3><svg viewBox="0 0 120 60" fill="none" data-b="draw"><path d="M50 56 L54 14 H66 L70 56 Z M54 14 L60 4 L66 14 M66 22 L112 8 M66 22 L112 34" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></article>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="wallet">
+  <div class="ticket ticket--hot s-ticket" data-b="box">
+    <h3 data-b="type">Weekend pass</h3>
+    <strong class="s-name" data-b="title">Giorgi K.</strong>
+    <p>3 days · camping · locker 214</p>
+    <div class="s-qr" data-b="grow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+</body>
+</html>

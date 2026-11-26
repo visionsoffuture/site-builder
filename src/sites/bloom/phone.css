@@ -1,0 +1,21 @@
+.is-phone.bloom {
+  --p-display: var(--serif); --p-acc: var(--rose); --p-on-acc: #fff;
+  --p-surface: #fff; --p-line: rgba(58,31,43,.1); --p-glass: rgba(251,241,234,.86);
+}
+.bl-logo { font: 400 22px var(--serif); }
+.bloom .p-h2 { font-weight: 400; font-size: 30px; }
+.bloom .p-chip.is-on { background: var(--rose); color: #fff; }
+.bl-h1 { font-weight: 400; font-size: 52px; line-height: .98; letter-spacing: -.04em; margin: 18px 0 20px; }
+.bl-bouquet { aspect-ratio: 1 / 1.05; }
+.bl-bouquet .fl { --s: 98px; } .bl-bouquet .fl--b { --s: 90px; } .bl-bouquet .fl--c { --s: 90px; } .bl-bouquet .fl--d, .bl-bouquet .fl--e { --s: 76px; }
+.bl-bq { gap: 2px 6px; }
+.bl-bq .bq__art { border-radius: 22px; margin-bottom: 8px; }
+.bl-bq h3 { font-size: 17px; }
+.bl-track { padding: 20px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px var(--p-line), 0 18px 40px -30px rgba(58,31,43,.4); display: grid; gap: 14px; }
+.bl-track .p-head { margin: 0; }
+.bl-track .p-head b { font: 400 19px var(--serif); }
+.bl-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font-size: 11px; font-weight: 600; color: var(--mute); text-align: center; }
+.bl-steps span { padding: 8px 0; border-radius: 10px; background: var(--bg); }
+.bl-steps .is-on { color: var(--ink); background: var(--blush); }
+.bl-steps .is-now { background: var(--rose); color: #fff; }
+.bl-msg { font: 400 16px var(--serif); color: var(--mute); }

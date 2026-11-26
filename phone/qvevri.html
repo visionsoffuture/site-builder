@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ქვევრი — აპლიკაცია</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/qvevri/phone.js"></script>
+</head>
+<body class="qv is-phone">
+
+<header class="p-top" data-scene="ზედა ზოლი" data-sticky="top">
+  <a class="p-top__brand logo"><svg viewBox="0 0 40 40" fill="none" data-b="draw"><path d="M14 6h12M16 6c0 4-8 8-8 18 0 7 5 11 12 11s12-4 12-11c0-10-8-14-8-18" stroke="#c9a24d" stroke-width="1.8" stroke-linecap="round"/></svg><span data-b="type">ქვევრი</span></a>
+  <div class="p-top__side p-top__side--r"><a class="p-iconbtn" data-b="pop"><i data-i="bag"></i><span class="p-badge">2</span></a></div>
+</header>
+
+<nav class="p-tabs" data-scene="ნავიგაცია" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="home"></i>მთავარი</a>
+  <a class="p-tab" data-b="pop"><i data-i="wine"></i>ღვინო</a>
+  <a class="p-tab" data-b="pop"><i data-i="calendar"></i>ტური</a>
+  <a class="p-tab" data-b="pop"><i data-i="map"></i>მარანი</a>
+  <a class="p-tab" data-b="pop"><i data-i="user"></i>პროფილი</a>
+</nav>
+
+<section class="p-sec" data-scene="მთავარი">
+  <p class="kicker" data-b="type">კახეთი · ველისციხე · 1890</p>
+  <h1 class="p-h1 q-h1" data-b="title">8000 წლის <em>ტრადიცია</em></h1>
+  <div class="cellar q-cellar" data-b="media">
+    <svg class="vine" viewBox="0 0 400 220" fill="none" data-b="draw">
+      <path d="M0 40 C 80 10, 140 70, 220 40 S 340 20, 400 50" stroke="#6f7d3c" stroke-width="2.2"/>
+      <path class="fill" d="M60 26 c 14 -16 34 -6 30 10 c -4 14 -26 14 -30 -10z" fill="#5d6b2f"/>
+      <path class="fill" d="M300 22 c 16 -12 32 2 24 16 c -8 12 -26 8 -24 -16z" fill="#5d6b2f"/>
+      <g class="fill" fill="#5a1d3a"><circle cx="86" cy="76" r="8"/><circle cx="97" cy="85" r="8"/><circle cx="80" cy="90" r="8"/><circle cx="91" cy="99" r="8"/><circle cx="85" cy="110" r="7"/></g>
+    </svg>
+    <div class="qvevri"><i class="qvevri__mouth"></i><i class="qvevri__body"></i><i class="qvevri__shine"></i></div>
+    <div class="ground"></div>
+    <span class="unesco" data-b="pop">UNESCO<br>2013</span>
+  </div>
+  <p class="p-lead q-lead" data-b="text">ღვინო, რომელიც მიწაში ჩაფლულ თიხის ქვევრებში ბუნებრივად დუღს და მწიფდება.</p>
+</section>
+
+<section class="p-sec" data-scene="ღვინოები">
+  <div class="p-head"><h2 class="p-h2" data-b="title">ჩვენი <em>ღვინოები</em></h2><a data-b="fade">ყველა</a></div>
+  <div class="p-scroll">
+    <article class="wine q-wine" data-b="box" style="--w:#c9862f"><div class="wine__stage"><div class="bottle"><i class="bottle__neck"></i><i class="bottle__body"><b>რქაწითელი</b><small>2022</small></i></div></div><h3 data-b="type">რქაწითელი</h3><span class="price" data-b="count">₾65</span><p>ქარვისფერი</p></article>
+    <article class="wine q-wine" data-b="box" style="--w:#6b0f24"><div class="wine__stage"><div class="bottle"><i class="bottle__neck"></i><i class="bottle__body"><b>საფერავი</b><small>2021</small></i></div></div><h3 data-b="type">საფერავი</h3><span class="price" data-b="count">₾78</span><p>წითელი მშრალი</p></article>
+    <article class="wine q-wine" data-b="box" style="--w:#d6a94a"><div class="wine__stage"><div class="bottle"><i class="bottle__neck"></i><i class="bottle__body"><b>მწვანე</b><small>2023</small></i></div></div><h3 data-b="type">კახური მწვანე</h3><span class="price" data-b="count">₾58</span><p>ქარვისფერი</p></article>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="ჯავშანი">
+  <div class="q-book" data-b="box">
+    <h2 class="p-h2" data-b="title">დაჯავშნე <em>ტური</em></h2>
+    <p class="p-small" data-b="type">დეგუსტაცია · 5 ღვინო · 90 წუთი</p>
+    <div class="q-days" data-b="stagger"><span><small>ორშ</small>24</span><span class="is-on"><small>სამ</small>25</span><span><small>ოთხ</small>26</span><span><small>ხუთ</small>27</span><span><small>პარ</small>28</span></div>
+    <div class="q-guests" data-b="fade"><span>სტუმრები</span><div><a>−</a><b>2</b><a>+</a></div></div>
+    <a class="p-btn p-btn--block" data-b="pop">დაჯავშნა · ₾120</a>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="პროცესი">
+  <h2 class="p-h2" data-b="title">ვენახიდან <em>ქვევრამდე</em></h2>
+  <ol class="q-steps" data-b="stagger">
+    <li><b>I</b><span><strong>რთველი</strong><small>ყურძენს ხელით ვკრეფთ.</small></span></li>
+    <li><b>II</b><span><strong>დაწურვა</strong><small>ხის საწნახელში.</small></span></li>
+    <li><b>III</b><span><strong>დადუღება</strong><small>ჭაჭასთან ერთად, ქვევრში.</small></span></li>
+    <li><b>IV</b><span><strong>დავარგება</strong><small>გაზაფხულამდე.</small></span></li>
+  </ol>
+</section>
+
+</body>
+</html>

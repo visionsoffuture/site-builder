@@ -1,0 +1,28 @@
+.is-phone.terra {
+  --p-display: var(--serif); --p-acc: var(--terra); --p-on-acc: #f6ece0;
+  --p-surface: #e8e1d5; --p-line: rgba(30,27,23,.12); --p-glass: rgba(239,233,223,.85);
+}
+.t-logo { font: 400 28px/1 var(--serif); }
+.t-tag { font-size: 11.5px; }
+.terra .p-h2 { font-weight: 400; font-size: 36px; }
+.t-h1 { font-weight: 400; font-size: 64px; line-height: .88; letter-spacing: -.04em; margin: 16px 0 22px; }
+.t-fig { margin: 0; display: grid; gap: 10px; }
+.t-fig .window { aspect-ratio: 3 / 3.5; }
+.t-cap { display: flex; justify-content: space-between; font-size: 12px; color: var(--mute); }
+.t-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
+.t-meta strong { display: block; font: 400 36px/1 var(--serif); }
+.t-meta span { font-size: 11.5px; color: var(--mute); }
+.t-cards { margin-top: 18px; }
+.t-card { width: 64%; display: grid; gap: 4px; }
+.t-card .thumb { justify-self: stretch; width: auto; aspect-ratio: 3 / 3.6; margin-bottom: 10px; }
+.t-card h3 { font: 400 28px/1 var(--serif); }
+.t-card p { font-size: 12.5px; color: var(--mute); }
+.t-ethos { margin-top: 14px; }
+.t-ethos .p-row { grid-template-columns: 46px 1fr auto; padding: 16px 0; }
+.t-ethos svg { width: 42px; height: 42px; }
+.t-ethos b { font: 400 22px var(--serif); }
+.t-contact { padding: 26px 22px; border-radius: 26px; background: var(--terra); color: #f6ece0; display: grid; gap: 16px; }
+.t-contact .idx { color: rgba(246,236,224,.75); }
+.t-ct { font: 400 46px/.92 var(--serif); letter-spacing: -.03em; }
+.t-ct em { color: #2a1a12; }
+.t-btn { background: #f6ece0; color: var(--ink); justify-content: space-between; }

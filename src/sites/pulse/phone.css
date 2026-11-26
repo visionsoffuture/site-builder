@@ -1,0 +1,27 @@
+.is-phone.pulse {
+  --p-display: var(--sans); --p-acc: var(--lime); --p-on-acc: #08090b;
+  --p-surface: var(--bg2); --p-line: rgba(255,255,255,.08); --p-glass: rgba(8,9,11,.84);
+}
+.pulse .p-h2 { font-weight: 600; letter-spacing: -.05em; }
+.pu-hi { gap: 10px; }
+.pu-hi small { display: block; font-size: 11.5px; color: var(--mute); font-weight: 400; }
+.pu-hi b { font-size: 20px; letter-spacing: -.03em; }
+.pulse .p-avatar { background: var(--lime); color: #08090b; }
+.pu-rings { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 20px; border-radius: 28px; background: var(--bg2); box-shadow: inset 0 0 0 1px var(--line); }
+.pu-rings svg { width: 100%; }
+.pu-stats { gap: 14px; }
+.pu-stats strong { font-size: 28px; }
+.pu-coach { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 20px; background: linear-gradient(90deg, rgba(198,255,61,.12), var(--bg2)); box-shadow: inset 0 0 0 1px rgba(198,255,61,.25); font-size: 14px; }
+.pu-coach .p-ico { background: var(--lime); color: #08090b; box-shadow: none; }
+.pu-tile { min-height: 190px; padding: 16px; border-radius: 22px; gap: 6px; }
+.pu-tile h3 { font-size: 13px; }
+.pu-tile .bpm strong { font-size: 24px; }
+.pu-tile .hr { height: 80px; }
+.pu-week { min-height: 80px; gap: 5px; }
+.pu-week i { border-radius: 5px; }
+.pu-wo { width: 58%; min-height: 200px; padding: 20px; }
+.pu-wo .wo__min { font-size: 54px; top: 18px; left: 20px; }
+.pu-wo small { top: 32px; left: 92px; }
+.pu-wo h3 { font-size: 20px; }
+.pu-streak { min-height: 0; padding: 20px; }
+.pu-streak .streak { grid-template-columns: repeat(14, 1fr); gap: 5px; }

@@ -1,0 +1,92 @@
+.qv {
+  --bg: #2b0a10; --bg2: #3a1018; --ink: #f5ecdf; --mute: #c3aa9c; --gold: #c9a24d; --wine: #5a1220; --clay: #b7653a; --line: rgba(245,236,223,.12);
+  --serif: "Noto Serif Georgian", Georgia, serif; --sans: "Noto Sans Georgian", system-ui, sans-serif; --mono: "DM Mono", ui-monospace, monospace;
+  --canvas: #1d070b; --canvas-dot: rgba(255,255,255,.08); --wire: #c9a24d; --wire-ink: #2b0a10;
+  --skel: rgba(245,236,223,.07); --skel-shine: rgba(255,255,255,.08);
+  background: var(--bg); color: var(--ink); font: 400 15.5px/1.75 var(--sans);
+}
+.qv em { font-style: normal; color: var(--gold); }
+.kicker { font: 500 13px var(--sans); color: var(--gold); letter-spacing: .04em; }
+.h2 { font: 500 clamp(38px, 5vw, 72px)/1.15 var(--serif); letter-spacing: -.01em; }
+.btn { display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border-radius: 4px; font: 500 14.5px var(--sans); transition: background .3s, color .3s; }
+.btn--sm { height: 42px; padding: 0 18px; font-size: 14px; }
+.btn--gold { background: var(--gold); color: var(--bg); }
+.btn--gold:hover { background: #e0bd6a; }
+.btn--line { box-shadow: inset 0 0 0 1px rgba(245,236,223,.4); }
+.btn--line:hover { background: var(--ink); color: var(--bg); }
+
+.nav { display: flex; align-items: center; justify-content: space-between; height: 82px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.logo { display: flex; align-items: center; gap: 10px; font: 700 24px var(--serif); }
+.logo svg { width: 30px; height: 30px; }
+.nav__links { display: flex; gap: 32px; font-size: 14.5px; color: var(--mute); }
+.nav__links a:hover { color: var(--ink); }
+
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 50px; align-items: center; padding-block: 60px 100px; background: radial-gradient(ellipse 60% 70% at 80% 50%, #4a1420, var(--bg) 70%); }
+.hero__title { font: 700 clamp(46px, 5.6vw, 88px)/1.12 var(--serif); letter-spacing: -.015em; margin: 22px 0 26px; }
+.hero__lead { max-width: 480px; color: var(--mute); font-size: 16.5px; }
+.hero__cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 36px; }
+.cellar { position: relative; aspect-ratio: 1 / 1.08; border-radius: 6px; overflow: hidden; background: linear-gradient(180deg, #3d1219 0%, #2a0b10 60%); box-shadow: inset 0 0 0 1px var(--line); }
+.vine { position: absolute; left: 0; right: 0; top: 4%; width: 100%; }
+.is-built .vine { animation: sway 8s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes sway { 50% { rotate: 1deg; } }
+.qvevri { position: absolute; left: 50%; bottom: 8%; width: 54%; aspect-ratio: 1 / 1.25; translate: -50% 0; }
+.qvevri__body { position: absolute; inset: 6% 0 0; border-radius: 48% 48% 50% 50% / 40% 40% 60% 60%; background: radial-gradient(ellipse 70% 60% at 35% 35%, #e09a63, #b7653a 45%, #7a3a1d 85%); box-shadow: inset -20px -30px 60px rgba(40,10,5,.5); }
+.qvevri__mouth { position: absolute; left: 33%; right: 33%; top: 0; height: 10%; border-radius: 50%; background: radial-gradient(ellipse at 50% 60%, #1a0606 40%, #8a4625 42%, #c2774a 70%); z-index: 1; }
+.qvevri__shine { position: absolute; left: 20%; top: 20%; width: 10%; height: 34%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,220,180,.45), transparent); filter: blur(2px); }
+.ground { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(180deg, #3b2416, #24150c); box-shadow: 0 -2px 0 #4f3020; }
+.ground::before { content: ""; position: absolute; inset: 0; background: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1.5px); background-size: 9px 9px; }
+.unesco { position: absolute; right: 7%; top: 44%; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; text-align: center; font: 500 11px/1.25 var(--mono); letter-spacing: .1em; color: var(--bg); background: var(--gold); rotate: -10deg; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+.wines { padding-block: 120px; background: var(--bg); }
+.wines__head { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: end; }
+.wines__head p { color: var(--mute); }
+.bottles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 60px; }
+.wine { background: var(--bg2); border-radius: 6px; padding: 16px 16px 22px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.wine:hover { transform: translateY(-6px); }
+.wine__stage { grid-column: 1 / -1; height: 340px; border-radius: 4px; display: grid; place-items: end center; padding-bottom: 30px; margin-bottom: 18px; background: radial-gradient(ellipse 60% 50% at 50% 60%, color-mix(in srgb, var(--w) 30%, #2b0a10), #22080c 75%); }
+.bottle { display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 24px 22px rgba(0,0,0,.5)); }
+.bottle__neck { width: 24px; height: 80px; border-radius: 6px 6px 2px 2px; background: linear-gradient(90deg, #0f1a14, #2c3b31 45%, #0f1a14); box-shadow: inset 0 14px 0 var(--gold); }
+.bottle__body { position: relative; width: 84px; height: 190px; border-radius: 34px 34px 8px 8px; background: linear-gradient(90deg, #0d1712, #26352b 35%, #3a4a3f 45%, #0d1712); display: grid; place-content: center; text-align: center; }
+.bottle__body::after { content: ""; position: absolute; left: 8px; right: 8px; top: 64px; bottom: 30px; background: #f2e6d2; z-index: 0; border-top: 3px solid var(--w); }
+.bottle__body b, .bottle__body small { position: relative; z-index: 1; color: #2b0a10; }
+.bottle__body b { font: 700 9px/1.2 var(--serif); margin-top: 26px; max-width: 70px; white-space: nowrap; }
+.bottle__body small { font: 500 10px var(--mono); color: #7a5a4a; }
+.wine h3 { font: 500 22px/1.3 var(--serif); }
+.wine p { grid-column: 1; font-size: 13.5px; color: var(--mute); }
+.price { grid-column: 2; grid-row: 2; font: 500 18px var(--serif); color: var(--gold); }
+
+.process { padding-block: 10px 120px; background: var(--bg); }
+.process .h2 { margin-top: 14px; }
+.process__line { display: block; height: 1px; background: var(--gold); margin-top: 56px; opacity: .6; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+.steps li { padding-top: 26px; position: relative; }
+.steps li::before { content: ""; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; rotate: 45deg; background: var(--gold); }
+.steps b { font: 400 38px/1 var(--serif); color: var(--gold); }
+.steps h3 { font: 500 22px/1.3 var(--serif); margin: 14px 0 6px; }
+.steps p { color: var(--mute); font-size: 14.5px; }
+
+.numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding-block: 0 110px; background: var(--bg); }
+.num { padding: 34px 30px; border-left: 1px solid var(--line); display: grid; gap: 6px; }
+.num:first-child { border-left: 0; padding-left: 0; }
+.num strong { font: 700 clamp(56px, 6vw, 96px)/1 var(--serif); color: var(--gold); }
+.num span { color: var(--mute); }
+
+.footer { padding-block: 110px 34px; background: var(--wine); overflow: hidden; }
+.footer__title { font: 700 clamp(44px, 6vw, 92px)/1.12 var(--serif); }
+.footer__sub { color: var(--mute); max-width: 520px; margin-top: 18px; }
+.footer__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+.footer__cols div { display: grid; }
+.footer__cols b { font-weight: 500; color: var(--gold); font-size: 13.5px; }
+.footer__word { font: 700 clamp(110px, 21vw, 330px)/1.1 var(--serif); text-align: center; color: transparent; -webkit-text-stroke: 1.2px rgba(201,162,77,.5); margin-top: 50px; }
+.footer__base { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--mute); }
+
+@media (max-width: 960px) {
+  .nav__links { display: none; }
+  .hero, .wines__head { grid-template-columns: 1fr; }
+  .hero { gap: 40px; padding-block: 40px 70px; }
+  .bottles { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); }
+  .steps { grid-template-columns: 1fr 1fr; row-gap: 36px; }
+  .numbers, .footer__cols { grid-template-columns: 1fr; }
+  .num, .num:first-child { border-left: 0; padding: 22px 0; border-top: 1px solid var(--line); }
+  .wines { padding-block: 80px; }
+}

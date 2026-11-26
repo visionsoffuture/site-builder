@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>VOLT — app</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/volt/phone.js"></script>
+</head>
+<body class="volt is-phone">
+
+<header class="p-top" data-scene="app bar" data-sticky="top">
+  <a class="p-top__brand logo"><svg viewBox="0 0 24 24" fill="none" data-b="draw"><path d="M13.5 2 4 14h7l-1.5 8L20 9.5h-7L13.5 2z" stroke="#ff4d1a" stroke-width="1.8" stroke-linejoin="round"/></svg><span data-b="type">VOLT</span></a>
+  <span class="v-status" data-b="pop"><i></i>Parked · Locked</span>
+  <a class="p-iconbtn" data-b="pop"><i data-i="bell"></i></a>
+</header>
+
+<nav class="p-tabs" data-scene="tab bar" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="home"></i>Car</a>
+  <a class="p-tab" data-b="pop"><i data-i="bolt"></i>Charge</a>
+  <a class="p-tab--fab" data-b="pop"><i data-i="plus"></i></a>
+  <a class="p-tab" data-b="pop"><i data-i="map"></i>Trips</a>
+  <a class="p-tab" data-b="pop"><i data-i="user"></i>Profile</a>
+</nav>
+
+<section class="p-sec v-hero" data-scene="hero">
+  <p class="tag" data-b="type">VOLT R · Launch edition</p>
+  <h1 class="v-h1" data-b="title">Zero <em>hesitation</em></h1>
+  <div class="car v-car" data-b="media" data-from="left">
+    <div class="car__glow"></div>
+    <svg viewBox="0 0 800 260" fill="none" data-b="draw">
+      <path class="fill" d="M44 198 L50 174 C54 162 72 154 112 148 L246 126 C304 94 364 76 444 74 C524 72 586 90 646 124 L718 138 C750 144 766 160 768 180 L770 198 Z" fill="url(#body)"/>
+      <path d="M44 198 L50 174 C54 162 72 154 112 148 L246 126 C304 94 364 76 444 74 C524 72 586 90 646 124 L718 138 C750 144 766 160 768 180 L770 198" stroke="#f2f2f2" stroke-width="2"/>
+      <path class="fill" d="M270 124 C326 98 376 86 444 84 C506 84 552 98 598 122 Z" fill="url(#glass)"/>
+      <path d="M120 170 L 320 168 M 470 168 L 700 166" stroke="#ff4d1a" stroke-width="2"/>
+      <circle cx="190" cy="198" r="44" stroke="#f2f2f2" stroke-width="2"/><circle cx="616" cy="198" r="44" stroke="#f2f2f2" stroke-width="2"/>
+      <circle class="fill" cx="190" cy="198" r="43" fill="#0d0d0d"/><circle class="fill" cx="616" cy="198" r="43" fill="#0d0d0d"/>
+      <circle class="fill" cx="190" cy="198" r="26" fill="none" stroke="#ff4d1a" stroke-width="2.5" stroke-dasharray="6 6"/>
+      <circle class="fill" cx="616" cy="198" r="26" fill="none" stroke="#ff4d1a" stroke-width="2.5" stroke-dasharray="6 6"/>
+      <defs>
+        <linearGradient id="body" x1="0" y1="70" x2="0" y2="200" gradientUnits="userSpaceOnUse"><stop stop-color="#3a3a3a"/><stop offset=".55" stop-color="#151515"/><stop offset="1" stop-color="#050505"/></linearGradient>
+        <linearGradient id="glass" x1="270" y1="84" x2="598" y2="124" gradientUnits="userSpaceOnUse"><stop stop-color="#1c2630"/><stop offset=".6" stop-color="#3b4b58"/><stop offset="1" stop-color="#11161b"/></linearGradient>
+      </defs>
+    </svg>
+    <div class="car__floor"></div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="battery">
+  <div class="v-batt" data-b="box">
+    <div class="v-batt__top"><span class="p-small">Battery</span><span class="p-small">Charging · 11 kW</span></div>
+    <div class="v-batt__num"><strong data-b="count">82</strong><span>%</span><em data-b="type">524 km range</em></div>
+    <div class="v-cells" data-b="grow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div>
+    <div class="v-batt__foot p-small" data-b="type">Full by 06:40 · limit 90%</div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="controls">
+  <div class="p-grid4" data-b="stagger">
+    <div class="p-action"><span class="p-ico v-ico is-on"><i data-i="bolt"></i></span>Climate</div>
+    <div class="p-action"><span class="p-ico v-ico"><i data-i="settings"></i></span>Unlock</div>
+    <div class="p-action"><span class="p-ico v-ico"><i data-i="flame"></i></span>Seats</div>
+    <div class="p-action"><span class="p-ico v-ico"><i data-i="pin"></i></span>Locate</div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="specs">
+  <div class="v-specs" data-b="stagger">
+    <div><strong>1.9<small>s</small></strong><span>0–100 km/h</span></div>
+    <div><strong>1,480<small>hp</small></strong><span>Tri-motor</span></div>
+    <div><strong>350<small>km/h</small></strong><span>Top speed</span></div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="configure">
+  <div class="p-head"><h2 class="v-h2" data-b="title">Your <em>spec</em></h2><a data-b="fade">Edit</a></div>
+  <div class="swatches v-sw" data-b="stagger"><i style="--c:#111"></i><i style="--c:#d9d9d9"></i><i style="--c:#ff4d1a"></i><i style="--c:#1f3a5f"></i><i style="--c:#4b5320"></i></div>
+  <div class="p-list" data-b="stagger">
+    <div class="p-row"><span class="p-ico"><i data-i="star"></i></span><span><b>Inferno Orange</b><small>Exterior · matte</small></span><span class="p-small">€4,500</span></div>
+    <div class="p-row"><span class="p-ico"><i data-i="grid"></i></span><span><b>Carbon aero pack</b><small>Downforce +120 kg</small></span><span class="p-small">€12,000</span></div>
+  </div>
+  <a class="btn btn--hot v-btn" data-b="pop">Reserve · €5,000 deposit</a>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Nova — app</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/nova/phone.js"></script>
+</head>
+<body class="nova is-phone">
+
+<header class="p-top" data-scene="app bar" data-sticky="top">
+  <div class="p-top__brand nv-hi"><span class="p-avatar" data-b="pop">AB</span><span><small data-b="type">Good afternoon</small><b data-b="type">Ana Beridze</b></span></div>
+  <div class="p-top__side p-top__side--r"><a class="p-iconbtn" data-b="pop"><i data-i="search"></i></a><a class="p-iconbtn" data-b="pop"><i data-i="bell"></i><span class="p-badge">2</span></a></div>
+</header>
+
+<nav class="p-tabs" data-scene="tab bar" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="home"></i>Home</a>
+  <a class="p-tab" data-b="pop"><i data-i="card"></i>Cards</a>
+  <a class="p-tab--fab" data-b="pop"><i data-i="swap"></i></a>
+  <a class="p-tab" data-b="pop"><i data-i="chart"></i>Vaults</a>
+  <a class="p-tab" data-b="pop"><i data-i="user"></i>Profile</a>
+</nav>
+
+<section class="p-sec nv-bal" data-scene="balance">
+  <div class="mesh"><i></i><i></i></div>
+  <div class="nv-bal__in">
+    <div class="nv-cur" data-b="pop">🇪🇺 EUR · Main <i data-i="chevron"></i></div>
+    <strong class="nv-amount" data-b="count">€12,480.50</strong>
+    <span class="nv-delta" data-b="type">+ €312.40 this month</span>
+    <svg class="nv-chart" viewBox="0 0 260 80" fill="none" preserveAspectRatio="none" data-b="draw">
+      <path class="fill" d="M0 62 C30 58 40 40 70 44 S120 60 150 36 S210 30 230 16 L260 10 V80 H0Z" fill="url(#nv)"/>
+      <path d="M0 62 C30 58 40 40 70 44 S120 60 150 36 S210 30 230 16 L260 10" stroke="#3d5afe" stroke-width="2.5" stroke-linecap="round"/>
+      <defs><linearGradient id="nv" x1="0" y1="0" x2="0" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#3d5afe" stop-opacity=".25"/><stop offset="1" stop-color="#3d5afe" stop-opacity="0"/></linearGradient></defs>
+    </svg>
+  </div>
+  <div class="p-grid4 nv-acts" data-b="stagger">
+    <div class="p-action"><span class="p-ico"><i data-i="up"></i></span>Send</div>
+    <div class="p-action"><span class="p-ico"><i data-i="down"></i></span>Request</div>
+    <div class="p-action"><span class="p-ico"><i data-i="swap"></i></span>Exchange</div>
+    <div class="p-action"><span class="p-ico"><i data-i="plus"></i></span>Top up</div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="cards">
+  <div class="p-head"><h2 class="p-h2" data-b="title">Cards</h2><a data-b="fade">Manage</a></div>
+  <div class="p-scroll nv-cards">
+    <div class="card nv-card" data-b="media" data-from="left"><span class="card__logo">nova</span><i class="card__chip"></i><span class="card__num">•••• 4417</span><span class="card__name">ANA BERIDZE</span><span class="card__net"><i></i><i></i></span></div>
+    <div class="card card--big nv-card" data-b="media" data-from="left"><span class="card__logo">nova</span><i class="card__chip"></i><span class="card__num">•••• 2026</span><span class="card__name">METAL</span><span class="card__net"><i></i><i></i></span></div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="vaults">
+  <div class="p-head"><h2 class="p-h2" data-b="title">Vaults <em>4.2%</em></h2><a data-b="fade">+ New</a></div>
+  <div class="nv-vaults">
+    <div class="p-card nv-vault" data-b="box"><span class="nv-emoji">✈️</span><b>Japan 2027</b><small>€2,140 of €3,500</small><div class="p-bar"><i data-b="line" style="--w:61%"></i></div></div>
+    <div class="p-card nv-vault" data-b="box"><span class="nv-emoji">🏠</span><b>Apartment</b><small>€8,900 of €20,000</small><div class="p-bar"><i data-b="line" style="--w:44%;background:#ff8a5c"></i></div></div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="activity">
+  <div class="p-head"><h2 class="p-h2" data-b="title">Activity</h2><a data-b="fade">See all</a></div>
+  <ul class="tx nv-tx" data-b="stagger">
+    <li><i style="--c:#ffd6c2">☕</i><span>Coffee Lab<small>Today · Card</small></span><b>− €4.20</b></li>
+    <li><i style="--c:#d7f5ea">↓</i><span>Salary<small>Yesterday</small></span><b class="in">+ €3,200</b></li>
+    <li><i style="--c:#e3ddff">✈</i><span>Georgian Airways<small>Mon · ₾ → €</small></span><b>− €189.00</b></li>
+    <li><i style="--c:#fde68a">🛒</i><span>Spar Tbilisi<small>Sun · Card</small></span><b>− €36.80</b></li>
+  </ul>
+</section>
+
+</body>
+</html>

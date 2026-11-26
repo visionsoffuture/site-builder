@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kōyō Tea — app</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/koyo/phone.js"></script>
+</head>
+<body class="koyo is-phone">
+
+<header class="p-top" data-scene="app bar" data-sticky="top">
+  <a class="p-top__brand"><span class="seal" data-b="pop">紅</span><span data-b="type">Kōyō</span></a>
+  <div class="p-top__side p-top__side--r"><a class="p-iconbtn" data-b="pop"><i data-i="search"></i></a><a class="p-iconbtn" data-b="pop"><i data-i="bag"></i><span class="p-badge">1</span></a></div>
+</header>
+
+<nav class="p-tabs" data-scene="tab bar" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="home"></i>Home</a>
+  <a class="p-tab" data-b="pop"><i data-i="leaf"></i>Teas</a>
+  <a class="p-tab--fab" data-b="pop"><i data-i="timer"></i></a>
+  <a class="p-tab" data-b="pop"><i data-i="calendar"></i>Ceremony</a>
+  <a class="p-tab" data-b="pop"><i data-i="user"></i>Me</a>
+</nav>
+
+<section class="p-sec" data-scene="hero">
+  <p class="kicker" data-b="type">Est. 1892 · Uji, Kyoto</p>
+  <h1 class="p-h1 k-h1" data-b="title">Slow tea for <em>quiet</em> mornings.</h1>
+  <div class="hero__art k-art" data-b="media">
+    <svg class="enso" viewBox="0 0 400 400" fill="none" data-b="draw">
+      <path d="M232 52 C 320 66 366 150 348 228 C 330 306 252 356 176 342 C 96 328 46 256 56 180 C 64 118 108 70 170 56" stroke="#1b1a17" stroke-width="15" stroke-linecap="round"/>
+    </svg>
+    <div class="bowl"><div class="bowl__tea"></div><div class="bowl__foot"></div></div>
+    <svg class="steam" viewBox="0 0 120 120" fill="none" data-b="draw">
+      <path d="M40 110 C 30 90 54 80 42 60 C 32 44 50 30 44 12" stroke="#8d8676" stroke-width="2" stroke-linecap="round"/>
+      <path d="M70 110 C 60 92 84 82 72 62 C 62 46 82 32 74 16" stroke="#8d8676" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <p class="vert" data-b="type">一期一会</p>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="brew timer">
+  <div class="k-brew" data-b="box">
+    <svg class="k-ring" viewBox="0 0 120 120" fill="none" data-b="draw">
+      <circle cx="60" cy="60" r="52" stroke="rgba(27,26,23,.1)" stroke-width="8"/>
+      <circle cx="60" cy="60" r="52" stroke="#5d7032" stroke-width="8" stroke-linecap="round" stroke-dasharray="230 400" transform="rotate(-90 60 60)" class="fill"/>
+    </svg>
+    <div class="k-brew__t"><strong data-b="count">1:30</strong><small>remaining</small></div>
+    <div class="k-brew__info">
+      <b data-b="type">Matcha Hikari</b>
+      <div class="k-specs" data-b="stagger"><span>80°C</span><span>70 ml</span><span>2 scoops</span></div>
+      <a class="btn btn--ink k-start" data-b="pop">Pause</a>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="teas">
+  <div class="p-head"><h2 class="p-h2" data-b="title">Four <em>teas</em></h2><a data-b="fade">Shop all</a></div>
+  <div class="p-scroll">
+    <article class="tin-card k-tin" data-b="box" style="--t:#6b7f3a;--t2:#3f4d22"><div class="tin"><i class="tin__lid"></i><i class="tin__band"><b>抹茶</b></i></div><h3 data-b="type">Matcha Hikari</h3><span class="price" data-b="count">¥4,800</span></article>
+    <article class="tin-card k-tin" data-b="box" style="--t:#8a5a3c;--t2:#5a3523"><div class="tin"><i class="tin__lid"></i><i class="tin__band"><b>焙茶</b></i></div><h3 data-b="type">Hōjicha Ember</h3><span class="price" data-b="count">¥2,600</span></article>
+    <article class="tin-card k-tin" data-b="box" style="--t:#9aa86a;--t2:#5f6b33"><div class="tin"><i class="tin__lid"></i><i class="tin__band"><b>煎茶</b></i></div><h3 data-b="type">Sencha Asa</h3><span class="price" data-b="count">¥3,200</span></article>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="ceremony">
+  <p class="kicker" data-b="type">The way of tea</p>
+  <h2 class="p-h2 k-way" data-b="title">Four <em>movements</em></h2>
+  <ol class="k-steps" data-b="stagger">
+    <li><b>一</b><span><strong>Warm the bowl</strong><small>Hot water, a slow circle, let it go.</small></span></li>
+    <li><b>二</b><span><strong>Sift</strong><small>Two scoops through a fine sieve.</small></span></li>
+    <li><b>三</b><span><strong>Whisk</strong><small>Fifteen seconds, a quick “M”.</small></span></li>
+    <li><b>四</b><span><strong>Pause</strong><small>Turn the bowl twice. Three sips.</small></span></li>
+  </ol>
+</section>
+
+</body>
+</html>

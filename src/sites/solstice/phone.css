@@ -1,0 +1,33 @@
+.is-phone.sol {
+  --p-display: var(--display); --p-acc: var(--sun); --p-on-acc: var(--bg);
+  --p-surface: #241040; --p-line: rgba(255,244,230,.1); --p-glass: rgba(26,11,46,.82);
+}
+.s-logo { font: 800 19px var(--display); letter-spacing: -.03em; }
+.s-hero { position: relative; overflow: hidden; height: 560px; display: flex; align-items: flex-end; background: linear-gradient(180deg, #1a0b2e 0%, #4b1559 32%, #b72b6e 58%, #ff6b35 80%, #ffb347 100%); }
+.s-hero .sun { width: 330px; bottom: 26%; }
+.s-hero .sea { height: 28%; }
+.s-hero__in { position: relative; padding: 0 20px 26px; width: 100%; }
+.s-h1 { font: 800 74px/.82 var(--display); letter-spacing: -.06em; text-transform: uppercase; margin: 12px 0 18px; text-shadow: 0 10px 40px rgba(26,11,46,.4); }
+.s-count { margin: 0; }
+.s-count div { min-width: 0; flex: 1; }
+.s-count strong { font-size: 30px; }
+.s-h2 { font: 800 40px/.9 var(--display); letter-spacing: -.05em; text-transform: uppercase; }
+.sol .p-head { align-items: center; }
+.s-seg { margin-bottom: 14px; }
+.s-seg .is-on { background: var(--sun); color: var(--bg); }
+.s-plan { display: grid; gap: 10px; }
+.s-set { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 18px; background: var(--p-surface); border-left: 4px solid var(--c); }
+.s-set time { font: 500 14px "DM Mono", monospace; }
+.s-set b { display: block; font: 700 18px var(--display); letter-spacing: -.02em; }
+.s-set small { font-size: 12px; color: var(--mute); }
+.s-set .p-i { color: var(--mute); }
+.s-set.is-now { background: linear-gradient(90deg, rgba(255,209,102,.22), var(--p-surface)); }
+.s-set em { font: 500 10.5px "DM Mono", monospace; font-style: normal; padding: 4px 8px; border-radius: 999px; background: var(--pink); color: #fff; }
+.s-stages { margin-top: 14px; }
+.s-stages .stage { width: 62%; min-height: 230px; padding: 22px; }
+.s-stages .stage h3 { font-size: 32px; }
+.s-ticket { min-height: 0; padding: 26px; }
+.s-name { font: 800 44px/1 var(--display); letter-spacing: -.04em; }
+.s-qr { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; width: 140px; height: 140px; margin-top: 8px; padding: 10px; border-radius: 14px; background: var(--ink); }
+.s-qr i { background: var(--bg); border-radius: 2px; }
+.s-qr i:nth-child(3n+1), .s-qr i:nth-child(7), .s-qr i:nth-child(11), .s-qr i:nth-child(19) { background: transparent; }

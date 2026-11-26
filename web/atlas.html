@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atlas — Slow travel journeys</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/atlas/web.js"></script>
+</head>
+<body class="atlas">
+
+<header class="nav pad" data-scene="navigation">
+  <a class="logo"><svg viewBox="0 0 32 32" fill="none" data-b="draw"><circle cx="16" cy="16" r="13" stroke="#14201f" stroke-width="1.6"/><path d="M16 5l3.5 11L16 27l-3.5-11z" stroke="#1f5f5b" stroke-width="1.6" stroke-linejoin="round"/></svg><span data-b="type">Atlas</span></a>
+  <nav class="nav__links" data-b="stagger"><a>Journeys</a><a>Destinations</a><a>Journal</a><a>About</a></nav>
+  <a class="btn btn--ink btn--sm" data-b="pop">Plan a trip</a>
+</header>
+
+<section class="hero pad" data-scene="hero">
+  <div class="scape" data-b="media">
+    <div class="scape__sky"></div><div class="scape__sun"></div>
+    <div class="mt mt--1"></div><div class="mt mt--2"></div><div class="mt mt--3"></div>
+    <svg class="road" viewBox="0 0 600 300" preserveAspectRatio="none" fill="none" data-b="draw"><path d="M300 300 C 260 250, 380 220, 330 180 S 250 140, 300 110" stroke="#f2ede4" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/></svg>
+    <div class="hero__copy">
+      <p class="kicker" data-b="type">Small groups · 9 to 14 days · 32 countries</p>
+      <h1 class="hero__title" data-b="title">Go slow. <em>Go far.</em></h1>
+    </div>
+  </div>
+  <form class="search" data-b="box" data-from="bottom" onsubmit="return false">
+    <label><small>Where</small><b>Svaneti, Georgia</b></label>
+    <label><small>When</small><b>June 2027</b></label>
+    <label><small>Travellers</small><b>2 adults</b></label>
+    <button type="button">Find journeys →</button>
+  </form>
+</section>
+
+<section class="dest pad" data-scene="destinations">
+  <div class="sec-head"><h2 class="h2" data-b="title">Where we’re <em>going</em></h2><p data-b="text">Hand-built routes with local guides, family-run guesthouses and long lunches.</p></div>
+  <div class="dest__grid">
+    <article class="place" data-b="box"><div class="place__art art-svaneti" data-b="media"><i></i><i></i><b></b></div><span class="tag" data-b="type">Georgia</span><h3 data-b="type">Svaneti towers</h3><p><span data-b="count">9</span> nights · from <span data-b="count">€2,190</span></p></article>
+    <article class="place" data-b="box"><div class="place__art art-kumano" data-b="media"><i></i><i></i><b></b></div><span class="tag" data-b="type">Japan</span><h3 data-b="type">Kumano Kodō</h3><p><span data-b="count">11</span> nights · from <span data-b="count">€3,840</span></p></article>
+    <article class="place" data-b="box"><div class="place__art art-azores" data-b="media"><i></i><i></i><b></b></div><span class="tag" data-b="type">Portugal</span><h3 data-b="type">Azores by foot</h3><p><span data-b="count">8</span> nights · from <span data-b="count">€1,960</span></p></article>
+    <article class="place" data-b="box"><div class="place__art art-lofoten" data-b="media"><i></i><i></i><b></b></div><span class="tag" data-b="type">Norway</span><h3 data-b="type">Lofoten light</h3><p><span data-b="count">7</span> nights · from <span data-b="count">€2,750</span></p></article>
+  </div>
+</section>
+
+<section class="route pad" data-scene="itinerary">
+  <div class="route__map" data-b="media" data-from="left">
+    <svg viewBox="0 0 500 420" fill="none" data-b="draw">
+      <path d="M40 360 C 120 340, 110 260, 190 250 S 300 210, 280 150 S 380 80, 460 60" stroke="#1f5f5b" stroke-width="3" stroke-linecap="round"/>
+      <path d="M0 300 C 90 280, 160 330, 250 300 S 420 330, 500 290" stroke="rgba(20,32,31,.12)" stroke-width="1.5"/>
+      <path d="M0 200 C 120 180, 200 230, 300 200 S 420 170, 500 190" stroke="rgba(20,32,31,.12)" stroke-width="1.5"/>
+      <path d="M0 110 C 100 90, 220 140, 320 100 S 440 70, 500 90" stroke="rgba(20,32,31,.12)" stroke-width="1.5"/>
+      <g class="fill"><circle cx="40" cy="360" r="9" fill="#d9774b"/><circle cx="190" cy="250" r="9" fill="#1f5f5b"/><circle cx="280" cy="150" r="9" fill="#1f5f5b"/><circle cx="460" cy="60" r="9" fill="#d9774b"/></g>
+    </svg>
+    <span class="pin p1" data-b="pop">Kutaisi</span><span class="pin p2" data-b="pop">Mestia</span><span class="pin p3" data-b="pop">Ushguli</span>
+  </div>
+  <div class="route__copy">
+    <p class="kicker" data-b="type">Featured journey</p>
+    <h2 class="h2" data-b="title">Svaneti in <em>nine days</em></h2>
+    <ol class="days" data-b="stagger">
+      <li><b>01–02</b><span>Kutaisi · cave monasteries &amp; a supra welcome</span></li>
+      <li><b>03–05</b><span>Mestia · tower houses, Chalaadi glacier walk</span></li>
+      <li><b>06–08</b><span>Ushguli · Europe’s highest village, Shkhara views</span></li>
+      <li><b>09</b><span>Back to Tbilisi by the old mountain road</span></li>
+    </ol>
+    <a class="btn btn--ink" data-b="pop">See the full journey</a>
+  </div>
+</section>
+
+<section class="why pad" data-scene="why atlas">
+  <article data-b="box"><svg viewBox="0 0 48 48" fill="none" data-b="draw"><circle cx="18" cy="16" r="6" stroke="#1f5f5b" stroke-width="2"/><circle cx="32" cy="18" r="5" stroke="#1f5f5b" stroke-width="2"/><path d="M6 40c1-8 6-12 12-12s11 4 12 12M28 30c6 0 11 3 12 10" stroke="#14201f" stroke-width="2" stroke-linecap="round"/></svg><h3 data-b="type">Max 12 travellers</h3><p data-b="text">Small enough for family kitchens and mountain huts.</p></article>
+  <article data-b="box"><svg viewBox="0 0 48 48" fill="none" data-b="draw"><path d="M24 6c8 8 12 14 12 20a12 12 0 0 1-24 0c0-6 4-12 12-20z" stroke="#1f5f5b" stroke-width="2"/><path d="M18 28c0 4 3 6 6 6" stroke="#14201f" stroke-width="2" stroke-linecap="round"/></svg><h3 data-b="type">Low-carbon routes</h3><p data-b="text">Trains, ferries and our own feet wherever we can.</p></article>
+  <article data-b="box"><svg viewBox="0 0 48 48" fill="none" data-b="draw"><path d="M8 40V18l16-10 16 10v22z" stroke="#14201f" stroke-width="2" stroke-linejoin="round"/><path d="M19 40V28h10v12" stroke="#1f5f5b" stroke-width="2"/></svg><h3 data-b="type">Local hosts</h3><p data-b="text">Every guesthouse is family-run. Every guide is from there.</p></article>
+</section>
+
+<footer class="footer pad" data-scene="footer">
+  <div class="footer__top">
+    <h2 class="footer__title" data-b="title">Postcards, <em>once a month.</em></h2>
+    <form class="news" data-b="box" data-from="left" onsubmit="return false"><input placeholder="Your email" /><button type="button">Subscribe</button></form>
+  </div>
+  <div class="footer__word" data-b="title">Atlas</div>
+  <div class="footer__base" data-b="stagger"><span>© 2026 Atlas Journeys</span><span>Tbilisi · Lisbon · Kyoto</span><span>B Corp certified</span></div>
+</footer>
+
+</body>
+</html>

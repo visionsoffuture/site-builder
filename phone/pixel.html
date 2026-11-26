@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PIXELFORGE — app</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/sites/pixel/phone.js"></script>
+</head>
+<body class="pixel is-phone">
+
+<header class="p-top" data-scene="app bar" data-sticky="top">
+  <a class="p-top__brand logo"><svg viewBox="0 0 8 7" shape-rendering="crispEdges" data-b="pop"><path fill="#ff2ec4" d="M1 0h2v1h2V0h2v1h1v3H7v1H6v1H5v1H3V6H2V5H1V4H0V1h1z"/></svg><span data-b="type">PIXELFORGE</span></a>
+  <span class="px-coins" data-b="pop">◉ 1,250</span>
+</header>
+
+<nav class="p-tabs px-tabs" data-scene="tab bar" data-fixed="bottom">
+  <a class="p-tab is-on" data-b="pop"><i data-i="gamepad"></i>PLAY</a>
+  <a class="p-tab" data-b="pop"><i data-i="grid"></i>GAMES</a>
+  <a class="p-tab" data-b="pop"><i data-i="star"></i>SCORES</a>
+  <a class="p-tab" data-b="pop"><i data-i="bell"></i>NEWS</a>
+  <a class="p-tab" data-b="pop"><i data-i="user"></i>ME</a>
+</nav>
+
+<section class="p-sec" data-scene="hero">
+  <div class="crt px-crt" data-b="media">
+    <div class="crt__sky"></div><div class="crt__sun"></div><div class="crt__grid"></div>
+    <svg class="crt__hills" viewBox="0 0 160 40" preserveAspectRatio="none" shape-rendering="crispEdges"><path fill="#2a0c5c" d="M0 22h8v-4h8v-6h8v4h10v-8h8v6h12v-4h10v8h8v-10h10v6h10v-4h8v8h12v-6h8v8h12v-4h10v10h8V40H0z"/></svg>
+    <svg class="crt__car" viewBox="0 0 24 10" shape-rendering="crispEdges"><path fill="#2ef2ff" d="M6 2h10v1h2v2h4v3H0V5h3V3h3z"/><path fill="#0b0420" d="M7 3h4v2H7zM12 3h4v2h-4z"/><path fill="#ff2ec4" d="M3 8h4v2H3zM16 8h4v2h-4z"/></svg>
+    <div class="px-crt__copy"><p class="blink" data-b="type">► PRESS START</p><h1 class="hero__title" data-b="title">NEON <br>DRIFT</h1></div>
+    <div class="scan"></div>
+  </div>
+  <a class="btn btn--pink px-play" data-b="pop">▶ PLAY DEMO</a>
+</section>
+
+<section class="p-sec" data-scene="daily quest">
+  <div class="px-quest" data-b="box">
+    <div><p class="tag" data-b="type">DAILY QUEST</p><b data-b="type">DRIFT 3 KM WITHOUT CRASHING</b></div>
+    <div class="px-xp"><span data-b="count">2.1</span>/3 KM</div>
+    <div class="px-bar" data-b="grow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="games">
+  <div class="p-head"><h2 class="h2 px-h2" data-b="title">GAMES</h2><a data-b="fade">ALL ►</a></div>
+  <div class="p-scroll">
+    <article class="cart px-cart" data-b="box"><div class="cart__art c2"><i></i><i></i><b></b></div><h3 data-b="type">MOSS KNIGHT</h3><p>Metroidvania</p></article>
+    <article class="cart px-cart" data-b="box"><div class="cart__art c3"><i></i><i></i><b></b></div><h3 data-b="type">ORBIT CAFÉ</h3><p>Café sim</p></article>
+    <article class="cart px-cart" data-b="box"><div class="cart__art c1"><i></i><i></i><b></b></div><h3 data-b="type">NEON DRIFT</h3><p>Racing</p></article>
+  </div>
+</section>
+
+<section class="p-sec" data-scene="leaderboard">
+  <div class="board px-board" data-b="box">
+    <h2 class="board__t" data-b="title">HIGH SCORES</h2>
+    <div class="board__rows" data-b="stagger">
+      <div><span>1ST</span><b>NOVA</b><em>999,999</em></div>
+      <div><span>2ND</span><b>KAI</b><em>874,120</em></div>
+      <div><span>3RD</span><b>LUNA</b><em>812,550</em></div>
+      <div class="you"><span>42ND</span><b>YOU</b><em>311,400</em></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

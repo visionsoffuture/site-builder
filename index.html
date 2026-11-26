@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Site Builder — websites that build themselves</title>
+  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script type="module" src="/src/launcher/main.js"></script>
+</head>
+<body class="launch">
+
+<header class="l-head pad" data-scene="intro">
+  <div class="l-bar">
+    <p class="l-kicker" data-b="type">site-builder / v3</p>
+    <nav class="l-tabs" data-b="box" data-from="left"><a data-v="web">Web</a><a data-v="phone">Phone</a><a data-v="crowd">Multiplayer</a></nav>
+  </div>
+  <h1 class="l-title" data-b="title">Websites that <em>build themselves.</em></h1>
+  <p class="l-lead" data-b="text"></p>
+  <div class="l-play"></div>
+</header>
+
+<section class="l-grid pad" data-scene="sites"><!-- generated from src/sites/registry.js --></section>
+
+<footer class="l-foot pad" data-scene="controls">
+  <div class="l-keys" data-b="stagger">
+    <span><kbd>Space</kbd> pause</span><span><kbd>R</kbd> replay</span><span><kbd>H</kbd> hide HUD</span><span><kbd>S</kbd> skip</span><span><kbd>← →</kbd> switch site (phone)</span>
+  </div>
+  <p class="l-params" data-b="type">?speed=1.5 · ?name=Tornike · ?cursor=0 · ?overview=0 · ?hud=0 · ?intro=0 · ?record · ?loop · ?static</p>
+</footer>
+
+</body>
+</html>
