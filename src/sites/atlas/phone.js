@@ -10,6 +10,7 @@ import '../base.css';
 import './web.css';
 import '../../phone/kit.css';
 import './phone.css';
+import './photos.js';
 import { build } from '../../engine/builder.js';
 import { page } from '../page.js';
 import { icons } from '../../phone/icons.js';

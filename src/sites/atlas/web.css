@@ -36,6 +36,16 @@
 .hero__copy { position: absolute; left: 6%; top: 9%; color: var(--ink); }
 .hero__title { font: 400 clamp(72px, 10.5vw, 170px)/.9 var(--serif); letter-spacing: -.035em; margin-top: 16px; }
 .hero__title em { color: #fff8ec; }
+.atlas .place__art.has-photo { background: var(--photo) center / cover; }
+.place__art.has-photo > *, .scape.has-photo > :is(.scape__sky,.scape__sun,.mt,.road) { display: none; }
+.scape.has-photo {
+  background: linear-gradient(145deg, rgba(7,25,27,.78), transparent 74%), var(--photo) center / cover;
+}
+.scape.has-photo .hero__copy, .scape.has-photo .kicker { color: white; }
+.scape.has-photo .hero__title em { color: #ffdbad; }
+.at-scape.has-photo {
+  background: linear-gradient(transparent 34%, rgba(7,25,27,.87)), var(--photo) center / cover;
+}
 .search { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr) auto; align-items: center; gap: 0; width: min(980px, 92%); margin: -50px auto 0; padding: 10px 10px 10px 30px; border-radius: 999px; background: #fffdf8; box-shadow: 0 30px 60px -30px rgba(20,32,31,.45), 0 0 0 1px var(--line); }
 .search label { display: grid; padding: 4px 20px; border-right: 1px solid var(--line); }
 .search label:first-child { padding-left: 0; }
