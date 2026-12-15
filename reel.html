@@ -28,7 +28,8 @@
     const w = +q.get('w') || 432, h = +q.get('h') || 768;
     const record = q.has('record');
     ['site', 'w', 'h', 'record', 'v'].forEach((k) => q.delete(k));
-    if (ids.length > 1 && !q.has('speed')) q.set('speed', '2');
+    if (v === 'phone') q.set('player', 'reel');
+    else if (ids.length > 1 && !q.has('speed')) q.set('speed', '2');
 
     const stage = document.getElementById('stage');
     stage.style.width = w + 'px';
@@ -40,10 +41,10 @@
 
     play({
       frame: document.getElementById('f'),
-      ids,
+      ids: q.has('static') ? ids.slice(0, 1) : ids,
       card: createCard(stage),
       label: v,
-      record,
+      record: record && !q.has('static'),
       cropEl: stage,
       fileName: ids.length > 1 ? `site-builder-${v}-montage-${ids.length}` : `${ids[0]}-${v}-reel`,
       urlFor: (id, i, hold) => {

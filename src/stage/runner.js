@@ -4,7 +4,11 @@ import { SITES } from '../sites/registry.js';
 import { recordGate } from '../engine/recorder.js';
 
 export const siteOf = (id) => SITES.find((x) => x.id === id) || { id, name: id, kind: '', bg: '#111', ink: '#fff', accent: '#0d99ff', font: 'serif' };
-export const idsFrom = (arg) => (arg === 'all' ? SITES.map((s) => s.id) : arg.split(',').filter(Boolean));
+export function idsFrom(arg) {
+  const available = SITES.map(s => s.id);
+  const ids = arg === 'all' ? available : arg.split(',').filter(id => available.includes(id));
+  return ids.length ? ids : available.slice(0, 1);
+}
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const EASE = 'cubic-bezier(.77,0,.18,1)';
@@ -73,7 +77,7 @@ export async function play({ frame, ids, urlFor, card, label = '', record = fals
     const finished = done();
     start();
     await finished;
-    await wait(montage ? 500 : 900);
+    await wait(montage ? 1400 : 900);
   }
   if (rec) await rec.stop(fileName);
 }

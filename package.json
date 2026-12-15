@@ -4,10 +4,11 @@
   "description": "Websites that assemble themselves on npm run dev",
   "scripts": {
     "dev": "vite",
-    "dev:phone": "cross-env OPEN_PAGE=/?v=phone vite",
+    "dev:phone": "node scripts/phone.mjs phone",
+    "dev:phone:gallery": "cross-env OPEN_PAGE=/?v=phone vite",
     "dev:crowd": "cross-env OPEN_PAGE=/?v=crowd vite",
-    "dev:reel": "cross-env OPEN_PAGE=/reel.html?site=all vite",
-    "dev:device": "cross-env OPEN_PAGE=/device.html?site=all vite",
+    "dev:reel": "node scripts/phone.mjs reel",
+    "dev:device": "node scripts/phone.mjs device",
     "build": "vite build",
     "preview": "vite preview"
   },

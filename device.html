@@ -55,8 +55,7 @@
     const ids = idsFrom(siteArg);
     const record = q.has('record');
     ['site', 'record'].forEach((k) => q.delete(k));
-    if (ids.length > 1 && !q.has('speed')) q.set('speed', '2');
-    q.set('hud', 'parent');
+    if (q.get('hud') !== '0') q.set('hud', 'parent');
 
     const $ = (s) => document.querySelector(s);
     const frame = $('#f');
@@ -121,10 +120,10 @@
     setSite(siteOf(ids[0]), 0);
     play({
       frame,
-      ids,
+      ids: q.has('static') ? ids.slice(0, 1) : ids,
       card: createCard(screen),
       label: 'phone',
-      record,
+      record: record && !q.has('static'),
       onSite: setSite,
       fileName: ids.length > 1 ? `site-builder-device-montage-${ids.length}` : `${ids[0]}-device`,
       urlFor: (id, i, hold) => {

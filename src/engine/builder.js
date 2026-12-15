@@ -20,15 +20,17 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import './builder.css';
-import { createHud, codeLines, snippetLayout, introEnd } from './hud.js';
+import { createHud, codeLines, snippetLayout, introEnd, launchCommand } from './hud.js';
+import { animateApp } from '../phone/motion.js';
 import { createCursor } from './cursor.js';
 import { recordGate } from './recorder.js';
+import { applyPhotos } from '../photos/apply.js';
 
 gsap.registerPlugin(ScrollToPlugin);
 
 const P = new URLSearchParams(location.search);
 export const opts = {
-  speed: parseFloat(P.get('speed')) || 1,
+  speed: Number.isFinite(+P.get('speed')) && +P.get('speed') > 0 ? +P.get('speed') : 1,
   hud: P.get('hud') !== '0',
   hudParent: P.get('hud') === 'parent',
   code: P.get('code') !== '0',
@@ -398,7 +400,15 @@ function parentHud(rate, file, skin) {
         if (k !== last) { last = k; post('shown', { n: k }); }
       } }, at);
     },
-    intro(tl, at) { tl.call(() => post('intro', { rate }), null, at); return introEnd(at); },
+    intro(tl, at) {
+      const command = launchCommand(file);
+      const end = introEnd(at, command);
+      const clock = { elapsed: 0 };
+      tl.call(() => post('intro', { command }), null, at);
+      tl.to(clock, { elapsed: end - at + 0.2, duration: end - at + 0.2, ease: 'none',
+        onUpdate: () => post('introTime', { elapsed: clock.elapsed }) }, at);
+      return end;
+    },
     show(tl, at) { tl.call(() => post('show'), null, at); },
     hideCode(tl, at) { tl.call(() => post('hideCode'), null, at); },
     hideStatus(tl, at) { tl.call(() => post('hideStatus'), null, at); },
@@ -414,8 +424,9 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
   const root = document.documentElement;
   const body = document.body;
   const phone = (device || root.dataset.kind) === 'phone';
+  const photos = applyPhotos(file.split('/').pop().replace(/\.html$/, ''), phone);
   const styleName = crowdOpt || root.dataset.kind === 'crowd' ? 'crowd' : STYLES[opts.style] ? opts.style : STYLES[root.dataset.style] ? root.dataset.style : 'blueprint';
-  const ST = STYLES[styleName];
+  const ST = phone ? { ...STYLES[styleName], guides: false, cursor: false, wire: false } : STYLES[styleName];
   root.dataset.style = styleName;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -438,7 +449,8 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
       addEventListener('message', (e) => { if (e.data && e.data.type === 'sb:start') res(); });
     });
   } else if (opts.record) recorder = await recordGate();
-  await document.fonts.ready;
+  // Measure the actual cards after their images have replaced the CSS illustrations.
+  await Promise.all([document.fonts.ready, photos]);
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
   const visible = (el) => el.getClientRects().length > 0;
@@ -497,7 +509,7 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
     const code = codeLines(scene, (el) => set.has(el));
     return { scene, name: scene.dataset.scene || scene.className || 'section', rect, pl: padL(scene), pr: padR(scene), sceneWire, items, code, fixed: scene.dataset.fixed || (getComputedStyle(scene).position === 'fixed' ? 'fixed' : '') };
   });
-  plan.forEach((p) => p.items.forEach((it) => {
+  if (!phone) plan.forEach((p) => p.items.forEach((it) => {
     if (it.type === 'title') it.units = splitText(it.el, 'chars');
     else if (it.type === 'text') it.units = splitText(it.el, 'words');
     else if (it.type === 'type') it.units = splitText(it.el, 'letters');
@@ -508,6 +520,10 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
   if (hud && opts.code) hud.loadSnippets(lists);
 
   const tl = gsap.timeline({ paused: true });
+  if (phone) {
+    animateApp({ tl, plan, lay, hud, layer, opts, rate, base: BASE, parentMode });
+    return playTimeline(tl, { recorder, file, rate, root, phone });
+  }
   let T = 0.25;
 
   // camera (layout px) — keeps the part being built on screen, never overlaps scroll tweens
@@ -791,6 +807,10 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
   if (opts.overview) end = overview(tl, end + 0.35, { file });
 
   if (hud) tl.eventCallback('onUpdate', () => hud.progress(Math.min(1, tl.time() / total)));
+  return playTimeline(tl, { recorder, file, rate, root, phone });
+}
+
+function playTimeline(tl, { recorder, file, rate, root, phone }) {
   tl.eventCallback('onComplete', () => {
     if (recorder) setTimeout(() => recorder.stop(file.replace(/\.html$/, '').replace(/\//g, '-') + '-build'), 900);
     if (window.parent !== window) window.parent.postMessage({ type: 'sb:done' }, '*');
@@ -802,14 +822,24 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
   tl.timeScale(rate).play();
 
   addEventListener('keydown', (e) => {
-    if (e.target.closest('input,textarea')) return;
+    if (e.target.closest?.('input,textarea,select,[contenteditable]')) return;
+    if (phone && window.parent !== window && ['ArrowLeft', 'ArrowRight', 'KeyR', 'KeyH'].includes(e.code)) {
+      e.preventDefault();
+      window.parent.postMessage({ type: 'sb:key', code: e.code }, location.origin);
+      return;
+    }
     if (e.code === 'Space') { e.preventDefault(); tl.paused(!tl.paused()); }
     if (e.key === 'r' || e.key === 'R') location.reload();
     if (e.key === 'h' || e.key === 'H') root.classList.toggle('sb-nohud');
     if (e.key === 's' || e.key === 'S') tl.progress(1, false);
   });
   let rz;
-  addEventListener('resize', () => { if (!root.classList.contains('is-building')) return; clearTimeout(rz); rz = setTimeout(() => location.reload(), 400); });
+  const width = innerWidth;
+  addEventListener('resize', () => {
+    if (!root.classList.contains('is-building') || (phone && width === innerWidth)) return;
+    clearTimeout(rz);
+    rz = setTimeout(() => location.reload(), 400);
+  });
 
   window.__builder = tl; // handy for debugging / scrubbing
   return tl;

@@ -80,8 +80,15 @@ export function snippetLayout(list) {
   return { ranges, ends };
 }
 
-/** End time of the terminal intro that starts at `at` (11-char command, 8 output lines). */
-export const introEnd = (at) => at + 0.55 + 11 * 0.065 + 0.3 + 8 * 0.1 + 0.55 + 0.3;
+export function launchCommand(file) {
+  if (file === 'index.html?v=phone') return 'npm run dev:phone:gallery';
+  const id = file.match(/^phone\/([a-z0-9-]+)\.html$/)?.[1];
+  if (!id) return file.startsWith('crowd/') || file.endsWith('?v=crowd') ? 'npm run dev:crowd' : 'npm run dev';
+  const mode = new URLSearchParams(location.search).get('player') === 'reel' ? 'reel' : 'phone';
+  return 'npm run dev:' + mode + ' -- ' + id;
+}
+
+export const introEnd = (at, command) => at + 0.55 + command.length * 0.065 + 0.3 + 8 * 0.1 + 0.55 + 0.3;
 
 const BARS = {
   corner: (f) => `<i></i><i></i><i></i><span>${f}</span>`,
@@ -159,22 +166,28 @@ export function createHud({ file, project = 'site-builder', parent = document.do
   }
 
   /* ── terminal intro ── */
-  function intro(tl, at) {
-    const term = make('div', 'sb-term', document.documentElement);
+  function intro(tl, at, command = launchCommand(file)) {
+    const phone = file.startsWith('phone/');
+    const term = make('div', 'sb-term', phone ? parent : document.documentElement);
     term.innerHTML = `<div class="sb-term__bar"><i></i><i></i><i></i><span>zsh — ${project}</span></div><div class="sb-term__body"></div>`;
     const body = term.querySelector('.sb-term__body');
     const prompt = make('div', 'sb-term__line', body);
     prompt.innerHTML = `<span class="k-a">~/${project}</span> <span class="k-g">❯</span> `;
-    const cmd = [...'npm run dev'].map((ch) => { const s = make('span', 'k-x', prompt); s.textContent = ch; return s; });
+    if (phone) {
+      term.classList.add('sb-term--phone');
+      prompt.querySelector('.k-a').remove();
+      term.querySelector('.sb-term__bar span').textContent = project + ' / ' + file;
+    }
+    const cmd = [...command].map((ch) => { const s = make('span', 'k-x', prompt); s.textContent = ch; return s; });
     const ms = 180 + Math.round(Math.random() * 160);
     const out = [
       ['', ''],
-      [`> ${project}@1.0.0 dev`, 'k-m'],
-      ['> vite', 'k-m'],
+      [`> ${project}@1.0.0 ${command.split(' ')[2]}`, 'k-m'],
+      [phone ? '> node scripts/phone.mjs ' + command.split(':')[1].replace(' -- ', ' ') : '> vite', 'k-m'],
       ['', ''],
       [`  <span class="k-g k-b">VITE</span> <span class="k-g">ready</span> <span class="k-m">in</span> <span class="k-b">${ms}</span> <span class="k-m">ms</span>`, ''],
       ['', ''],
-      ['  <span class="k-g">➜</span>  <span class="k-b">Local</span>:   <span class="k-a">http://localhost:5173/</span>', ''],
+      [`  <span class="k-g">➜</span>  <span class="k-b">Local</span>: <span class="k-a">${location.origin}/</span>`, ''],
       [`  <span class="k-y">⚡</span> assembling <span class="k-s">${file}</span> …`, ''],
     ].map(([html, cls]) => { const l = make('div', 'sb-term__line ' + cls, body); l.innerHTML = html; return l; });
 
@@ -186,7 +199,7 @@ export function createHud({ file, project = 'site-builder', parent = document.do
     const tEnd = tOut + out.length * 0.1 + 0.55;
     tl.to(term, { opacity: 0, scale: 0.95, y: -12, duration: 0.45, ease: 'power2.in' }, tEnd);
     tl.set(term, { display: 'none' }, tEnd + 0.46);
-    return introEnd(at);
+    return introEnd(at, command);
   }
 
   return {

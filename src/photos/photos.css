@@ -1,0 +1,38 @@
+/* Retain the frame, its dimensions and the animation hooks. Hide only illustration layers. */
+body:not(.atlas) .has-photo {
+  background: var(--shade, linear-gradient(transparent, transparent)), var(--photo) center / cover no-repeat;
+}
+.has-photo:is(.scene, .prod__img, .bq__art, .tin, .window, .plate, .car, .cells, .art, .cart__art, .card__stage, .story__media, .wine__stage, .aurora, .mesh) > *,
+.has-photo.bouquet > :not(.note),
+.has-photo.room > :not(.hot),
+.has-photo.feature__art > .chair,
+.has-photo.hero__art > :not(.vert, .hero__note),
+.has-photo:is(.hero__stage, .n-hero) > :not(.stage__meta, .n-hero__copy),
+.has-photo.cellar > :not(.unesco),
+.has-photo.crt > :not(.crt__copy, .px-crt__copy, .scan),
+.has-photo.cta__panel > .cta__glow,
+.sol .has-photo > :is(.sun, .sea),
+.has-photo.stage > svg,
+.has-photo.cat > svg,
+.has-photo.bq__art::after,
+.has-photo.tin::before,
+.has-photo.wo::before { display: none; }
+
+body .p-avatar.has-photo { color: transparent; }
+.has-photo:is(.hero__stage, .n-hero, .wo, .s-hero),
+.sol .hero.has-photo { --shade: linear-gradient(transparent 18%, rgb(9 6 12 / 85%)); }
+.has-photo .stage__meta, .has-photo.wo :is(p, small) { color: #f6f3ee; }
+.has-photo.wo { --shade: linear-gradient(155deg, #08090bd9, #08090b40 55%, #08090bf2); }
+.has-photo:is(.rings, .pu-rings, .cta__panel) { --shade: linear-gradient(#060710ba, #060710db); }
+.has-photo.aurora { filter: none; opacity: .55; --shade: linear-gradient(#07080d22, #07080d); }
+.has-photo.mesh { filter: none; opacity: .42; }
+.nova .card.has-photo { --shade: linear-gradient(110deg, #080b26bc, #080b2630); }
+.has-photo.stage { color: white; --shade: linear-gradient(#10061ddb, #10061d33); }
+.has-photo.crt { --shade: linear-gradient(130deg, #0b0420e8, transparent 81%); }
+.offset :is(.hero, .o-hero).has-photo { --shade: linear-gradient(105deg, #f4f4f0f5, #f4f4f080); }
+.has-photo.hero__art :is(.vert, .hero__note) { background: #f3eee3eb; padding: 6px; color: #1b1a17; }
+.has-photo.cat { align-content: end; min-height: 208px; --shade: linear-gradient(transparent 26%, #f6f2eb 90%); }
+.fo-cats .cat.has-photo { min-height: 136px; }
+.has-photo.cat span { color: #4c4842; }
+.volt .car.has-photo { mask-image: linear-gradient(transparent, #000 28%, #000 86%, transparent); }
+.volt .hero:has(.car.has-photo) .hero__title, .volt .v-hero:has(.car.has-photo) .v-h1 { position: relative; z-index: 2; }

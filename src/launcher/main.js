@@ -31,6 +31,13 @@ document.querySelector('.l-play').innerHTML = v === 'crowd'
      <a class="l-btn" href="/reel.html?site=all" data-b="pop">▶ Play all — 9:16</a>
      <a class="l-btn" href="/reel.html?site=all&amp;record" data-b="pop"><i class="rec"></i>Record montage</a>`;
 
+const photos = document.createElement('a');
+photos.className = 'l-btn';
+photos.href = '/photos.html';
+photos.dataset.b = 'pop';
+photos.textContent = 'Photos';
+document.querySelector('.l-play').append(photos);
+
 const grid = document.querySelector('.l-grid');
 grid.innerHTML = LIST.map((s, i) => {
   const vars = `--a:${s.bg};--b:${s.accent};--c:${s.ink};--f:${s.font.replace(/"/g, "'")}`;
