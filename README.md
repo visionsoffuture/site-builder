@@ -1,10 +1,12 @@
-# Site Builder v5: 15 საიტი × 2 ვერსია (ვები + ტელეფონი) + 5 Multiplayer, 7 აწყობის სტილი
+# Site Builder — 15 ვებსაიტი, 15 აპი და 4K Recorder
 
 ```bash
-npm install
-npm run dev          # ლაუნჩერი: ზემოთ ჩანართები Web / Phone / Multiplayer
+npm ci
+npm run dev          # Desktop, Web reels, Apps, Multiplayer
+npm run dev:studio   # პირდაპირ 4K Recorder
+npm run check:views  # განლაგებების შემოწმება ბრაუზერში
 npm run dev:crowd    # პირდაპირ Multiplayer გალერეა
-npm run dev:reel     # ათივე ტელეფონის ვერსია ზედიზედ, 9:16
+npm run dev:reel     # ყველა აპი ზედიზედ, 9:16
 ```
 
 ## სტრუქტურა
@@ -12,7 +14,9 @@ npm run dev:reel     # ათივე ტელეფონის ვერს�
 |---|---|
 | `/web/<id>.html` | დესკტოპის ვერსია (ფართო მაკეტი, დიზაინერის კურსორი) |
 | `/crowd/<id>.html` | **Multiplayer**: დიზაინის კანვასი, 10 ფერადი სახელიანი კურსორი რიგრიგობით აწყობს ბლოკებს, Dev Mode-ში კოდი იწერება; ბოლოს სრული შედეგი (noir, lumen, offset, solstice, bloom) |
-| `/phone/<id>.html` | ტელეფონის ვერსია: აპის სტილი (sticky ზედა ზოლი, მცურავი ტაბ-ბარი, სვაიპი), „შეხების“ კურსორით |
+| `/reel.html?v=web&site=<id>` | ვებსაიტი ვერტიკალური კადრისთვის, 9:16 |
+| `/phone/<id>.html` | აპის პროტოტიპი თავისი საწყისი ეკრანით, ჩანართებითა და ჟესტებით |
+| `/studio.html?site=<id>&mode=desktop` | ჩაწერა. რეჟიმებია desktop, reel, app, device და crowd |
 | `/device.html?site=<id>` | ტელეფონის ვერსია iPhone-ის ჩარჩოში, კოდი და სტატუსი გვერდით (დესკტოპზე ჩასაწერად) |
 | `/reel.html?site=<id>` | ტელეფონის ვერსია სრულ ეკრანზე, 9:16 (რილსისთვის) |
 | `?site=all` ან `?site=a,b,c` | მონტაჟი სათაურის ბარათებით (device.html-შიც და reel.html-შიც) |
@@ -45,7 +49,17 @@ Multiplayer-ში ყოველ სექციას ერთი კურ�
 
 სტილის შეცვლა: `registry.js`-ში `style: '...'`, ან URL-ით: `?style=glitch`.
 
-## ჩაწერა (MP4)
+## 4K Recorder
+
+გაუშვი `npm run dev` ან `npm run preview` (აწყობის შემდეგ) ლოკალურ კომპიუტერზე. გალერეაში აირჩიე **Record**, შემდეგ ფორმატი, სიჩქარე, ხარისხი და **Record MP4**. პანელი გახსნილი დატოვე ექსპორტის დასრულებამდე. ვიდეო ინახება `Videos/Site Builder`-ში (macOS-ზე `Movies/Site Builder`). ჩაწერის შეწყვეტა შეიძლება Cancel export ღილაკით.
+
+- Desktop web, App + code და Multiplayer იწერება 16:9-ში, მაქსიმუმ 3840×2160. Web reel და App reel იწერება 9:16-ში, მაქსიმუმ 2160×3840.
+- კადრის სიხშირეა 24, 30 ან 60 FPS. პანელი იყენებს [4K Screen Recorder v7.2](https://github.com/visionsoffuture/4k-recorder/blob/55be216b3b9858d3229729b2f709c0bf24bfa4df/capture.py)-ის ხარისხის პროფილებს, GPU-ს შემოწმებასა და H.264 ენკოდერების პარამეტრებს. ნაგულისხმევი FFmpeg მოდის npm-იდან. სხვა ვერსიისთვის სერვერის გაშვებამდე მიუთითე `FFMPEG_BINARY`.
+- ჩაწერა იწყება აწყობის დასაწყისიდან. Playwright ცალკე ბრაუზერში კადრებად იღებს მხოლოდ არჩეულ სცენას, ხმის გარეშე. ექსპორტს შეიძლება ვიდეოს ხანგრძლივობაზე მეტი დრო დასჭირდეს.
+- საჭიროა Edge ან Chrome. ალტერნატივაა `npx playwright-core install chromium`. სერვისი ხელმისაწვდომია მხოლოდ localhost-ზე. სტატიკურ ჰოსტინგზე გამოიყენე ბრაუზერის ჩანაწერი.
+- აპის UI იქმნება `src/phone/app.js`-ში. ახალი აპისთვის routes-ში ჩამოწერე ეკრანები და თითოეულს მიაბი შესაბამისი `data-scene` სექციები. პროტოტიპებს რეალური გადახდები და ჯავშნები არ აქვთ.
+
+## ბრაუზერის ჩანაწერი და მონტაჟი
 - `/reel.html?site=volt&record` → წითელი ღილაკი → „This tab“ → Share. დასრულებისას ფაილი თავისით ჩამოიტვირთება.
 - `/device.html?site=volt&record`: იწერება მთელი ფანჯარა (ტელეფონი და კოდი ერთად), 16:9-ზე.
 - საუკეთესო ხარისხისთვის ჩართე F11.

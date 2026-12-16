@@ -4,6 +4,8 @@
   "description": "Websites that assemble themselves on npm run dev",
   "scripts": {
     "dev": "vite",
+    "dev:studio": "cross-env OPEN_PAGE=/studio.html vite",
+    "check:views": "node scripts/check-views.mjs",
     "dev:phone": "node scripts/phone.mjs phone",
     "dev:phone:gallery": "cross-env OPEN_PAGE=/?v=phone vite",
     "dev:crowd": "cross-env OPEN_PAGE=/?v=crowd vite",
@@ -39,7 +41,9 @@
     "gsap": "^3.15.1"
   },
   "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
     "cross-env": "^10.1.0",
+    "playwright-core": "^1.66.0",
     "vite": "^8.3.8"
   },
   "private": true,

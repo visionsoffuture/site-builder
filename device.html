@@ -15,12 +15,13 @@
     <span class="dv-n"></span>
     <h1 class="dv-name"></h1>
     <p class="dv-kind"></p>
-    <div class="dv-chip">Phone version · 402 × 874</div>
+    <div class="dv-chip">Mobile app · 402 × 874</div>
     <div class="dv-chip dv-style"></div>
     <div class="dv-swatches"><i data-k="bg"></i><i data-k="accent"></i><i data-k="ink"></i></div>
     <div class="dv-nav">
       <a class="dv-prev" title="Previous site (←)">←</a>
-      <a class="dv-web" target="_blank">Web version ↗</a>
+      <a class="dv-web" target="_blank">Web ↗</a>
+      <a class="dv-rec">Record</a>
       <a class="dv-next" title="Next site (→)">→</a>
     </div>
     <p class="dv-keys">Space pause · R replay · S skip · ← → switch site</p>
@@ -45,8 +46,6 @@
     // Presents a PHONE version inside an iPhone frame, with the build HUD docked beside it.
     //   ?site=noir   ?site=all (montage)   ?record   ?speed=1.5   (other params pass through)
     import '/src/stage/fonts.js';
-    import gsap from 'gsap';
-    import { createHud } from '/src/engine/hud.js';
     import { play, idsFrom, createCard, siteOf } from '/src/stage/runner.js';
     import { SITES } from '/src/sites/registry.js';
 
@@ -59,7 +58,6 @@
 
     const $ = (s) => document.querySelector(s);
     const frame = $('#f');
-    const dock = $('.dv-dock');
     const screen = $('.dv-screen');
 
     // fit the phone to the window height
@@ -78,7 +76,8 @@
       $('.dv-name').textContent = s.name;
       $('.dv-name').style.fontFamily = s.font;
       $('.dv-kind').textContent = s.kind;
-      $('.dv-style').textContent = 'Build style · ' + (s.style || 'blueprint');
+      $('.dv-style').textContent = 'App launch · Screen transitions';
+      $('.dv-rec').href = '/studio.html?mode=device&site=' + s.id;
       document.querySelectorAll('.dv-swatches i').forEach((el) => { el.style.background = s[el.dataset.k]; el.title = s[el.dataset.k]; });
       document.body.style.setProperty('--site-bg', s.bg);
       document.body.style.setProperty('--site-ink', s.ink);
@@ -91,30 +90,15 @@
       document.title = `${s.name} — phone`;
     }
 
-    // docked HUD driven by messages from the iframe
-    let hud = null;
-    const local = () => gsap.timeline();
-    addEventListener('message', (e) => {
-      const d = e.data;
-      if (!d || d.sb !== 'hud' || e.source !== frame.contentWindow) return;
-      if (d.op === 'begin') { document.querySelectorAll('.sb-term').forEach((t) => t.remove()); dock.innerHTML = ''; hud = createHud({ file: d.file, parent: dock, skin: d.skin }); return; }
-      if (!hud) return;
-      switch (d.op) {
-        case 'load': hud.loadSnippets(d.list); break;
-        case 'shown': hud.setShown(d.n); break;
-        case 'intro': { const t = local(); hud.intro(t, 0); t.timeScale(d.rate || 1); break; }
-        case 'show': hud.show(local(), 0); break;
-        case 'hideCode': hud.hideCode(local(), 0); break;
-        case 'hideStatus': hud.hideStatus(local(), 0); break;
-        case 'status': hud.status(d.name, d.i, d.n); break;
-        case 'progress': hud.progress(d.p); break;
-        case 'done': hud.done(d.n, d.secs); break;
-      }
-    });
-
-    addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') location.href = $('.dv-prev').href;
-      if (e.key === 'ArrowRight') location.href = $('.dv-next').href;
+    function control(code) {
+      if (code === 'ArrowLeft') location.href = $('.dv-prev').href;
+      if (code === 'ArrowRight') location.href = $('.dv-next').href;
+      if (code === 'KeyR') location.reload();
+      if (code === 'KeyH') document.documentElement.classList.toggle('sb-nohud');
+    }
+    addEventListener('keydown', e => control(e.code));
+    addEventListener('message', e => {
+      if (e.origin === location.origin && e.source === frame.contentWindow && e.data?.type === 'sb:key') control(e.data.code);
     });
 
     setSite(siteOf(ids[0]), 0);

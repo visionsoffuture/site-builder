@@ -186,6 +186,8 @@ html.is-recording, html.is-recording * { cursor: none !important; }
   transition: transform .3s;
 }
 .sb-rec button:hover { transform: scale(1.04); }
+.sb-rec .sb-studio { display: inline-block; color: #17141e; background: #c9bdff;
+  border-radius: 18px; margin-top: 18px; padding: 10px 20px; font: 500 14px/1.5 system-ui; text-decoration: none; }
 .sb-rec button i { width: 10px; height: 10px; border-radius: 50%; background: #fff; animation: sb-pulse 1s infinite; }
 .sb-rec p { margin: 16px 0 0; font: 12px/1.5 "JetBrains Mono", ui-monospace, monospace; color: #8b8b8b; }
 

@@ -1,0 +1,32 @@
+/* A vertical web viewport has its own typography and framing. Keep desktop rules untouched. */
+.web-reel { scrollbar-width: none; }
+.web-reel body { overflow-x: clip; --gut: 24px; }
+.web-reel .nav { height: 68px; gap: 10px; }
+.web-reel .hero { padding-block: 26px 48px; gap: 28px; }
+.web-reel .hero__title { font-size: 13vw; margin-block: 16px 22px; text-wrap: balance; }
+.web-reel .hero__lead { font-size: 16px; line-height: 1.48; }
+.web-reel .hero__cta { flex-wrap: wrap; gap: 10px; }
+.web-reel .hero__cta .btn { font-size: 14px; padding: 14px 16px; }
+.web-reel :is(.sec-head, .footer__base, .nav__actions) { flex-wrap: wrap; }
+.web-reel .atlas .hero { padding-top: 0; }
+.web-reel .atlas .scape { height: 61vh; }
+.web-reel .atlas .hero__copy { right: 6%; }
+.web-reel .atlas .hero__title { font-size: 16vw; }
+.web-reel .atlas .search { margin-top: -64px; }
+.web-reel .volt .hero__title { font-size: 18vw; }
+.web-reel .solstice .hero__title { font-size: 16vw; }
+.web-reel .pixel .hero__title { font-size: 11vw; }
+.web-reel .offset .hero__title { font-size: 10vw; }
+.web-reel .offset .hero { padding-bottom: 214px; }
+.web-reel .offset .hero__row { margin-top: 24px; }
+.web-reel .offset .badge { width: 105px; }
+.web-reel .solstice .hero { min-height: calc(100vh - 68px); gap: 10px; }
+.web-reel .bloom .logo { font-size: 24px; white-space: nowrap; }
+.web-reel .bloom .nav__links--r { gap: 12px; font-size: 12px; }
+.web-reel .qv .hero__title { font-size: 10.6vw; }
+.web-reel .footer__word { font-size: 18vw; }
+.web-reel .pixel .footer__title { font-size: 10vw; }
+.web-reel .noir .cards, .web-reel .qv .bottles {
+  grid-auto-flow: row; grid-template-columns: minmax(0, 1fr);
+  margin-inline: 0; padding-inline: 0; overflow: visible;
+}

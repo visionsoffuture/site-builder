@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Site Builder — websites that build themselves</title>
-  <script>if(!/[?&]static/.test(location.search))document.documentElement.classList.add('pre')</script>
+  <script>if (/[?&](build|record)\b/.test(location.search) && !/[?&]static/.test(location.search)) document.documentElement.classList.add('pre')</script>
   <script type="module" src="/src/launcher/main.js"></script>
 </head>
 <body class="launch">
 
 <header class="l-head pad" data-scene="intro">
   <div class="l-bar">
-    <p class="l-kicker" data-b="type">site-builder / v3</p>
-    <nav class="l-tabs" data-b="box" data-from="left"><a data-v="web">Web</a><a data-v="phone">Phone</a><a data-v="crowd">Multiplayer</a></nav>
+    <p class="l-kicker" data-b="type">site-builder / studio</p>
+    <nav class="l-tabs" data-b="box" data-from="left"><a data-v="web">Desktop</a><a data-v="reel">Web reels</a><a data-v="phone">Apps</a><a data-v="crowd">Multiplayer</a></nav>
   </div>
   <h1 class="l-title" data-b="title">Websites that <em>build themselves.</em></h1>
   <p class="l-lead" data-b="text"></p>

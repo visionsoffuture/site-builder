@@ -24,6 +24,8 @@ import { createHud, codeLines, snippetLayout, introEnd, launchCommand } from './
 import { createCursor } from './cursor.js';
 import { recordGate } from './recorder.js';
 import { applyPhotos } from '../photos/apply.js';
+import { createApp, appTimeline } from '../phone/app.js';
+import '../stage/portrait.css';
 
 gsap.registerPlugin(ScrollToPlugin);
 
@@ -423,7 +425,10 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
   const root = document.documentElement;
   const body = document.body;
   const phone = (device || root.dataset.kind) === 'phone';
-  const photos = applyPhotos(file.split('/').pop().replace(/\.html$/, ''), phone);
+  const siteId = file.split('/').pop().replace(/\.html$/, '');
+  const photos = applyPhotos(siteId, phone);
+  const app = phone ? createApp(siteId) : null;
+  if (P.get('format') === 'reel') root.classList.add('web-reel');
   const styleName = crowdOpt || root.dataset.kind === 'crowd' ? 'crowd' : STYLES[opts.style] ? opts.style : STYLES[root.dataset.style] ? root.dataset.style : 'blueprint';
   const ST = STYLES[styleName];
   root.dataset.style = styleName;
@@ -451,6 +456,16 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
   // Measure the actual cards after their images have replaced the CSS illustrations.
   await Promise.all([document.fonts.ready, photos]);
   await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+  if (phone) {
+    // The device dock and the app share a clock for pause, skip and frame-by-frame capture.
+    const dock = opts.hudParent && window.parent !== window && window.parent.document.querySelector('.dv-dock');
+    if (dock) dock.replaceChildren();
+    const hud = dock && opts.hud ? createHud({ file, parent: dock }) : null;
+    if (hud && !opts.code) hud.root.querySelector('.sb-code').remove();
+    const tl = appTimeline(app, hud, opts, rate);
+    return playTimeline(tl, { recorder, file, rate, root, phone });
+  }
 
   const visible = (el) => el.getClientRects().length > 0;
   const scenes = [...document.querySelectorAll('[data-scene]')].filter(visible);
@@ -814,11 +829,20 @@ function playTimeline(tl, { recorder, file, rate, root, phone }) {
 
   root.classList.remove('pre');
   if (recorder) recorder.start();
-  tl.timeScale(rate).play();
+  tl.timeScale(rate);
+  if (P.has('render')) {
+    window.__renderFrame = seconds => {
+      tl.time(seconds * rate, false);
+      for (const a of document.getAnimations()) {
+        if (a.playState !== 'paused') a.pause();
+        a.currentTime = seconds * 1000;
+      }
+    };
+  } else tl.play();
 
   addEventListener('keydown', (e) => {
     if (e.target.closest?.('input,textarea,select,[contenteditable]')) return;
-    if (phone && window.parent !== window && ['ArrowLeft', 'ArrowRight', 'KeyR', 'KeyH'].includes(e.code)) {
+    if (phone && opts.hudParent && window.parent !== window && ['ArrowLeft', 'ArrowRight', 'KeyR', 'KeyH'].includes(e.code)) {
       e.preventDefault();
       window.parent.postMessage({ type: 'sb:key', code: e.code }, location.origin);
       return;

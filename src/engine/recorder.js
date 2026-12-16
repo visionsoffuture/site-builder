@@ -46,6 +46,18 @@ export function recordGate({ cropEl, label = 'Start recording' } = {}) {
     wrap.className = 'sb-rec';
     wrap.innerHTML = `<div><button type="button"><i></i>${label}</button>
       <p>choose “This tab” → Share · recording stops by itself and downloads</p></div>`;
+    const params = new URLSearchParams(location.search);
+    const [,dir,id] = location.pathname.match(/^\/(web|crowd|phone)\/([\w-]+)\.html$/) || [];
+    const site = id || params.get('site') || 'noir';
+    if (site !== 'all' && !site.includes(',') && (dir || /\/(reel|device)\.html$/.test(location.pathname))) {
+      const mode = dir === 'crowd' ? 'crowd' : location.pathname === '/device.html' ? 'device'
+        : params.get('format') === 'reel' || params.get('v') === 'web' ? 'reel' : dir === 'web' ? 'desktop' : 'app';
+      const link = document.createElement('a');
+      link.href = '/studio.html?' + new URLSearchParams({site,mode,speed:params.get('speed')||'1'});
+      link.className = 'sb-studio';
+      link.textContent = 'Open 4K Recorder · MP4 ↗';
+      wrap.firstElementChild.append(link);
+    }
     (document.body || document.documentElement).appendChild(wrap);
     wrap.querySelector('button').addEventListener('click', async () => {
       let rec = null;
