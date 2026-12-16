@@ -21,7 +21,6 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import './builder.css';
 import { createHud, codeLines, snippetLayout, introEnd, launchCommand } from './hud.js';
-import { animateApp } from '../phone/motion.js';
 import { createCursor } from './cursor.js';
 import { recordGate } from './recorder.js';
 import { applyPhotos } from '../photos/apply.js';
@@ -426,7 +425,7 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
   const phone = (device || root.dataset.kind) === 'phone';
   const photos = applyPhotos(file.split('/').pop().replace(/\.html$/, ''), phone);
   const styleName = crowdOpt || root.dataset.kind === 'crowd' ? 'crowd' : STYLES[opts.style] ? opts.style : STYLES[root.dataset.style] ? root.dataset.style : 'blueprint';
-  const ST = phone ? { ...STYLES[styleName], guides: false, cursor: false, wire: false } : STYLES[styleName];
+  const ST = STYLES[styleName];
   root.dataset.style = styleName;
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
@@ -509,7 +508,7 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
     const code = codeLines(scene, (el) => set.has(el));
     return { scene, name: scene.dataset.scene || scene.className || 'section', rect, pl: padL(scene), pr: padR(scene), sceneWire, items, code, fixed: scene.dataset.fixed || (getComputedStyle(scene).position === 'fixed' ? 'fixed' : '') };
   });
-  if (!phone) plan.forEach((p) => p.items.forEach((it) => {
+  plan.forEach((p) => p.items.forEach((it) => {
     if (it.type === 'title') it.units = splitText(it.el, 'chars');
     else if (it.type === 'text') it.units = splitText(it.el, 'words');
     else if (it.type === 'type') it.units = splitText(it.el, 'letters');
@@ -520,10 +519,6 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
   if (hud && opts.code) hud.loadSnippets(lists);
 
   const tl = gsap.timeline({ paused: true });
-  if (phone) {
-    animateApp({ tl, plan, lay, hud, layer, opts, rate, base: BASE, parentMode });
-    return playTimeline(tl, { recorder, file, rate, root, phone });
-  }
   let T = 0.25;
 
   // camera (layout px) — keeps the part being built on screen, never overlaps scroll tweens
