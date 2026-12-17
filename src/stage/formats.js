@@ -27,7 +27,8 @@ export function dimensions(mode,size) {
 export function sceneURL({site,mode,speed,hud}, render = false) {
   const params = new URLSearchParams({speed});
   if (render) params.set('render','1');
-  if (!hud || mode === 'app') params.set('hud','0');
+  if (!hud) params.set('hud','0');
+  if (mode === 'app') params.set('player','reel');
   if (mode === 'reel') {
     params.set('format','reel');
     params.set('overview','0');

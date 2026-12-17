@@ -47,8 +47,7 @@ function layout() {
     return [n,width+' × '+height];
   }));
   ui.size.value = size || 1080;
-  ui.hud.disabled = mode==='app';
-  ui.hud.checked = !['app','reel'].includes(mode);
+  ui.hud.checked = true;
   ui.back.href = '/?v='+({app:'phone',device:'phone',desktop:'web'}[mode]||mode);
   summary();
 }

@@ -1,6 +1,8 @@
 /* ───────────────────────── Site Builder engine styles ───────────────────────── */
 
 html.pre [data-scene] { visibility: hidden; }
+/* Ownership stays with the writer even when a CSS transition or GSAP tween has started. */
+[data-sb-pending], [data-sb-pending] * { visibility: hidden !important; }
 
 html.is-building { overflow: hidden; scroll-behavior: auto !important; }
 html.is-building body {
@@ -208,6 +210,26 @@ html.is-overview [data-fixed] { opacity: 0; }
 html[data-kind="phone"] .sb-code { bottom: 96px; }
 html[data-kind="phone"] .sb-code__body { height: 84px; }
 html[data-kind="phone"] .sb-status { bottom: 214px; }
+
+/* Portrait recordings reserve the bottom of the viewport for the editor. */
+html.app-coding { --editor-height: clamp(150px, 25vh, 228px); }
+html.app-coding .app-deck, html.app-coding .app-launch { bottom: var(--editor-height); }
+html.app-coding .p-tabs { bottom: calc(var(--editor-height) + 12px); transition: none; }
+html:is(.web-reel,.app-coding) .sb-code {
+  inset: auto 0 0; width: 100%; border-radius: 0; background: #0e1119;
+  height: var(--editor-height, 25vh); display: flex; flex-direction: column;
+}
+html:is(.web-reel,.app-coding) .sb-code__body { flex: 1; min-height: 0; }
+html:is(.web-reel,.app-coding) .sb-code__bar { padding: 10px 12px; font-size: 11px; }
+html:is(.web-reel,.app-coding) :is(.sb-code__gut,.sb-code__pre,.sb-code__hl) { font-size: 12px; }
+html:is(.web-reel,.app-coding) .sb-status { display: none; }
+html:is(.web-reel,.app-coding) .sb-code__gut { width: 36px; color:#75849e; }
+html:is(.web-reel,.app-coding) .sb-code__bar::after { content:'● LIVE'; color:#6ee7be; margin-left:auto; }
+html:is(.web-reel,.app-coding) .sb-hud { --editor-height: clamp(150px, 25vh, 228px); }
+html:is(.web-reel,.app-coding) .sb-term__body { padding-inline: 12px; }
+html:is(.web-reel,.app-coding) .sb-term { font-size: min(11px, 2.55vw); }
+html.sb-split .sb-guides { display: none; }
+html.sb-split .sb-code__gut { color:#67748c; }
 
 /* ───────── phone pages: no visible scrollbars (like a real phone) ───────── */
 html[data-kind="phone"], html:has(body.is-phone) { scrollbar-width: none; }

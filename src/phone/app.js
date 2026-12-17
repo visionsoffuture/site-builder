@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { icons } from './icons.js';
-import { codeLines, snippetLayout } from '../engine/hud.js';
+import { codeLines, createWriter } from '../engine/hud.js';
 import { SITES } from '../sites/registry.js';
 import './app.css';
 
@@ -197,25 +197,24 @@ export function appTimeline(app, hud, opts, rate) {
   splash.innerHTML = '<i data-i="' + routes[site.id][0][1] + '"></i><strong></strong><span></span>';
   splash.querySelector('strong').textContent = site.name;
   icons(splash);
+  for (const child of splash.children) child.dataset.b = 'pop';
   document.body.append(splash);
   const tap = document.createElement('i');
   tap.className = 'app-tap';
   if (opts.cursor) document.body.append(tap);
-  const panels = [header, nav, ...screens];
-  const code = panels.map(el => codeLines(el, n => n.hasAttribute('data-b')).lines);
-  const { ranges } = snippetLayout(code);
-  if (opts.code) hud?.loadSnippets(code);
-  let t = hud && opts.intro ? hud.intro(tl, 0.05) : 0;
-  tl.from(splash.children, {opacity:0, y:14, scale:.86, duration:.58, stagger:.1, ease:'back.out(1.6)'}, t);
-  tl.from(splash.lastChild, {scaleX:0, duration:.8}, t+.25);
-  tl.to(splash, {autoAlpha:0, scale:1.12, duration:.43}, t+1.15);
-  t += 1.24;
+  const panels = [splash, header, screens[0], nav, ...screens.slice(1)];
+  const blocks = panels.map(panel => codeLines(panel, el => el.hasAttribute('data-b')));
+  const writer = createWriter(tl, opts.code ? hud : null, blocks);
+  const embedded = root.classList.contains('app-coding');
+  let t = hud && opts.intro ? hud.intro(tl, .05) : 0;
   hud?.show(tl,t);
+  t += .2;
+
   function touch(index, at) {
     if (!opts.cursor) return;
     const r = tabs[index].getBoundingClientRect();
     tl.set(tap, {left:r.left+r.width/2, top:r.top+r.height/2}, at);
-    tl.fromTo(tap, {opacity:.85,scale:.35}, {scale:1.45,opacity:0,duration:.48}, at);
+    tl.fromTo(tap, {opacity:.85,scale:.35}, {scale:1.45,opacity:0,duration:.48,immediateRender:false}, at);
   }
   function switchTo(index) {
     touch(index,t);
@@ -223,25 +222,49 @@ export function appTimeline(app, hud, opts, rate) {
     tl.call(() => select(index), null, t+.13);
     t += .16;
   }
+
   panels.forEach((panel, i) => {
-    const label = i < 2 ? ['App bar','Tab bar'][i] : tabs[i-2].textContent;
-    if (i > 2) switchTo(i-2);
+    const screen = screens.indexOf(panel);
+    const label = screen >= 0 ? tabs[screen].textContent : panel === splash ? 'Launch' : panel === nav ? 'Tab bar' : 'App bar';
+    if (screen > 0) switchTo(screen);
     if (hud) tl.call(() => hud.status(label,i+1,panels.length),null,t);
-    const targets = i < 2 ? [...panel.children] : [...panel.querySelectorAll('[data-b]')].filter(n =>
-      !n.parentElement.closest('[data-b]') && n.getClientRects().length);
-    const duration = i < 2 ? .72 : Math.min(3.4,1.25+targets.length*.17);
-    if (opts.code) hud?.typeTo(tl,ranges[i][1],t,duration);
-    tl.from(panel, {opacity:0,y:i===0?-25:i===1?48:0,x:i>2?54:0,duration:.44,ease:'power3.out',clearProps:'transform,opacity'},t);
-    if (targets.length) tl.from(targets,{opacity:0,y:i<2?7:18,scale:i<2 ? .75 : .975,duration:.54,
-      stagger:{amount:duration*.71},ease:'power3.out',clearProps:'transform,opacity'},t+.1);
-    t += duration;
-    if (i < 2) return;
-    const dy = panel.scrollHeight-panel.clientHeight;
-    if (dy>12) {
-      const span = Math.min(2.2,.6+dy/420);
-      tl.to(panel,{scrollTop:dy,duration:span,ease:'power2.inOut'},t+.15);
-      t += span+.25;
+    const {lineOf} = blocks[i];
+    const targets = [...lineOf.keys()].filter(el => el === panel || el.hasAttribute('data-b'));
+    const [start,end] = writer.ranges[i];
+    let offset = start;
+    const cps = Math.min(155,Math.max(85,(end-start)/(1+targets.length*.23)));
+    function typeThrough(to) {
+      const duration = Math.max(.13,(to-offset)/cps);
+      writer.typeTo(to,t,duration);
+      t += duration;
+      offset = to;
     }
+    let top = 0;
+    const bounds = panel.getBoundingClientRect();
+    const overflow = Math.max(0,panel.scrollHeight-panel.clientHeight);
+    for (const el of targets) {
+      if (screen >= 0 && el !== panel && overflow) {
+        const rect = el.getBoundingClientRect();
+        const bottom = Math.min(rect.bottom,rect.top+panel.clientHeight*.7) - bounds.top;
+        if (bottom > top+panel.clientHeight-86 && top<overflow) {
+          top = Math.min(overflow,Math.max(top,Math.round(bottom-panel.clientHeight*.64)));
+          tl.to(panel,{scrollTop:top,duration:.52,ease:'power2.inOut'},t);
+          t += .27;
+        }
+      }
+      typeThrough(writer.ends[i][lineOf.get(el)]);
+      const isPanel = el === panel;
+      tl.from(el, {opacity:0, y:isPanel ? 0 : 9, x:isPanel && screen>0 ? 28 : 0,
+        duration:.32, ease:'power2.out', clearProps:'transform,opacity'},t);
+      if (el === splash.lastChild) tl.from(el,{scaleX:0,duration:.6},t);
+      t += .055;
+    }
+    if (offset < end) typeThrough(end);
+    if (panel === splash) {
+      tl.to(splash,{autoAlpha:0,scale:1.08,duration:.38},t+.42);
+      t += .8;
+    }
+    if (screen < 0) return;
     const row = [...panel.querySelectorAll('.p-scroll')].find(el => el.scrollWidth > el.clientWidth+15);
     if (row) {
       tl.set(row,{scrollSnapType:'none'},t);
@@ -249,11 +272,19 @@ export function appTimeline(app, hud, opts, rate) {
       tl.set(row,{clearProps:'scrollSnapType'},t+1);
       t += 1;
     }
-    t += .78;
+    t += .65;
   });
   tl.set(screens[0],{scrollTop:0},t);
   switchTo(0);
   tl.fromTo(screens[0], {x:-32,opacity:0}, {x:0,opacity:1,immediateRender:false,duration:.45,clearProps:'transform,opacity'},t);
+  if (embedded) {
+    hud.hideCode(tl,t+.15);
+    hud.hideStatus(tl,t+.15);
+    tl.to(nav,{bottom:16,duration:.55,ease:'power2.inOut',clearProps:'bottom'},t+.18);
+    tl.to('.app-deck',{bottom:0,duration:.55,ease:'power2.inOut',clearProps:'bottom'},t+.18);
+    tl.call(()=>root.classList.remove('app-coding'),null,t+.73);
+    t += .75;
+  } else if (hud && !opts.hudParent) hud.hideStatus(tl,t+.2);
   const total = t+.6;
   if (hud) {
     tl.call(() => hud.done(panels.length,total/rate),null,total);

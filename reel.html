@@ -28,7 +28,6 @@
     if (v === 'phone') q.set('player', 'reel');
     else {
       q.set('format', 'reel');
-      if (!q.has('hud')) q.set('hud', '0');
       if (!q.has('overview')) q.set('overview', '0');
       if (ids.length > 1 && !q.has('speed')) q.set('speed', '2');
     }

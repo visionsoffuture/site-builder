@@ -20,7 +20,7 @@ import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import './builder.css';
-import { createHud, codeLines, snippetLayout, introEnd, launchCommand } from './hud.js';
+import { createHud, codeLines, createWriter, introEnd, launchCommand } from './hud.js';
 import { createCursor } from './cursor.js';
 import { recordGate } from './recorder.js';
 import { applyPhotos } from '../photos/apply.js';
@@ -55,12 +55,10 @@ export const STYLES = {
   glitch: { label: 'Glitch', wire: false, guides: false, cursor: false, paint: 'glitch', pace: 0.8, skin: 'terminal' },
   stack: { label: 'Stack', wire: false, guides: true, cursor: false, paint: 'rise', pace: 0.95, skin: 'corner' },
   devtools: { label: 'DevTools', wire: false, guides: false, cursor: 'inspect', paint: 'fade', pace: 1.05, skin: 'devtools' },
-  // v3 behaviour: wireframe → paint → elements cascade on a fixed rhythm while the code types alongside
-  classic: { label: 'Classic', wire: 'full', guides: true, cursor: 'design', paint: 'wipe', pace: 1, skin: 'corner', timing: 'cascade' },
+  classic: { label: 'Classic', wire: 'full', guides: true, cursor: 'design', paint: 'wipe', pace: 1, skin: 'corner' },
   // multiplayer canvas: a crowd of named cursors carries every element into place
   crowd: { label: 'Multiplayer', wire: false, guides: false, cursor: false, paint: 'frame', pace: 1.45, skin: 'figma', crowd: true },
 };
-const STEP = { box: 0.16, title: 0.34, text: 0.2, type: 0.22, media: 0.3, pop: 0.09, line: 0.06, fade: 0.1, stagger: 0.32, grow: 0.34, draw: 0.3, count: 0.1 };
 const CREW = [['Ana', '#f24e1e'], ['Giorgi', '#a259ff'], ['Mariam', '#0acf83'], ['Luka', '#ff7262'], ['Tamar', '#ffcd29'], ['Sandro', '#ff2ec4'], ['Elene', '#1abcfe'], ['Dato', '#9747ff'], ['Salome', '#14ae5c']];
 
 /* ── multiplayer canvas chrome (toolbar, layers, frame label) ── */
@@ -390,17 +388,10 @@ function overview(tl, at, { file }) {
 function parentHud(rate, file, skin) {
   const post = (op, d = {}) => window.parent.postMessage({ sb: 'hud', op, ...d }, '*');
   post('begin', { file, skin });
-  const counter = { n: 0 };
-  let last = -1;
   let lastP = -1;
   return {
     loadSnippets(list) { post('load', { list }); },
-    typeTo(tl, n, at, dur) {
-      tl.to(counter, { n, duration: Math.max(0.01, dur), ease: 'none', onUpdate: () => {
-        const k = Math.round(counter.n);
-        if (k !== last) { last = k; post('shown', { n: k }); }
-      } }, at);
-    },
+    setShown(n) { post('shown', { n }); },
     intro(tl, at) {
       const command = launchCommand(file);
       const end = introEnd(at, command);
@@ -461,7 +452,8 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
     // The device dock and the app share a clock for pause, skip and frame-by-frame capture.
     const dock = opts.hudParent && window.parent !== window && window.parent.document.querySelector('.dv-dock');
     if (dock) dock.replaceChildren();
-    const hud = dock && opts.hud ? createHud({ file, parent: dock }) : null;
+    const hud = opts.hud ? createHud({file, parent: dock || root}) : null;
+    if (hud && !dock && opts.code) root.classList.add('app-coding');
     if (hud && !opts.code) hud.root.querySelector('.sb-code').remove();
     const tl = appTimeline(app, hud, opts, rate);
     return playTimeline(tl, { recorder, file, rate, root, phone });
@@ -473,11 +465,13 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
   const docH = root.scrollHeight;
 
   const parentMode = opts.hudParent && window.parent !== window;
-  const hud = !opts.hud ? null : parentMode ? parentHud(rate, file, ST.skin) : createHud({ file, skin: ST.skin });
+  const editor = opts.hud && opts.code && !parentMode && !ST.crowd && innerWidth >= 1000;
+  const skin = editor ? 'editor' : root.classList.contains('web-reel') ? 'corner' : ST.skin;
+  const hud = !opts.hud ? null : parentMode ? parentHud(rate, file, skin) : createHud({ file, skin });
   if (hud && !opts.code && !parentMode) document.querySelector('.sb-code')?.remove();
 
   // the page can be shown scaled inside a frame: live-code split (editor left) or the multiplayer canvas
-  const split = !!(ST.split && hud && opts.code && !parentMode && !phone && innerWidth >= 1000);
+  const split = editor;
   const crowd = !!ST.crowd && !phone;
   let S = 1, FX = 0, FY = 0;
   if (split) {
@@ -529,11 +523,8 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
     else if (it.type === 'type') it.units = splitText(it.el, 'letters');
   }));
 
-  const lists = plan.map((p) => p.code.lines);
-  const lay = snippetLayout(lists);
-  if (hud && opts.code) hud.loadSnippets(lists);
-
   const tl = gsap.timeline({ paused: true });
+  const lay = createWriter(tl, opts.code ? hud : null, plan.map(p => p.code));
   let T = 0.25;
 
   // camera (layout px) — keeps the part being built on screen, never overlaps scroll tweens
@@ -553,7 +544,7 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
   let safeH = VH;
   const codeEl = document.querySelector('.sb-code');
   if (hud && codeEl && !split && codeEl.offsetWidth > innerWidth * 0.6) {
-    const tops = [...document.querySelectorAll('.sb-code, .sb-status')].map((e) => e.getBoundingClientRect().top);
+    const tops = [...document.querySelectorAll('.sb-code, .sb-status')].filter(visible).map(e => e.getBoundingClientRect().top);
     safeH = Math.max(vh * 0.45, Math.min(...tops) - 8);
     if (crowd) safeH = Math.max(VH * 0.4, (Math.min(...tops) - 8 - FY) / S);
   }
@@ -656,10 +647,9 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
     const s0 = T;
     const [c0, c1] = lay.ranges[i];
     const ends = lay.ends[i];
-    // typing speed: fast-forwarded but readable — each section takes ~1.8–6 s of code
-    const target = clamp(1.0 + 0.26 * p.items.length, 1.8, 6) * ST.pace;
-    const cps = Math.max(70, (c1 - c0) / target);
-    const type = (n, at, dur) => { if (hud && opts.code) hud.typeTo(tl, n, at, dur); };
+    // Allow more time for long sections, but keep a short line legible too.
+    const target = (1.1 + .32 * p.items.length) * ST.pace;
+    const cps = clamp((c1 - c0) / target, 76, 165);
 
     if (hud) tl.call(() => hud.status(p.name, i + 1, plan.length), null, s0);
     if (chrome) tl.call(() => chrome.set(i), null, s0);
@@ -695,32 +685,12 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
       }
     };
 
-    /* ── classic (v3): fixed rhythm, code types alongside ── */
-    if (ST.timing === 'cascade') {
-      const paintAt = s0 + 0.55;
-      paintScene(tl, p.scene, paintAt, 'wipe');
-      if (p.sceneWire.length) tl.to(p.sceneWire, { opacity: 0, duration: 0.6 }, paintAt + 0.7);
-      let t = paintAt + 0.4;
-      p.items.forEach((it) => {
-        t += parseFloat(it.el.dataset.gap) || 0;
-        if (!p.fixed) ensure(it.rect, t - 0.4);
-        designSelect(it, t);
-        BASE[it.type]?.(tl, it, t, parseFloat(it.el.dataset.dur) || 1);
-        if (it.wire.length) tl.to(it.wire, { opacity: 0, duration: 0.4, ease: 'power1.out' }, t + (it.type === 'box' || it.type === 'media' ? 0.3 : 0.05));
-        t += (STEP[it.type] ?? 0.12) * 1.25;
-      });
-      const sceneEnd = Math.max(t + 0.5, paintAt + 1.2);
-      type(c1, s0, sceneEnd - s0);
-      T = sceneEnd;
-      return;
-    }
-
-    // the section's opening tag is typed → the section paints
+    // Resolve the same character offsets for every style, including classic.
     let cur = c0;
     const seg = (to, minEnd = 0) => {
       const dur = Math.max(0, to - cur) / cps;
       const end = Math.max(tt + dur, minEnd);
-      type(to, tt, end - tt);
+      lay.typeTo(to, tt, end - tt);
       cur = Math.max(cur, to);
       tt = end;
       return end;
@@ -754,10 +724,10 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
       tt += parseFloat(it.el.dataset.gap) || 0;
       const lineDone = tt + Math.max(0, to - cur) / cps;
       const camReady = p.fixed ? 0 : ensure(it.rect, lineDone - 0.35);
-      const minGap = crowd ? 0.28 : 0.06;
+      const minGap = crowd ? .28 : .14;
       const t = seg(to, Math.max(camReady ? camReady - 0.2 : 0, tt + minGap));
 
-      if (crowd) { carry(it, t); tt = t; return; }
+      if (crowd) { carry(it, t + (TEXTUAL.has(it.type) ? .1 : .7)); tt = t + .3; return; }
       designSelect(it, t);
       if (it.insp && t - lastInsp > 0.22 && it.rect.height < safeH) {
         lastInsp = t;
@@ -779,7 +749,9 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
 
     // closing tags
     seg(c1);
-    T = Math.max(tt + (crowd ? 0.6 : 0.35), paintAt + 0.9);
+    // The following camera move starts 0.3 s before the next scene.
+    // Let the last reveal actually finish before moving past the result.
+    T = Math.max(tt + .6, paintAt + .9, tl.duration() + .55);
   });
 
   // outro

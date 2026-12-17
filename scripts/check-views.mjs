@@ -17,13 +17,26 @@ try {
     const list = mode==='crowd' ? SITES.filter(s=>s.crowd) : mode==='device' ? SITES.slice(0,1) : SITES;
     for (const {id:site} of list) {
       try {
-        await page.goto(origin+sceneURL({site,mode,speed:2,hud:['desktop','device','crowd'].includes(mode)},true));
+        await page.goto(origin+sceneURL({site,mode,speed:2,hud:true},true));
         const frame = mode==='device' ? page.frames()[1] : page.mainFrame();
         await frame.waitForFunction(()=>!!window.__renderFrame,null,{timeout:6000});
         const result = await frame.evaluate(()=>{
           const tl=window.__builder;
           const duration=tl.duration()/tl.timeScale();
-          for (const t of [.1,.42,.75,1]) window.__renderFrame(t*duration+.01);
+          const doc = window.parent.document;
+          const pre = doc.querySelector('.sb-code__pre');
+          if (!pre) throw Error('Missing editor');
+          const pending = () => document.querySelectorAll('[data-sb-pending]').length;
+          const initial = pending();
+          if (!initial) throw Error('Preview started without source gates');
+          for (const t of [.1,.42,.75,1]) {
+            window.__renderFrame(t*duration+.01);
+            if (t===.42) {
+              if (!pre.querySelector('.cur') || pending()===0 || pending()>=initial) throw Error('Typing and preview did not advance together');
+            }
+          }
+          if (pending()) throw Error('Unfinished preview');
+          if (pre.querySelector('span:not(.on)')) throw Error('Incomplete code');
           const clipped = [...document.querySelectorAll('h1,h2,h3,.nav,.p-tabs,.btn,.p-btn,.footer__word')].filter(el=>{
             const r=el.getBoundingClientRect();
             return r.width && !el.closest('.p-scroll,.p-chips') && (r.right>innerWidth+2 || r.left < -2 || el.scrollWidth>el.clientWidth+3 && el.clientWidth>0)

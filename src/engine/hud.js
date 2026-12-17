@@ -7,56 +7,69 @@ const make = (tag, cls, parent) => {
   return e;
 };
 
-const LEAF_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'p', 'a', 'button', 'span', 'li', 'em', 'label', 'small', 'strong', 'input', 'blockquote', 'time']);
-const clsOf = (el) => [...el.classList].find((c) => !c.startsWith('sb-') && !c.startsWith('is-'));
-const textOf = (el) => {
-  let t = '';
-  el.childNodes.forEach((n) => { t += n.nodeType === 3 ? n.textContent : n.tagName === 'BR' ? ' ' : n.nodeType === 1 ? ' ' + textOf(n) + ' ' : ''; });
-  return t;
-};
-const trunc = (s, n = 34) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
-const openToks = (el) => {
-  const t = [['p', '<'], ['t', el.tagName.toLowerCase()]];
-  const c = clsOf(el);
-  if (c) t.push(['a', ' class'], ['p', '='], ['s', `"${c}"`]);
-  if (el.tagName === 'A') t.push(['a', ' href'], ['p', '='], ['s', '"#"']);
-  return t;
-};
+const escapeHTML = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function openToks(el) {
+  const tokens = [['p','<'],['t',el.localName]];
+  for (const attr of ['id','class','href','src','placeholder','viewBox','aria-controls','data-i']) {
+    const value = el.getAttribute(attr);
+    if (value) tokens.push(['a',' '+attr],['p','='],['s','"'+escapeHTML(value).replaceAll('"','&quot;')+'"']);
+  }
+  const photo = el.style.getPropertyValue('--photo');
+  if (photo) tokens.push(['a',' style'],['p','='],['s',"'--photo: "+photo+"'"]);
+  return tokens;
+}
 
-/**
- * The code for one scene, as token lines. Every animated element (isItem) gets its own line, so the build can
- * reveal each element the moment its line has been typed. Returns { lines, lineOf: Map(element → line index) }.
- */
+// Compact source from the unsplit page. Keep nested build targets separate,
+// including headings in cards and icons inside controls.
 export function codeLines(scene, isItem) {
   const lines = [];
   const lineOf = new Map();
-  const hasItem = (el) => isItem(el) || [...el.querySelectorAll('[data-b]')].some(isItem);
-  const push = (depth, toks, el) => { if (el && isItem(el) && !lineOf.has(el)) lineOf.set(el, lines.length); lines.push({ depth, toks }); };
-  const leaf = (el, depth, collapsed = false) => {
-    const tag = el.tagName.toLowerCase();
-    if (tag === 'svg') return push(depth, [['p', '<'], ['t', 'svg'], ['a', ' viewBox'], ['p', '='], ['s', `"${el.getAttribute('viewBox') || '0 0 24 24'}"`], ['p', ' />']], el);
-    if (tag === 'input') return push(depth, [...openToks(el), ['a', ' placeholder'], ['p', '='], ['s', `"${trunc(el.getAttribute('placeholder') || '', 20)}"`], ['p', ' />']], el);
-    const txt = trunc(textOf(el).replace(/\s+/g, ' ').trim());
-    if (!txt) return push(depth, [...openToks(el), ['p', el.children.length || collapsed ? '>…</' : '></'], ['t', tag], ['p', '>']], el);
-    push(depth, [...openToks(el), ['p', '>'], ['x', txt], ['p', '</'], ['t', tag], ['p', '>']], el);
-  };
-  const walk = (el, depth) => {
-    const tag = el.tagName.toLowerCase();
-    const kids = [...el.children].filter((k) => k.tagName !== 'BR');
-    const itemKids = kids.filter(hasItem);
-    if (tag === 'svg' || !itemKids.length || (LEAF_TAGS.has(tag) && isItem(el))) return leaf(el, depth);
-    push(depth, [...openToks(el), ['p', '>']], el);
-    let collapsed = 0;
-    kids.forEach((k) => {
-      if (hasItem(k)) walk(k, depth + 1);
-      else if (collapsed < 2) { leaf(k, depth + 1, true); collapsed++; }
-    });
-    push(depth, [['p', '</'], ['t', tag], ['p', '>']]);
-  };
-  push(0, [...openToks(scene), ['p', '>']], scene);
-  [...scene.children].forEach((k) => { if (hasItem(k)) walk(k, 1); });
-  push(0, [['p', '</'], ['t', scene.tagName.toLowerCase()], ['p', '>']]);
-  return { lines, lineOf };
+  function walk(el, depth) {
+    const children = [...el.children].filter(c => c.getClientRects().length);
+    const branch = el === scene || [...el.querySelectorAll('[data-b]')].some(isItem)
+      || (children.length && (el.dataset.b === 'stagger' || el.matches('form, label')));
+    const open = openToks(el);
+    const close = [['p','</'],['t',el.localName],['p','>']];
+    lineOf.set(el,lines.length);
+    if (branch) {
+      lines.push({depth,toks:[...open,['p','>']]});
+      for (const child of children) walk(child,depth+1);
+      lines.push({depth,toks:close});
+    } else if (['img','input','br','hr','svg'].includes(el.localName)) {
+      lines.push({depth,toks:[...open,['p',' />']]});
+    } else {
+      const text = escapeHTML([...el.childNodes].map(n => n.textContent).join(' ').replace(/\s+/g,' ').trim());
+      lines.push({depth,toks:[...open,['p','>'],['x',text],...close]});
+    }
+  }
+  walk(scene,0);
+  // Break source at HTML whitespace so the caret stays in view without
+  // moving the other lines. Commit each element at its last wrapped line.
+  const formatted = [];
+  const last = [];
+  for (const {depth,toks} of lines) {
+    let line = {depth,toks:[]};
+    let width = depth*2;
+    for (const [kind,value] of toks) {
+      const parts = kind === 'x' ? value.split(/(?= )/) : [value];
+      for (const part of parts) {
+        const token = kind === 'a' || kind === 'x';
+        const wrap = token && width > line.depth*2 && width + part.length + (kind === 'a' ? 14 : 0) > 46;
+        if (wrap) {
+          formatted.push(line);
+          line = {depth:depth+1,toks:[]};
+          width = line.depth*2;
+        }
+        const content = wrap ? part.trimStart() : part;
+        line.toks.push([kind,content]);
+        width += content.length;
+      }
+    }
+    last.push(formatted.length);
+    formatted.push(line);
+  }
+  for (const [el,index] of lineOf) lineOf.set(el,last[index]);
+  return {lines:formatted,lineOf};
 }
 
 /** Character layout of the code panel: per scene [start, end) and the char index at the end of every line. */
@@ -78,6 +91,60 @@ export function snippetLayout(list) {
     ends.push(e);
   });
   return { ranges, ends };
+}
+
+// One stream drives both the editor and preview. Pre-measured nodes stay in layout
+// so the camera and guides can target them before their source line is complete.
+export function createWriter(tl, hud, blocks) {
+  const lists = blocks.map(b => b.lines);
+  const layout = snippetLayout(lists);
+  hud?.loadSnippets(lists);
+  const commits = [];
+  const weights = [0];
+  const add = ch => {
+    // Fast indentation and tag completion, a beat at punctuation and line breaks.
+    const cost = ch === '\n' ? 7 : ch === '>' ? 4 : /[.,=]/.test(ch) ? 2 : ch === ' ' ? .45 : 1;
+    weights.push(weights.at(-1) + cost);
+  };
+  blocks.forEach(({ lines, lineOf }, i) => {
+    if (i) { add('\n'); add('\n'); }
+    lines.forEach(({depth,toks}, j) => {
+      if (j) add('\n');
+      for (let k=0; k<depth*2; k++) add(' ');
+      for (const [,text] of toks) for (const ch of text) add(ch);
+    });
+    for (const [el,line] of lineOf) {
+      el.setAttribute('data-sb-pending','');
+      commits.push({el,end:layout.ends[i][line]});
+    }
+  });
+  let committed = 0;
+  function display(n) {
+    hud?.setShown(n);
+    while (committed < commits.length && commits[committed].end <= n) {
+      commits[committed++].el.removeAttribute('data-sb-pending');
+    }
+    while (committed && commits[committed-1].end > n) {
+      commits[--committed].el.setAttribute('data-sb-pending','');
+    }
+  }
+  let from = 0;
+  function typeTo(to, at, duration) {
+    const start = from;
+    if (to <= start) return;
+    from = to;
+    const cursor = { weight: weights[start] };
+    tl.to(cursor, { weight: weights[to], duration, ease:'none', onUpdate() {
+      let lo = start, hi = to;
+      while (lo < hi) {
+        const mid = Math.ceil((lo+hi)/2);
+        if (weights[mid] <= cursor.weight + .00001) lo = mid;
+        else hi = mid-1;
+      }
+      display(lo);
+    }},at);
+  }
+  return { ...layout, typeTo };
 }
 
 export function launchCommand(file) {
@@ -152,17 +219,20 @@ export function createHud({ file, project = 'site-builder', parent = document.do
     if (chars[n - 1]) chars[n - 1].classList.add('cur');
     if (!lh) lh = parseFloat(getComputedStyle(pre).lineHeight) || 18;
     const line = charLine[Math.max(0, n - 1)] || 0;
+    // Follow the insertion point even on a narrow reel or a long photo URL.
+    if (line !== curLine) pre.scrollLeft = 0;
+    const caret = chars[n-1];
+    if (caret && caret.textContent !== '\n') {
+      const x = caret.offsetLeft + caret.offsetWidth;
+      if (x > pre.scrollLeft + pre.clientWidth - 14 || x < pre.scrollLeft)
+        pre.scrollLeft = Math.max(0,x-pre.clientWidth*.78);
+    }
     pre.scrollTop = Math.max(0, (line + 1) * lh - pre.clientHeight * 0.72);
     const top = pre.scrollTop; // actual (clamped at the end of the file)
     if (line !== curLine) gut.textContent = Array.from({ length: line + 1 }, (_, i) => i + 1).join('\n') + '\n'.repeat(Math.max(0, lineNo - line));
     curLine = line;
     gut.scrollTop = top;
     hl.style.transform = `translateY(${line * lh - top}px)`;
-  }
-  const counter = { n: 0 };
-  /** type up to absolute char index n between at and at+dur */
-  function typeTo(tl, n, at, dur) {
-    tl.to(counter, { n, duration: Math.max(0.01, dur), ease: 'none', onUpdate: () => setShown(Math.round(counter.n)) }, at);
   }
 
   /* ── terminal intro ── */
@@ -206,7 +276,6 @@ export function createHud({ file, project = 'site-builder', parent = document.do
     root,
     setShown,
     loadSnippets,
-    typeTo,
     intro,
     show(tl, at) {
       tl.fromTo([status, code], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6, ease: 'expo.out', stagger: 0.08 }, at);
