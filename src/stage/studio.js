@@ -19,9 +19,15 @@ ui.mode.value = Object.hasOwn(modes,query.get('mode')) ? query.get('mode') : 'de
 ui.site.value = SITES.find(s=>s.id===query.get('site'))?.id || 'noir';
 ui.speed.value = speeds.includes(+query.get('speed')) ? query.get('speed') : '1';
 ui.preset.value = 'daily';
+const sides = {app:['top','bottom'], device:['left','right']};
+const position = {app:'top', device:'left'};
+const requested = query.get('codePosition');
+if (sides[ui.mode.value]?.includes(requested)) position[ui.mode.value] = requested;
+const positionButtons = [...ui.placement.querySelectorAll('button')];
 
 function config() {
   return {site:ui.site.value, mode:ui.mode.value, speed:+ui.speed.value, hud:ui.hud.checked,
+    codePosition:position[ui.mode.value],
     size:+ui.size.value, fps:+ui.fps.value, kbps:Math.round(+ui.bitrate.value*1000), encoder:ui.encoder.value};
 }
 function summary() {
@@ -56,13 +62,40 @@ function fit() {
   const scale = Math.min((canvas.clientWidth-28)/width,(canvas.clientHeight-28)/height);
   Object.assign(ui.view.style,{width:width+'px',height:height+'px',transform:'scale('+scale+') translate(-50%, -50%)'});
 }
+function syncControls(opts) {
+  const {mode,site,speed,codePosition,hud} = opts;
+  const params = new URLSearchParams({mode,site,speed});
+  ui.placement.hidden = !hud || !codePosition;
+  if (codePosition) {
+    params.set('codePosition',codePosition);
+    if (!hud) params.set('hud','0');
+    positionButtons.forEach((button,i) => {
+      const side = sides[mode][i];
+      button.dataset.side = side;
+      button.textContent = side[0].toUpperCase()+side.slice(1);
+      button.setAttribute('aria-pressed',String(side===codePosition));
+    });
+  }
+  history.replaceState(null,'','?'+params);
+  ui.open.href = opts.mode==='reel'||opts.mode==='app'
+    ? '/reel.html?'+new URLSearchParams({site,v:mode==='app'?'phone':'web',speed,hud:Number(hud),...(codePosition && {codePosition})})
+    : sceneURL(opts);
+}
+// Switching sides changes the layout only. Keep the current frame and playback state.
+function applyPosition() {
+  const side = position[ui.mode.value];
+  if (side && ui.hud.checked) ui.view.contentDocument.documentElement.dataset.codePosition = side;
+}
+ui.view.onload = applyPosition;
+for (const button of positionButtons) button.onclick = () => {
+  position[ui.mode.value] = button.dataset.side;
+  syncControls(config());
+  applyPosition();
+};
 function preview() {
   const opts = config();
-  history.replaceState(null,'','?'+new URLSearchParams({mode:opts.mode,site:opts.site,speed:opts.speed}));
+  syncControls(opts);
   ui.view.src = sceneURL(opts);
-  ui.open.href = opts.mode==='reel'||opts.mode==='app'
-    ? '/reel.html?'+new URLSearchParams({site:opts.site,v:opts.mode==='app'?'phone':'web',speed:opts.speed,hud:Number(opts.hud)})
-    : ui.view.src;
   fit();
 }
 const clock = t => String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
@@ -85,6 +118,7 @@ for (const el of [ui.site,ui.speed,ui.hud]) el.onchange = preview;
 for (const el of [ui.size,ui.fps,ui.bitrate]) el.onchange = () => {ui.preset.value='custom';summary()};
 new ResizeObserver(fit).observe(canvas);
 layout();
+if (query.get('hud')==='0' && position[ui.mode.value]) ui.hud.checked = false;
 preset();
 preview();
 

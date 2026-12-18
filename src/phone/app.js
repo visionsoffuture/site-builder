@@ -187,10 +187,16 @@ export function createApp(id) {
 }
 
 // App launch, navigation and screen assembly use a single, seekable clock, including the code dock.
-export function appTimeline(app, hud, opts, rate) {
+export function appTimeline(app, hud, opts, rate, { countUp, drawStrokes, makeWire, drawWires, inline }) {
   const { site, screens, tabs, header, nav, select } = app;
   const tl = gsap.timeline({paused:true});
   const root = document.documentElement;
+  if (inline) {
+    const height = Math.round(Math.min(218, innerHeight * .25));
+    root.dataset.codePosition ||= opts.codePosition === 'bottom' ? 'bottom' : 'top';
+    root.style.setProperty('--editor-inset', height+'px');
+    hud.root.style.setProperty('--editor-height', height+'px');
+  }
   const splash = document.createElement('div');
   splash.className = 'app-launch';
   splash.style.setProperty('--brand', site.font);
@@ -202,18 +208,47 @@ export function appTimeline(app, hud, opts, rate) {
   const tap = document.createElement('i');
   tap.className = 'app-tap';
   if (opts.cursor) document.body.append(tap);
-  const panels = [splash, header, screens[0], nav, ...screens.slice(1)];
-  const blocks = panels.map(panel => codeLines(panel, el => el.hasAttribute('data-b')));
-  const writer = createWriter(tl, opts.code ? hud : null, blocks);
-  const embedded = root.classList.contains('app-coding');
-  let t = hud && opts.intro ? hud.intro(tl, .05) : 0;
+  const panels = [splash, header, nav, ...screens];
+  const coding = hud && opts.code;
+  const isItem = el => el.matches('[data-b], [data-scene], [data-photo], [data-b="stagger"] > *');
+  const parts = panels.map(panel => {
+    const part = codeLines(panel, isItem, 42);
+    // The scrolling container also owns the sketch. Gate its contents individually.
+    if (screens.includes(panel)) part.lineOf.delete(panel);
+    return part;
+  });
+  const writer = createWriter(tl, coding ? hud : null, parts);
+  const { ends } = writer;
+  let t = hud && !inline && opts.intro ? hud.intro(tl, 0.05) : 0;
+  let homeSketchAt;
+  if (inline) tl.fromTo(hud.root, {'--editor-shift':'100%'}, {'--editor-shift':'0%', duration:.48, ease:'power3.out'}, t);
   hud?.show(tl,t);
   t += .2;
-
+  // Keep placeholders in the same scrolling container as their components.
+  function sketchScreen(panel, items, top, at) {
+    const layer = document.createElement('div');
+    layer.className = 'sb-layer';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.top = -top + 'px';
+    layer.style.height = panel.scrollHeight + top + 'px';
+    const tags = [];
+    const wires = [];
+    for (const item of items) {
+      const el = item.el;
+      if (!el.dataset.b || el.parentElement.closest('[data-b]')) continue;
+      item.wires = makeWire(layer, el, el.dataset.b, false, tags, 'full');
+      wires.push(...item.wires);
+    }
+    panel.append(layer);
+    drawWires(tl, wires, at);
+    return layer;
+  }
   function touch(index, at) {
     if (!opts.cursor) return;
-    const r = tabs[index].getBoundingClientRect();
-    tl.set(tap, {left:r.left+r.width/2, top:r.top+r.height/2}, at);
+    tl.call(() => {
+      const r = tabs[index].getBoundingClientRect();
+      gsap.set(tap, {left:r.left+r.width/2, top:r.top+r.height/2});
+    }, null, at);
     tl.fromTo(tap, {opacity:.85,scale:.35}, {scale:1.45,opacity:0,duration:.48,immediateRender:false}, at);
   }
   function switchTo(index) {
@@ -222,49 +257,93 @@ export function appTimeline(app, hud, opts, rate) {
     tl.call(() => select(index), null, t+.13);
     t += .16;
   }
-
+  function reveal(el, at) {
+    const type = el.dataset.b || (el.dataset.photo ? 'media' : 'fade');
+    const enter = (from, duration, ease = 'power3.out') =>
+      tl.from(el, { ...from, duration, ease, clearProps:'opacity,transform,clipPath' }, at);
+    if (type === 'count' && !el.children.length && /\d/.test(el.textContent)) {
+      countUp(tl, el, at, .56);
+    } else if (type === 'draw') {
+      enter({opacity:0}, .2);
+      drawStrokes(tl, el, at, .58);
+    } else if (type === 'grow' && el.children.length) {
+      enter({opacity:0}, .18);
+      tl.from(el.children, {scaleY:0, transformOrigin:'50% 100%', stagger:{amount:.24},
+        duration:.54, ease:'power3.out', clearProps:'transform,transformOrigin'}, at);
+    } else if (type === 'media' || type === 'title' || type === 'type') {
+      const mask = type === 'media' ? 'inset(0% 0% 100% 0%)' : 'inset(0% 100% 0% 0%)';
+      tl.fromTo(el, {clipPath:mask}, {clipPath:'inset(0% 0% 0% 0%)', duration:type==='media' ? .62 : .39,
+        ease:'power2.inOut', clearProps:'clipPath'}, at);
+    } else if (type === 'pop') {
+      enter({opacity:0,scale:.72,y:5},.4,'back.out(1.65)');
+    } else {
+      enter({opacity:0,y:type==='box'?14:7},.39);
+    }
+  }
   panels.forEach((panel, i) => {
     const screen = screens.indexOf(panel);
     const label = screen >= 0 ? tabs[screen].textContent : panel === splash ? 'Launch' : panel === nav ? 'Tab bar' : 'App bar';
     if (screen > 0) switchTo(screen);
+    const panelStart = t;
     if (hud) tl.call(() => hud.status(label,i+1,panels.length),null,t);
-    const {lineOf} = blocks[i];
-    const targets = [...lineOf.keys()].filter(el => el === panel || el.hasAttribute('data-b'));
-    const [start,end] = writer.ranges[i];
-    let offset = start;
-    const cps = Math.min(155,Math.max(85,(end-start)/(1+targets.length*.23)));
-    function typeThrough(to) {
-      const duration = Math.max(.13,(to-offset)/cps);
-      writer.typeTo(to,t,duration);
-      t += duration;
-      offset = to;
-    }
-    let top = 0;
+    // Measure before any entrance transform. Bring each component into view
+    // as its markup is typed, including nested labels and individual list rows.
     const bounds = panel.getBoundingClientRect();
-    const overflow = Math.max(0,panel.scrollHeight-panel.clientHeight);
-    for (const el of targets) {
-      if (screen >= 0 && el !== panel && overflow) {
-        const rect = el.getBoundingClientRect();
-        const bottom = Math.min(rect.bottom,rect.top+panel.clientHeight*.7) - bounds.top;
-        if (bottom > top+panel.clientHeight-86 && top<overflow) {
-          top = Math.min(overflow,Math.max(top,Math.round(bottom-panel.clientHeight*.64)));
-          tl.to(panel,{scrollTop:top,duration:.52,ease:'power2.inOut'},t);
-          t += .27;
+    const triggers = new Map([[parts[i].lineOf.get(panel) ?? 0, panel]]);
+    for (const [el, line] of parts[i].lineOf) {
+      if (isItem(el) && el.getClientRects().length) triggers.set(line, el);
+    }
+    const items = [...triggers].map(([line, el]) => ({line,el,rect:el.getBoundingClientRect()}));
+    const dy = Math.max(0, panel.scrollHeight-panel.clientHeight);
+    const visible = panel.clientHeight-96;
+    const sketch = screen >= 0 && coding && opts.wire
+      ? sketchScreen(panel, items, bounds.top, screen===0 ? homeSketchAt : t) : null;
+    let scroll = 0;
+    let written = writer.ranges[i][0];
+    function typeThrough(line) {
+      const end = ends[i][line];
+      if (end === written) return;
+      const span = coding ? gsap.utils.clamp(.17,.88,(end-written)/(screen < 0 ? 155 : 112)) : .14;
+      writer.typeTo(end,t,span);
+      written = end;
+      t += span;
+    }
+    for (const {line,el,rect,wires} of items) {
+      if (screen >= 0 && dy > 0 && el !== panel && rect.height <= visible) {
+        const bottom = rect.bottom - bounds.top;
+        if (bottom > scroll + visible) {
+          const next = Math.min(dy, bottom-visible+Math.min(55,visible-rect.height));
+          const span = Math.min(.56,.22+(next-scroll)/950);
+          tl.to(panel,{scrollTop:next,duration:span,ease:'power2.inOut'},t);
+          scroll = next;
+          t += span*.55;
         }
       }
-      typeThrough(writer.ends[i][lineOf.get(el)]);
-      const isPanel = el === panel;
-      tl.from(el, {opacity:0, y:isPanel ? 0 : 9, x:isPanel && screen>0 ? 28 : 0,
-        duration:.32, ease:'power2.out', clearProps:'transform,opacity'},t);
-      if (el === splash.lastChild) tl.from(el,{scaleX:0,duration:.6},t);
-      t += .055;
+      typeThrough(line);
+      if (wires?.length) tl.to(wires, {opacity:0,duration:.22},t);
+      if (el === panel) {
+        if (!sketch || screen>0) {
+          tl.from(panel, {opacity:0,y:panel===header?-25:panel===nav?48:0,x:screen>0?36:0,duration:.38,ease:'power3.out',clearProps:'transform,opacity'},sketch ? panelStart : t);
+        }
+      } else if (el === splash.lastChild) {
+        tl.from(el,{scaleX:0,duration:.6},t);
+      } else reveal(el,t);
+      t += coding ? .065 : .02;
     }
-    if (offset < end) typeThrough(end);
+    typeThrough(ends[i].length-1);
+    t += .16;
+    if (sketch) tl.call(() => sketch.remove(),null,t+.1);
     if (panel === splash) {
       tl.to(splash,{autoAlpha:0,scale:1.08,duration:.38},t+.42);
       t += .8;
+      homeSketchAt = t+.12;
     }
     if (screen < 0) return;
+    if (dy-scroll>12) {
+      const span = Math.min(1.6,.4+(dy-scroll)/540);
+      tl.to(panel,{scrollTop:dy,duration:span,ease:'power2.inOut'},t+.15);
+      t += span+.25;
+    }
     const row = [...panel.querySelectorAll('.p-scroll')].find(el => el.scrollWidth > el.clientWidth+15);
     if (row) {
       tl.set(row,{scrollSnapType:'none'},t);
@@ -272,29 +351,27 @@ export function appTimeline(app, hud, opts, rate) {
       tl.set(row,{clearProps:'scrollSnapType'},t+1);
       t += 1;
     }
-    t += .65;
+    t += .78;
   });
   tl.set(screens[0],{scrollTop:0},t);
   switchTo(0);
   tl.fromTo(screens[0], {x:-32,opacity:0}, {x:0,opacity:1,immediateRender:false,duration:.45,clearProps:'transform,opacity'},t);
-  if (embedded) {
-    hud.hideCode(tl,t+.15);
-    hud.hideStatus(tl,t+.15);
-    tl.to(nav,{bottom:16,duration:.55,ease:'power2.inOut',clearProps:'bottom'},t+.18);
-    tl.to('.app-deck',{bottom:0,duration:.55,ease:'power2.inOut',clearProps:'bottom'},t+.18);
-    tl.call(()=>root.classList.remove('app-coding'),null,t+.73);
-    t += .75;
-  } else if (hud && !opts.hudParent) hud.hideStatus(tl,t+.2);
   const total = t+.6;
   if (hud) {
     tl.call(() => hud.done(panels.length,total/rate),null,total);
     tl.eventCallback('onUpdate',() => hud.progress(Math.min(1,tl.time()/total)));
+  }
+  if (inline) {
+    const close = total+.5;
+    tl.to(hud.root, { '--editor-shift':'100%', ease:'power3.inOut', duration:.62 }, close);
+    tl.to(root, { '--editor-inset':'0px', ease:'power3.inOut', duration:.62 }, close);
+    tl.set(hud.root, {display:'none'}, close+.62);
   }
   tl.call(() => {
     root.classList.remove('is-building');
     root.classList.add('is-built');
     splash.remove();
     tap.remove();
-  },null,total);
+  },null,inline ? total+1.13 : total);
   return tl;
 }

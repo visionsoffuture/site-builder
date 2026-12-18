@@ -8,27 +8,29 @@ const make = (tag, cls, parent) => {
 };
 
 const escapeHTML = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-function openToks(el) {
+function openToks(el, compact = false) {
   const tokens = [['p','<'],['t',el.localName]];
   for (const attr of ['id','class','href','src','placeholder','viewBox','aria-controls','data-i']) {
     const value = el.getAttribute(attr);
     if (value) tokens.push(['a',' '+attr],['p','='],['s','"'+escapeHTML(value).replaceAll('"','&quot;')+'"']);
   }
   const photo = el.style.getPropertyValue('--photo');
-  if (photo) tokens.push(['a',' style'],['p','='],['s',"'--photo: "+photo+"'"]);
+  if (compact && el.dataset.photo) tokens.push(['a',' data-photo'],['p','='],['s',JSON.stringify(el.dataset.photo)]);
+  else if (photo) tokens.push(['a',' style'],['p','='],['s',"'--photo: "+photo+"'"]);
   return tokens;
 }
 
 // Compact source from the unsplit page. Keep nested build targets separate,
 // including headings in cards and icons inside controls.
-export function codeLines(scene, isItem) {
+export function codeLines(scene, isItem, columns = 46) {
+  const phone = document.documentElement.dataset.kind === 'phone';
   const lines = [];
   const lineOf = new Map();
   function walk(el, depth) {
     const children = [...el.children].filter(c => c.getClientRects().length);
-    const branch = el === scene || [...el.querySelectorAll('[data-b]')].some(isItem)
+    const branch = el === scene || [...el.querySelectorAll('[data-b],[data-photo]')].some(isItem)
       || (children.length && (el.dataset.b === 'stagger' || el.matches('form, label')));
-    const open = openToks(el);
+    const open = openToks(el, phone);
     const close = [['p','</'],['t',el.localName],['p','>']];
     lineOf.set(el,lines.length);
     if (branch) {
@@ -38,8 +40,15 @@ export function codeLines(scene, isItem) {
     } else if (['img','input','br','hr','svg'].includes(el.localName)) {
       lines.push({depth,toks:[...open,['p',' />']]});
     } else {
-      const text = escapeHTML([...el.childNodes].map(n => n.textContent).join(' ').replace(/\s+/g,' ').trim());
-      lines.push({depth,toks:[...open,['p','>'],['x',text],...close]});
+      const text = phone && el.dataset.photo ? '' : escapeHTML([...el.childNodes].map(n => n.textContent).join(' ').replace(/\s+/g,' ').trim());
+      const icon = phone && children.find(child => child.matches('i[data-i]'));
+      if (icon) {
+        lines.push({depth,toks:[...open,['p','>']]});
+        lines.push({depth:depth+1,toks:[...openToks(icon),['p','></'],['t','i'],['p','>']]});
+        if (text) lines.push({depth:depth+1,toks:[['x',text]]});
+        lineOf.set(el,lines.length);
+        lines.push({depth,toks:close});
+      } else lines.push({depth,toks:[...open,['p','>'],['x',text],...close]});
     }
   }
   walk(scene,0);
@@ -54,7 +63,7 @@ export function codeLines(scene, isItem) {
       const parts = kind === 'x' ? value.split(/(?= )/) : [value];
       for (const part of parts) {
         const token = kind === 'a' || kind === 'x';
-        const wrap = token && width > line.depth*2 && width + part.length + (kind === 'a' ? 14 : 0) > 46;
+        const wrap = token && width > line.depth*2 && width + part.length + (kind === 'a' ? 14 : 0) > columns;
         if (wrap) {
           formatted.push(line);
           line = {depth:depth+1,toks:[]};
@@ -158,6 +167,7 @@ export function launchCommand(file) {
 export const introEnd = (at, command) => at + 0.55 + command.length * 0.065 + 0.3 + 8 * 0.1 + 0.55 + 0.3;
 
 const BARS = {
+  app: (f) => `<span class="sb-app-tag">&lt;/&gt;</span><span>${f}</span>`,
   corner: (f) => `<i></i><i></i><i></i><span>${f}</span>`,
   editor: (f) => `<i></i><i></i><i></i><span class="sb-tab is-on">◆ ${f}</span><span class="sb-tab">styles.css</span><span class="sb-tab">main.js</span><span class="sb-live">● LIVE</span>`,
   devtools: () => `<span class="sb-dt is-on">Elements</span><span class="sb-dt">Console</span><span class="sb-dt">Sources</span><span class="sb-dt">Network</span><span class="sb-dt">Performance</span><span class="sb-dt sb-dt--r">⚙ ⋮ ✕</span>`,
@@ -208,36 +218,44 @@ export function createHud({ file, project = 'site-builder', parent = document.do
   }
   let shown = 0;
   let lh = 0;
-  let curLine = -1; // eslint-disable-line no-unused-vars
+  let curLine = -1;
+  const phone = file.startsWith('phone/');
   function setShown(n) {
     n = Math.max(0, Math.min(chars.length, n));
     if (n === shown) return;
-    if (chars[shown - 1]) chars[shown - 1].classList.remove('cur');
+    if (chars[shown - 1]) chars[shown - 1].classList.remove('sb-caret');
     if (n > shown) for (let i = shown; i < n; i++) chars[i].classList.add('on');
     else for (let i = n; i < shown; i++) chars[i].classList.remove('on');
     shown = n;
-    if (chars[n - 1]) chars[n - 1].classList.add('cur');
+    if (chars[n - 1]) chars[n - 1].classList.add('sb-caret');
+    positionCaret();
+  }
+  function positionCaret() {
     if (!lh) lh = parseFloat(getComputedStyle(pre).lineHeight) || 18;
-    const line = charLine[Math.max(0, n - 1)] || 0;
+    const line = charLine[Math.max(0, shown - 1)] || 0;
     // Follow the insertion point even on a narrow reel or a long photo URL.
     if (line !== curLine) pre.scrollLeft = 0;
-    const caret = chars[n-1];
+    const caret = chars[shown-1];
     if (caret && caret.textContent !== '\n') {
       const x = caret.offsetLeft + caret.offsetWidth;
       if (x > pre.scrollLeft + pre.clientWidth - 14 || x < pre.scrollLeft)
         pre.scrollLeft = Math.max(0,x-pre.clientWidth*.78);
     }
-    pre.scrollTop = Math.max(0, (line + 1) * lh - pre.clientHeight * 0.72);
+    const offset = Math.max(0, (line + 1) * lh - pre.clientHeight * 0.72);
+    pre.scrollTop = phone ? Math.ceil(offset / lh) * lh : offset;
     const top = pre.scrollTop; // actual (clamped at the end of the file)
     if (line !== curLine) gut.textContent = Array.from({ length: line + 1 }, (_, i) => i + 1).join('\n') + '\n'.repeat(Math.max(0, lineNo - line));
     curLine = line;
     gut.scrollTop = top;
     hl.style.transform = `translateY(${line * lh - top}px)`;
   }
+  if (phone) new ResizeObserver(() => {
+    lh = 0;
+    if (shown && pre.clientHeight) positionCaret();
+  }).observe(pre);
 
   /* ── terminal intro ── */
   function intro(tl, at, command = launchCommand(file)) {
-    const phone = file.startsWith('phone/');
     const term = make('div', 'sb-term', phone ? parent : document.documentElement);
     term.innerHTML = `<div class="sb-term__bar"><i></i><i></i><i></i><span>zsh — ${project}</span></div><div class="sb-term__body"></div>`;
     const body = term.querySelector('.sb-term__body');

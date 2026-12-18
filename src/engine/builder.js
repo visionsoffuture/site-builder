@@ -35,6 +35,7 @@ export const opts = {
   hud: P.get('hud') !== '0',
   hudParent: P.get('hud') === 'parent',
   code: P.get('code') !== '0',
+  codePosition: P.get('codePosition'),
   intro: P.get('intro') !== '0',
   wire: P.get('wire') !== '0',
   cursor: P.get('cursor') !== '0',
@@ -452,10 +453,11 @@ export async function build({ file = location.pathname.split('/').pop() || 'inde
     // The device dock and the app share a clock for pause, skip and frame-by-frame capture.
     const dock = opts.hudParent && window.parent !== window && window.parent.document.querySelector('.dv-dock');
     if (dock) dock.replaceChildren();
-    const hud = opts.hud ? createHud({file, parent: dock || root}) : null;
-    if (hud && !dock && opts.code) root.classList.add('app-coding');
+    const inline = !dock && opts.hud && opts.code;
+    const hud = inline ? createHud({ file, skin: 'app' })
+      : dock && opts.hud ? createHud({ file, parent: dock }) : null;
     if (hud && !opts.code) hud.root.querySelector('.sb-code').remove();
-    const tl = appTimeline(app, hud, opts, rate);
+    const tl = appTimeline(app, hud, opts, rate, { countUp, drawStrokes, makeWire, drawWires, inline });
     return playTimeline(tl, { recorder, file, rate, root, phone });
   }
 

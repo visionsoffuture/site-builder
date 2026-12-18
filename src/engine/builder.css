@@ -105,7 +105,7 @@ html.sb-nohud .sb-hud, html.sb-nohud .sb-term { display: none !important; }
 .sb-code__hl { position: absolute; left: 0; right: 0; top: 12px; height: 1.6em; font-size: 11.5px; background: rgba(121,192,255,.08); box-shadow: inset 2px 0 0 #79c0ff; pointer-events: none; }
 .sb-code__pre span { visibility: hidden; }
 .sb-code__pre span.on { visibility: visible; }
-.sb-code__pre span.cur { box-shadow: 2px 0 0 #79c0ff; }
+.sb-code__pre span.sb-caret { box-shadow: 2px 0 0 #79c0ff; }
 
 .k-p { color: #8b949e; } .k-t { color: #7ee787; } .k-a { color: #79c0ff; }
 .k-s { color: #a5d6ff; } .k-x { color: #e6edf3; } .k-m { color: #8b949e; }
@@ -206,34 +206,65 @@ html.is-recording, html.is-recording * { cursor: none !important; }
 [data-fixed] { transition: opacity .45s ease; }
 html.is-overview [data-fixed] { opacity: 0; }
 
-/* phone builds: keep the HUD above the floating tab bar */
-html[data-kind="phone"] .sb-code { bottom: 96px; }
-html[data-kind="phone"] .sb-code__body { height: 84px; }
-html[data-kind="phone"] .sb-status { bottom: 214px; }
+/* The editor and app occupy separate strips of the portrait frame. */
+.sb-hud--app {
+  position: fixed; inset: 0 0 auto; height: var(--editor-height); z-index: 80;
+  transform: translateY(calc(-1 * var(--editor-shift, 0%)));
+  pointer-events: none; background: #10141e; color: #eff4ff; overflow: hidden;
+  box-shadow: 0 0 22px #0b102323;
+}
+[data-code-position="bottom"] .sb-hud--app {
+  inset: auto 0 0;
+  transform: translateY(var(--editor-shift, 0%));
+}
+.sb-hud--app .sb-code, .sb-hud--app .sb-status {
+  position: absolute; inset: 0; width: auto; border-radius: 0;
+  box-shadow: none; background: transparent; backdrop-filter: none;
+}
+.sb-hud--app .sb-code__bar {
+  height: 36px; gap: 8px; padding: 0 14px; font-size: clamp(9px, 2.6vw, 12px);
+  background: #1a2030; color: #e2eaff;
+}
+.sb-hud--app .sb-code__bar span { margin: 0; }
+.sb-hud--app .sb-app-tag { color: #83baff; font-weight: 500; }
+.sb-hud--app .sb-code__body { height: calc(100% - 36px); }
+.sb-hud--app :is(.sb-code__pre,.sb-code__gut,.sb-code__hl) {
+  font-size: clamp(10px, 2.95vw, 13px); line-height: 1.6;
+}
+.sb-hud--app :is(.sb-code__pre,.sb-code__gut) { padding-block: 9px; clip-path: inset(9px 0 0); }
+.sb-hud--app .sb-code__hl { top: 9px; background: #263147; }
+.sb-hud--app .sb-code__gut { width: 36px; color: #7988a4; }
+.sb-hud--app .sb-code__pre span.sb-caret { box-shadow: 2px 0 #79f5cb; }
+.sb-hud--app .sb-status {
+  bottom: auto; height: 36px; z-index: 81; min-width: 0; justify-content: flex-end;
+  gap: 8px; padding: 0 14px; font-size: clamp(9px, 2.5vw, 12px); flex-wrap: nowrap;
+}
+.sb-hud--app .sb-status__n { margin-left: 0; color: #aab6ca; }
+.sb-hud--app .sb-status__bar { position: absolute; inset: auto 0 0; border-radius: 0; }
+.sb-hud--app .sb-status__txt { font-size: 0; }
+.sb-hud--app .sb-status__txt b { font-size: clamp(9px, 2.5vw, 12px); color: #79f5cb; }
+.sb-hud--app .sb-dot { background: #79f5cb; box-shadow: none; width: 5px; height: 5px; }
 
 /* Portrait recordings reserve the bottom of the viewport for the editor. */
-html.app-coding { --editor-height: clamp(150px, 25vh, 228px); }
-html.app-coding .app-deck, html.app-coding .app-launch { bottom: var(--editor-height); }
-html.app-coding .p-tabs { bottom: calc(var(--editor-height) + 12px); transition: none; }
-html:is(.web-reel,.app-coding) .sb-code {
+html.web-reel .sb-code {
   inset: auto 0 0; width: 100%; border-radius: 0; background: #0e1119;
   height: var(--editor-height, 25vh); display: flex; flex-direction: column;
 }
-html:is(.web-reel,.app-coding) .sb-code__body { flex: 1; min-height: 0; }
-html:is(.web-reel,.app-coding) .sb-code__bar { padding: 10px 12px; font-size: 11px; }
-html:is(.web-reel,.app-coding) :is(.sb-code__gut,.sb-code__pre,.sb-code__hl) { font-size: 12px; }
-html:is(.web-reel,.app-coding) .sb-status { display: none; }
-html:is(.web-reel,.app-coding) .sb-code__gut { width: 36px; color:#75849e; }
-html:is(.web-reel,.app-coding) .sb-code__bar::after { content:'● LIVE'; color:#6ee7be; margin-left:auto; }
-html:is(.web-reel,.app-coding) .sb-hud { --editor-height: clamp(150px, 25vh, 228px); }
-html:is(.web-reel,.app-coding) .sb-term__body { padding-inline: 12px; }
-html:is(.web-reel,.app-coding) .sb-term { font-size: min(11px, 2.55vw); }
+html.web-reel .sb-code__body { flex: 1; min-height: 0; }
+html.web-reel .sb-code__bar { padding: 10px 12px; font-size: 11px; }
+html.web-reel :is(.sb-code__gut,.sb-code__pre,.sb-code__hl) { font-size: 12px; }
+html.web-reel .sb-status { display: none; }
+html.web-reel .sb-code__gut { width: 36px; color:#75849e; }
+html.web-reel .sb-code__bar::after { content:'● LIVE'; color:#6ee7be; margin-left:auto; }
+html.web-reel .sb-hud { --editor-height: clamp(150px, 25vh, 228px); }
+html.web-reel .sb-term__body { padding-inline: 12px; }
+html.web-reel .sb-term { font-size: min(11px, 2.55vw); }
 html.sb-split .sb-guides { display: none; }
 html.sb-split .sb-code__gut { color:#67748c; }
 
-/* ───────── phone pages: no visible scrollbars (like a real phone) ───────── */
-html[data-kind="phone"], html:has(body.is-phone) { scrollbar-width: none; }
-html[data-kind="phone"]::-webkit-scrollbar, html:has(body.is-phone)::-webkit-scrollbar { display: none; }
+/* The page becomes scrollable before the return-to-top animation finishes. */
+html.is-built, html[data-kind="phone"], html:has(body.is-phone) { scrollbar-width: none; }
+html.is-built::-webkit-scrollbar, html[data-kind="phone"]::-webkit-scrollbar, html:has(body.is-phone)::-webkit-scrollbar { display: none; }
 html[data-kind="phone"] body, body.is-phone { overflow-x: clip; }
 
 /* ───────── HUD skins per build style ───────── */
@@ -273,7 +304,7 @@ html.sb-split .sb-status { left: 32px; bottom: 32px; z-index: 81; }
 .sb-hud--terminal .k-x, .sb-hud--terminal .k-s { color: #c8ffe0; }
 .sb-hud--terminal .sb-code__gut { color: rgba(57,255,136,.35); }
 .sb-hud--terminal .sb-code__hl { background: rgba(57,255,136,.1); box-shadow: inset 2px 0 0 #39ff88; }
-.sb-hud--terminal .sb-code__pre span.cur { box-shadow: none; background: #39ff88; color: #000; text-shadow: none; }
+.sb-hud--terminal .sb-code__pre span.sb-caret { box-shadow: none; background: #39ff88; color: #000; text-shadow: none; }
 .sb-hud--terminal .sb-code::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(0,0,0,.25) 0 1px, transparent 1px 3px); }
 .sb-hud--terminal .sb-status { background: rgba(2,6,3,.92); color: #39ff88; border-radius: 6px; box-shadow: 0 0 0 1px rgba(57,255,136,.35); }
 

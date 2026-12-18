@@ -2,12 +2,21 @@ html[data-kind="phone"], html[data-kind="phone"] body.is-phone {
   overflow: hidden; height: 100%; min-height: 0; padding: 0; background: var(--bg);
 }
 body.is-phone .p-top { position: absolute; inset: 0 0 auto; }
-.app-deck { position: absolute; inset: 58px 0 0; overflow: hidden; }
+.app-deck { position: absolute; inset: 58px 0 0; overflow: hidden; isolation: isolate; }
+.is-building[data-code-position="top"]:not(.sb-nohud) .is-phone :is(.p-top,.app-launch) { top: var(--editor-inset); }
+.is-building[data-code-position="top"]:not(.sb-nohud) .app-deck { top: calc(58px + var(--editor-inset)); }
+.is-building[data-code-position="bottom"]:not(.sb-nohud) :is(.app-deck,.app-launch) { bottom: var(--editor-inset); }
+.is-building[data-code-position="bottom"]:not(.sb-nohud) .is-phone .p-tabs { bottom: calc(16px + var(--editor-inset)); }
 .app-screen {
   position: absolute; inset: 0; overflow: hidden auto; padding-bottom: 102px;
   visibility: hidden; scrollbar-width: none; overscroll-behavior: contain;
 }
 .app-screen.active { visibility: visible; }
+.app-screen > .sb-layer { overflow: hidden; }
+.app-screen .sb-tag {
+  transform: translate(6px, 6px); padding: 3px 5px;
+  color: var(--wire, var(--p-acc)); background: var(--bg);
+}
 .app-links { padding: 0 20px 12px; }
 .app-links button.p-row {
   width: 100%; text-align: left; color: var(--ink); cursor: pointer; border: 0;

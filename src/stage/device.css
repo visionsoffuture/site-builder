@@ -62,3 +62,87 @@ html, body { margin: 0; height: 100%; overflow: hidden; }
   .dv { grid-template-columns: 1fr; justify-items: center; }
   .dv-dock { display: none; }
 }
+
+/* Live builds put the project heading and editor together, opposite the phone. */
+.dv-coding {
+  --editor-width: min(49vw, 740px);
+  --editor-height: min(72vh, 760px);
+  --phone-center: 74%;
+  padding: 0 3vw; gap: 20px clamp(32px, 7vw, 120px);
+  justify-content: center; align-content: center;
+  grid-template: "info phone" auto "code phone" var(--editor-height) / minmax(0, var(--editor-width)) auto;
+}
+[data-code-position="right"] .dv-coding {
+  --phone-center: 26%;
+  grid-template: "phone info" auto "phone code" var(--editor-height) / auto minmax(0, var(--editor-width));
+}
+.dv-coding .dv-bg {
+  background:
+    radial-gradient(ellipse 38% 65% at var(--phone-center) 50%, color-mix(in srgb, var(--site-accent) 24%, transparent), transparent 72%),
+    radial-gradient(#ffffff10 1px, transparent 1.3px) 0 0 / 22px 22px;
+}
+.dv-coding .dv-device { grid-area: phone; }
+.dv-coding .dv-info {
+  grid-area: info; justify-self: stretch; max-width: none; display: grid;
+  grid-template: "name swatches nav" auto "kind swatches nav" auto / 1fr auto auto;
+  align-items: center; gap: 5px 20px;
+}
+.dv-coding .dv-name { grid-area: name; margin: 0; font-size: clamp(26px, 2.75vw, 44px); }
+.dv-coding .dv-kind { grid-area: kind; color: #abaeba; }
+.dv-coding .dv-swatches { grid-area: swatches; margin: 0; gap: 6px; }
+.dv-coding .dv-swatches i { width: 21px; height: 21px; border-radius: 50%; }
+.dv-coding .dv-nav { grid-area: nav; margin: 0; }
+.dv-coding :is(.dv-n,.dv-chip,.dv-keys,.dv-nav[hidden]) { display: none; }
+.dv-coding .dv-dock {
+  grid-area: code; position: relative; display: block; width: 100%; height: 100%; min-height: 0;
+  --bar: 52px; --code-size: clamp(13px, 1.25vw, 19px);
+}
+.dv-coding .sb-term--phone { position: absolute; width: 100%; box-sizing: border-box; font-size: min(1.2vw, 17px); }
+.dv-coding .sb-hud { height: 100%; display: block; }
+.dv-coding .sb-code {
+  position: absolute; inset: 0; border-radius: 18px; background: #11151e;
+  box-shadow: inset 0 0 0 1px #ffffff12, 0 20px 60px #0004;
+}
+.dv-coding .sb-code__bar {
+  box-sizing: border-box; height: var(--bar); padding: 0 20px;
+  font-size: clamp(12px, 1vw, 15px); background: #1b2130; color: #e0e6f3;
+}
+.dv-coding .sb-code__body { height: calc(100% - var(--bar)); }
+.dv-coding :is(.sb-code__gut,.sb-code__pre,.sb-code__hl) { font-size: var(--code-size); }
+.dv-coding :is(.sb-code__gut,.sb-code__pre) { clip-path: inset(12px 0 0); }
+.dv-coding .sb-code__gut { width: 3.2em; color: #7886a0; }
+.dv-coding .sb-code__hl { background: #212c40; }
+.dv-coding .sb-status {
+  position: absolute; inset: 0 0 auto; z-index: 81; height: var(--bar); box-sizing: border-box;
+  padding: 0 20px; justify-content: flex-end; border-radius: 0; background: none;
+  backdrop-filter: none; box-shadow: none; font-size: clamp(11px, .95vw, 15px);
+}
+.dv-coding .sb-status__bar { position: absolute; inset: auto 0 0; }
+.dv-coding .sb-status__n { margin: 0; color: #aab6ca; }
+.dv-coding .sb-status__txt b { color: #79f5cb; }
+.dv-coding .sb-dot { background: #79f5cb; box-shadow: none; }
+@media (max-width: 1060px) {
+  .dv-coding { column-gap: 3vw; }
+  .dv-coding .dv-swatches, .dv-coding .sb-dot { display: none; }
+  .dv-coding .sb-status__txt { font-size: 0; }
+  .dv-coding .sb-status__txt b { font-size: 12px; }
+  .dv-coding .dv-nav a { padding: 7px; }
+}
+@media (max-height: 530px) {
+  .dv-coding .dv-info { display: none; }
+  .dv-coding { row-gap: 0; --editor-height: 88vh; }
+}
+@media (max-width: 760px), (max-width: 960px) and (orientation: portrait) {
+  [data-code-position] .dv-coding {
+    --phone-center: 50%; --phone-height-ratio: .64; gap: 2vh;
+    grid-template: "code" 29vh "phone" auto / min(94vw, 520px);
+  }
+  [data-code-position="right"] .dv-coding { grid-template-areas: "phone" "code"; grid-template-rows: auto 29vh; }
+  .dv-coding .dv-info, .dv-coding .sb-code__bar i { display: none; }
+  .dv-coding .dv-dock { --bar: 34px; --code-size: 12px; }
+  .dv-coding .sb-term--phone { font-size: 11px; max-height: 100%; }
+  .dv-coding .sb-code__bar, .dv-coding .sb-status { padding: 0 10px; font-size: 10px; }
+  .dv-coding .sb-code__bar span { margin: 0; }
+  .dv-coding .sb-code__hl { top: 8px; }
+  .dv-coding .sb-code__pre, .dv-coding .sb-code__gut { padding-top: 8px; clip-path: inset(8px 0 0); }
+}

@@ -13,6 +13,7 @@ function place(frame, keys, site) {
     image.fetchPriority = key.startsWith('hero') ? 'high' : 'auto';
     image.onload = () => {
       frame.style.setProperty('--photo', 'url(' + JSON.stringify(file.url) + ')');
+      frame.dataset.photo = file.filename;
       frame.classList.add('has-photo');
       resolve();
     };

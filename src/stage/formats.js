@@ -24,8 +24,9 @@ export function dimensions(mode,size) {
   return {viewport, scale, width:Math.round(viewport.width*scale), height:Math.round(viewport.height*scale)};
 }
 
-export function sceneURL({site,mode,speed,hud}, render = false) {
+export function sceneURL({site,mode,speed,hud,codePosition}, render = false) {
   const params = new URLSearchParams({speed});
+  if (codePosition && (mode === 'app' || mode === 'device')) params.set('codePosition',codePosition);
   if (render) params.set('render','1');
   if (!hud) params.set('hud','0');
   if (mode === 'app') params.set('player','reel');
